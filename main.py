@@ -136,6 +136,8 @@ def main():
     for detail in event.details:
         print(detail)
 
+    renderer.render(board, bacterium)
+
     # -----------------------------
     # UPDATED BACTERIUM STATUS
     # -----------------------------
