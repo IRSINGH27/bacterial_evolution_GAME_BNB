@@ -247,3 +247,7 @@ being connected to the main game loop.
 
 Undecided game parameters remain configurable rather than being
 assigned arbitrary values.
+
+## Acknowledge
+**Game design:** Originated with the Bugbears of our lab.  
+**Code development:** A collaboration between Inder Raj Singh and AI.
