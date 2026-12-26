@@ -50,29 +50,3 @@ class BoardRenderer:
                     line.append("   ")
 
             print(" ".join(line))
-
-        print(f"\nTiles: {len(board.tiles)}")
-        print(
-            f"Connected: {'yes' if board.is_connected() else 'NO'}"
-        )
-
-        if bacterium is not None:
-            print(f"\nBacterium position: {bacterium.location}")
-            current_tile = board.tiles[bacterium.location]
-
-            print("Available directions:")
-            for direction, coordinate in current_tile.neighbours.items():
-                print(f"  {direction}: {coordinate}")
-
-        print("\nCoordinates and neighbours:")
-
-        for coordinate, tile in sorted(board.tiles.items()):
-            neighbours = ", ".join(
-                f"{direction}:{coord}"
-                for direction, coord in tile.neighbours.items()
-            )
-
-            print(
-                f"  {coordinate} "
-                f"{tile.environment.display_name:<12} -> {neighbours}"
-            )
