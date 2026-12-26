@@ -25,6 +25,7 @@ from interface.board_renderer import BoardRenderer
 SEED = 42
 MAP_SIZE = 30
 STARTING_ATP = 100
+MAX_TURNS = 100
 
 
 def main():
@@ -106,61 +107,93 @@ def main():
     renderer.render(board, bacterium)
 
     # -----------------------------
-    # HUMAN MOVEMENT
+    # GAME LOOP
     # -----------------------------
 
-    print("\n========== YOUR TURN ==========")
+    turn = 1
 
-    choices = human_player.choose_movement(
-        bacterium,
-        board
-    )
+    try:
+        while turn <= MAX_TURNS:
 
-    event = movement_engine.move(
-        bacterium,
-        board,
-        **choices
-    )
+            print(f"\n========== TURN {turn} ==========")
 
-    # -----------------------------
-    # MOVEMENT RESULTS
-    # -----------------------------
+            print(f"\nATP: {bacterium.atp}")
+            print(f"Location: {bacterium.location}")
+            print(f"Movement: {bacterium.traits.movement_strategy.name}")
 
-    print("\n========== MOVEMENT RESULT ==========")
+            # Display current map
+            renderer.render(board, bacterium)
 
-    print(f"Action: {event.action}")
-    print(f"Moved: {event.moved}")
-    print(f"Starting position: {event.start}")
-    print(f"Ending position: {event.end}")
+            # -----------------------------
+            # HUMAN MOVEMENT
+            # -----------------------------
 
-    for detail in event.details:
-        print(detail)
+            print("\n========== YOUR TURN ==========")
 
-    renderer.render(board, bacterium)
+            choices = human_player.choose_movement(
+                bacterium,
+                board
+            )
 
-    # -----------------------------
-    # UPDATED BACTERIUM STATUS
-    # -----------------------------
+            event = movement_engine.move(
+                bacterium,
+                board,
+                **choices
+            )
 
-    print("\n========== UPDATED STATUS ==========")
+            # -----------------------------
+            # MOVEMENT RESULTS
+            # -----------------------------
 
-    print(f"ATP: {bacterium.atp}")
-    print(f"Location: {bacterium.location}")
-    print(f"Alive: {bacterium.alive}")
+            print("\n========== MOVEMENT RESULT ==========")
 
-    print("\nCurrent traits:")
-    print(f"Energy source: {bacterium.traits.nutritional_strategy.energy_source.name}")
-    print(f"Carbon source: {bacterium.traits.nutritional_strategy.carbon_source.name}")
-    print(f"Electron donor: {bacterium.traits.nutritional_strategy.electron_donor.name}")
-    print(f"Movement: {bacterium.traits.movement_strategy.name}")
+            print(f"Action: {event.action}")
+            print(f"Moved: {event.moved}")
+            print(f"Starting position: {event.start}")
+            print(f"Ending position: {event.end}")
 
-    # -----------------------------
-    # UPDATED WORLD MAP
-    # -----------------------------
+            for detail in event.details:
+                print(detail)
 
-    # print("\n========== UPDATED WORLD ==========")
+            # -----------------------------
+            # UPDATED BACTERIUM STATUS
+            # -----------------------------
 
-    # renderer.render(board, bacterium)
+            print("\n========== UPDATED STATUS ==========")
+
+            print(f"ATP: {bacterium.atp}")
+            print(f"Location: {bacterium.location}")
+            print(f"Alive: {bacterium.alive}")
+
+            print("\nCurrent traits:")
+            print(
+                f"Energy source: "
+                f"{bacterium.traits.nutritional_strategy.energy_source.name}"
+            )
+            print(
+                f"Carbon source: "
+                f"{bacterium.traits.nutritional_strategy.carbon_source.name}"
+            )
+            print(
+                f"Electron donor: "
+                f"{bacterium.traits.nutritional_strategy.electron_donor.name}"
+            )
+            print(f"Movement: {bacterium.traits.movement_strategy.name}")
+
+            # Display updated map
+            renderer.render(board, bacterium)
+
+            turn += 1
+
+        print("\nMaximum turn limit reached.")
+
+    except (KeyboardInterrupt, EOFError):
+        print("\n\nGame stopped by player.")
+
+    print("\n========== GAME ENDED ==========")
+    print(f"Turns completed: {turn - 1}")
+    print(f"Final ATP: {bacterium.atp}")
+    print(f"Final location: {bacterium.location}")
 
 
 if __name__ == "__main__":
