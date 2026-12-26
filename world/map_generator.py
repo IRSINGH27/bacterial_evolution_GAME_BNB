@@ -1,10 +1,10 @@
 
 import random
-from typing import Dict, Optional
+from typing import Optional
 
 from world.board import Board
 from world.environment import Environment
-from world.tile import Tile, GridCoordinate
+from world.tile import Tile
 
 # Eight compass directions.
 DIRECTIONS = {
@@ -20,43 +20,38 @@ DIRECTIONS = {
 
 
 class MapGenerator:
+
     def __init__(self, seed: Optional[int] = None):
         self.random = random.Random(seed)
 
-    def generate(
-        self,
-        tile_count: int,
-        environment_weights: Optional[Dict[str, float]] = None
-    ) -> Board:
+    def generate(self, tile_count: int) -> Board:
 
         if tile_count < 1:
             raise ValueError("tile_count must be at least 1")
 
-        weights = environment_weights or {
-            "deep_sea": 1,
-            "open_ocean": 1,
-            "island": 1
-        }
+        # Load environment generation weights from JSON.
+        environments = list(Environment)
+
+        weights = [
+            environment.generation_weight
+            for environment in environments
+        ]
 
         if (
-            any(weight < 0 for weight in weights.values())
-            or sum(weights.values()) <= 0
+            any(weight < 0 for weight in weights)
+            or sum(weights) <= 0
         ):
             raise ValueError(
                 "Environment weights must be non-negative "
                 "and sum to > 0"
             )
 
-        environments = [
-            Environment.from_key(key) for key in weights
-        ]
-        weight_values = list(weights.values())
-
         # Generate a random connected map.
         coordinates = [(0, 0)]
         occupied = {(0, 0)}
 
         while len(coordinates) < tile_count:
+
             base = self.random.choice(coordinates)
             dx, dy = self.random.choice(list(DIRECTIONS.values()))
 
@@ -73,9 +68,10 @@ class MapGenerator:
         tiles = {}
 
         for coordinate in coordinates:
+
             environment = self.random.choices(
                 environments,
-                weights=weight_values,
+                weights=weights,
                 k=1
             )[0]
 
@@ -86,6 +82,7 @@ class MapGenerator:
 
         # Connect all eight directions.
         for coordinate, tile in tiles.items():
+
             for direction, (dx, dy) in DIRECTIONS.items():
 
                 neighbour = (

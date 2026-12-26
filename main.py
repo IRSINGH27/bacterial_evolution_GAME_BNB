@@ -2,12 +2,19 @@
 import random
 import time
 
+from config.settings import (
+    DEFAULT_SEED,
+    DEFAULT_MAP_SIZE,
+    ATP_FITNESS_MULTIPLIER,
+)
+
 from world.map_generator import MapGenerator
 from organisms.bacterium import Bacterium
 from organisms.traits import (
     EnergySource,
     CarbonSource,
     ElectronDonor,
+    RespirationStrategy,
     MovementStrategy,
     NutritionalStrategy,
     TraitSet,
@@ -23,12 +30,11 @@ from interface.board_renderer import BoardRenderer
 # GAME SETTINGS
 # -----------------------------
 
-SEED = None
-MAP_SIZE = 30
+SEED = DEFAULT_SEED
+MAP_SIZE = DEFAULT_MAP_SIZE
+
 STARTING_ATP = 100
 MAX_TURNS = 100
-
-ATP_FITNESS_MULTIPLIER = 2.0
 
 
 # -----------------------------
@@ -59,6 +65,9 @@ def display_traits(bacterium):
     slow_print(f"Energy source: {nutritional.energy_source.name}")
     slow_print(f"Carbon source: {nutritional.carbon_source.name}")
     slow_print(f"Electron donor: {nutritional.electron_donor.name}")
+    slow_print(
+        f"Respiration: {bacterium.traits.respiration_strategy.name}"
+    )
     slow_print(f"Movement: {bacterium.traits.movement_strategy.name}")
 
 
@@ -73,12 +82,7 @@ def main():
     map_generator = MapGenerator(seed=SEED)
 
     board = map_generator.generate(
-        tile_count=MAP_SIZE,
-        environment_weights={
-            "deep_sea": 1,
-            "open_ocean": 1,
-            "island": 1,
-        }
+        tile_count=MAP_SIZE
     )
 
     # -----------------------------
@@ -97,6 +101,9 @@ def main():
 
     traits = TraitSet(
         nutritional_strategy=nutritional_strategy,
+        respiration_strategy=random.choice(
+            list(RespirationStrategy)
+        ),
         movement_strategy=random.choice(list(MovementStrategy)),
     )
 
@@ -119,9 +126,7 @@ def main():
         mutation_engine=mutation_engine,
     )
 
-    environmental_engine = EnvironmentalEffectEngine(
-        multiplier=ATP_FITNESS_MULTIPLIER
-    )
+    environmental_engine = EnvironmentalEffectEngine()
 
     human_player = HumanPlayer()
     renderer = BoardRenderer()
@@ -306,7 +311,10 @@ def main():
 
     slow_print("\n========== GAME ENDED ==========")
 
-    slow_print(f"Turns completed: {turn if not bacterium.alive else turn - 1}")
+    slow_print(
+        f"Turns completed: "
+        f"{turn if not bacterium.alive else turn - 1}"
+    )
     slow_print(f"Final ATP: {bacterium.atp}")
     slow_print(f"Final location: {bacterium.location}")
     slow_print(f"Alive: {bacterium.alive}")

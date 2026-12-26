@@ -17,6 +17,11 @@ class ElectronDonor(Enum):
     ORGANOTROPHY = "organotrophy"
 
 
+class RespirationStrategy(Enum):
+    AEROBIC = "aerobic"
+    ANAEROBIC = "anaerobic"
+
+
 class MovementStrategy(Enum):
     FLAGELLA = "flagella"
     NON_MOTILE = "non_motile"
@@ -42,4 +47,5 @@ class NutritionalStrategy:
 @dataclass(frozen=True)
 class TraitSet:
     nutritional_strategy: NutritionalStrategy
+    respiration_strategy: RespirationStrategy
     movement_strategy: MovementStrategy
