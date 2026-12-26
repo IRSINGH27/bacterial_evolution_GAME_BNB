@@ -47,8 +47,60 @@ class MovementEngine:
                 "Costs must be supplied for options 1, 2 and 3."
             )
 
-        if any(cost < 0 for cost in self.flagella_costs.values()):
-            raise ValueError("ATP costs cannot be negative.")
+        if any(
+            not isinstance(cost, int)
+            or isinstance(cost, bool)
+            or cost < 0
+            for cost in self.flagella_costs.values()
+        ):
+            raise ValueError("ATP costs must be non-negative integers.")
+
+    
+    # -----------------------------
+    # SAVE / LOAD STATE
+    # -----------------------------
+
+    def get_save_state(self):
+        return {
+            "dice": self.dice.get_save_state(),
+            "flagella_costs": self.flagella_costs.copy(),
+        }
+
+    def load_save_state(self, state):
+
+        if not isinstance(state, dict):
+            raise ValueError("Invalid movement engine save state.")
+
+        flagella_costs = state.get("flagella_costs")
+
+        if not isinstance(flagella_costs, dict):
+            raise ValueError("Invalid flagella costs in save file.")
+
+        try:
+            flagella_costs = {
+                int(option): cost
+                for option, cost in flagella_costs.items()
+            }
+        except (ValueError, TypeError):
+            raise ValueError("Invalid flagella cost options.")
+
+        if set(flagella_costs) != {1, 2, 3}:
+            raise ValueError("Invalid saved flagella costs.")
+
+        if any(
+            not isinstance(cost, int)
+            or isinstance(cost, bool)
+            or cost < 0
+            for cost in flagella_costs.values()
+        ):
+            raise ValueError("Invalid saved ATP costs.")
+
+        if "dice" not in state:
+            raise ValueError("Dice state is missing from save file.")
+
+        self.dice.load_save_state(state["dice"])
+        self.flagella_costs = flagella_costs
+
 
     def move(
         self,
@@ -57,7 +109,8 @@ class MovementEngine:
         flagella_option: Optional[int] = None,
         move_choice: Optional[bool] = None,
         direction_choice: Optional[str] = None,
-        direction_provider: Optional[Callable[[], str]] = None
+        direction_provider: Optional[Callable[[], str]] = None,
+        turn: Optional[int] = None
     ) -> MovementEvent:
 
         start = bacterium.location
@@ -85,17 +138,18 @@ class MovementEngine:
                 flagella_option,
                 move_choice,
                 direction_choice,
-                direction_provider
+                direction_provider,
+                turn
             )
 
         elif strategy == MovementStrategy.NON_MOTILE:
             self._move_non_motile(
-                bacterium, board, event
+                bacterium, board, event, turn
             )
 
         elif strategy == MovementStrategy.SHAPE_ADVANTAGE:
             self._move_shape_advantage(
-                bacterium, board, event
+                bacterium, board, event, turn
             )
 
         event.end = bacterium.location
@@ -132,7 +186,8 @@ class MovementEngine:
         option,
         move_choice,
         direction_choice,
-        direction_provider
+        direction_provider,
+        turn
     ):
 
         if option not in (1, 2, 3):
@@ -147,7 +202,6 @@ class MovementEngine:
 
         event.action = f"FLAGELLA_OPTION_{option}"
 
-        # OPTION 1: Human chooses move/pass and direction.
         if option == 1:
 
             if move_choice is None:
@@ -164,7 +218,6 @@ class MovementEngine:
                 direction_provider
             )
 
-        # OPTION 2: Binary die, then human chooses direction.
         elif option == 2:
 
             result = self.dice.roll_binary()
@@ -180,7 +233,6 @@ class MovementEngine:
                 direction_provider
             )
 
-        # OPTION 3: Both decisions are random.
         else:
 
             result = self.dice.roll_binary()
@@ -194,11 +246,11 @@ class MovementEngine:
             direction = self.dice.roll_direction()
 
         self._attempt_step(
-            bacterium, board, direction, event
+            bacterium, board, direction, event, turn
         )
 
     def _move_non_motile(
-        self, bacterium, board, event
+        self, bacterium, board, event, turn
     ):
 
         event.action = "NON_MOTILE"
@@ -214,11 +266,11 @@ class MovementEngine:
         direction = self.dice.roll_direction()
 
         self._attempt_step(
-            bacterium, board, direction, event
+            bacterium, board, direction, event, turn
         )
 
     def _move_shape_advantage(
-        self, bacterium, board, event
+        self, bacterium, board, event, turn
     ):
 
         event.action = "SHAPE_ADVANTAGE"
@@ -235,7 +287,7 @@ class MovementEngine:
             )
 
             self._attempt_step(
-                bacterium, board, direction, event
+                bacterium, board, direction, event, turn
             )
 
     @staticmethod
@@ -257,8 +309,9 @@ class MovementEngine:
 
         return direction
 
-
-    def _attempt_step(self, bacterium, board, direction, event):
+    def _attempt_step(
+        self, bacterium, board, direction, event, turn
+    ):
 
         current_tile = board.tiles.get(bacterium.location)
 
@@ -308,7 +361,10 @@ class MovementEngine:
             # Trigger mutation immediately on entering the new environment.
             if self.mutation_engine is not None:
 
-                mutation_event = self.mutation_engine.mutate(bacterium)
+                mutation_event = self.mutation_engine.mutate(
+                    bacterium,
+                    turn=turn
+                )
 
                 event.mutation_results.append(mutation_event)
 

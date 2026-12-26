@@ -3,7 +3,7 @@
   "mutation": {
     "distribution": {
       "type": "poisson",
-      "lambda": 1.0,
+      "lambda": 1,
       "description": "Controls the probability distribution of mutation magnitude. A lambda of 1.0 gives smaller mutation events a higher probability."
     },
     "deck": {

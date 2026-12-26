@@ -2,6 +2,7 @@
 import json
 import math
 import random
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import List, Optional
@@ -12,6 +13,7 @@ from organisms.traits import (
     ElectronDonor,
     RespirationStrategy,
     MovementStrategy,
+    TraitSet,
 )
 
 
@@ -21,9 +23,13 @@ from organisms.traits import (
 
 @dataclass
 class MutationEvent:
+    bacterium_id: str
+    turn: Optional[int]
     magnitude: int
     affected_categories: List[str]
     details: List[str]
+    old_traits: TraitSet
+    new_traits: TraitSet
 
 
 # -----------------------------
@@ -36,19 +42,23 @@ class MutationEngine:
         self,
         seed: Optional[int] = None,
         config_path: Optional[str] = None,
+        config_data: Optional[dict] = None,
     ):
 
         self.random = random.Random(seed)
 
-        # Load mutation configuration.
-        if config_path is None:
-            config_path = (
-                Path(__file__).resolve().parent.parent
-                / "data"
-                / "mutation.json"
-            )
+        if config_data is not None:
+            self.config = deepcopy(config_data)
 
-        self.config = self._load_config(config_path)
+        else:
+            if config_path is None:
+                config_path = (
+                    Path(__file__).resolve().parent.parent
+                    / "data"
+                    / "mutation.json"
+                )
+
+            self.config = self._load_config(config_path)
 
         mutation_config = self.config["mutation"]
 
@@ -56,9 +66,8 @@ class MutationEngine:
         deck = mutation_config["deck"]
         magnitude_config = mutation_config["magnitude"]
 
-        # Read settings.
         self.distribution_type = distribution["type"]
-        self.lambda_value = float(distribution["lambda"])
+        self.lambda_value = float(distribution["lambda"])+random.gauss(mu=0.0, sigma=.05)
 
         self.deck_size = int(deck["size"])
 
@@ -67,10 +76,8 @@ class MutationEngine:
 
         self.categories = mutation_config["mutable_categories"]
 
-        # Validate settings.
         self._validate_config()
 
-        # Generate mutation deck.
         self.mutation_deck = self._generate_mutation_deck()
 
     # -----------------------------
@@ -89,6 +96,10 @@ class MutationEngine:
 
         with config_path.open("r", encoding="utf-8") as file:
             return json.load(file)
+
+    def get_config_snapshot(self):
+
+        return deepcopy(self.config)
 
     def _validate_config(self):
 
@@ -151,7 +162,6 @@ class MutationEngine:
             for k in range(self.max_magnitude + 1)
         ]
 
-        # Normalize probabilities after applying magnitude cap.
         total_probability = sum(probabilities)
 
         probabilities = [
@@ -159,13 +169,11 @@ class MutationEngine:
             for probability in probabilities
         ]
 
-        # Convert probabilities into integer card counts.
         card_counts = [
             round(probability * self.deck_size)
             for probability in probabilities
         ]
 
-        # Correct rounding to maintain exact deck size.
         difference = self.deck_size - sum(card_counts)
         card_counts[0] += difference
 
@@ -199,17 +207,81 @@ class MutationEngine:
         return self.mutation_deck.pop()
 
     # -----------------------------
+    # SAVE / LOAD STATE
+    # -----------------------------
+
+    def get_save_state(self):
+
+        return {
+            "mutation_deck": self.mutation_deck.copy(),
+            "random_state": self.random.getstate(),
+        }
+
+    @staticmethod
+    def _state_to_tuple(value):
+
+        if isinstance(value, list):
+            return tuple(
+                MutationEngine._state_to_tuple(item)
+                for item in value
+            )
+
+        return value
+
+    def load_save_state(self, state):
+
+        if not isinstance(state, dict):
+            raise ValueError("Invalid mutation engine save state.")
+
+        deck = state.get("mutation_deck")
+        random_state = state.get("random_state")
+
+        if not isinstance(deck, list):
+            raise ValueError("Invalid mutation deck in save file.")
+
+        for magnitude in deck:
+            if (
+                not isinstance(magnitude, int)
+                or isinstance(magnitude, bool)
+                or not self.min_magnitude <= magnitude <= self.max_magnitude
+            ):
+                raise ValueError(
+                    f"Invalid mutation card magnitude: {magnitude}"
+                )
+
+        if len(deck) > self.deck_size:
+            raise ValueError("Saved mutation deck exceeds configured size.")
+
+        if not isinstance(random_state, (list, tuple)):
+            raise ValueError("Invalid mutation random state.")
+
+        restored_state = self._state_to_tuple(random_state)
+
+        test_random = random.Random()
+        test_random.setstate(restored_state)
+
+        self.mutation_deck = deck.copy()
+        self.random.setstate(restored_state)
+
+    # -----------------------------
     # APPLY MUTATION
     # -----------------------------
 
-    def mutate(self, bacterium):
+    def mutate(self, bacterium, turn: Optional[int] = None):
 
         magnitude = self.draw_mutation_card()
 
+        old_traits = bacterium.traits
+        new_traits = old_traits
+
         event = MutationEvent(
+            bacterium_id=bacterium.bacterium_id,
+            turn=turn,
             magnitude=magnitude,
             affected_categories=[],
             details=[],
+            old_traits=old_traits,
+            new_traits=new_traits,
         )
 
         event.details.append(
@@ -224,9 +296,6 @@ class MutationEngine:
             self.categories,
             magnitude,
         )
-
-        old_traits = bacterium.traits
-        new_traits = old_traits
 
         for category in selected:
 
@@ -302,5 +371,7 @@ class MutationEngine:
             )
 
         bacterium.replace_traits(new_traits)
+
+        event.new_traits = new_traits
 
         return event
