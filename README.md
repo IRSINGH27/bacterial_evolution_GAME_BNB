@@ -249,5 +249,5 @@ Undecided game parameters remain configurable rather than being
 assigned arbitrary values.
 
 ## Acknowledge
-**Game design:** Originated with the Bugbears of our lab.  
+**Game design:** Originated with the Bugbears (our Lab).  
 **Code development:** A collaboration between Inder Raj Singh and AI.
