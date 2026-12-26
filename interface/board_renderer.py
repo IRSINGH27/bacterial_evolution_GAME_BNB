@@ -1,5 +1,5 @@
 
-from typing import Dict, Tuple
+import time
 
 from world.board import Board
 from organisms.bacterium import Bacterium
@@ -7,8 +7,12 @@ from organisms.bacterium import Bacterium
 
 class BoardRenderer:
 
-    TILE_WIDTH = 5
+    TILE_WIDTH = 7
     TILE_HEIGHT = 3
+
+    ROW_DELAY = 0.06
+    MAP_START_DELAY = 0.5
+    MAP_END_DELAY = 0.8
 
     ENVIRONMENT_SYMBOLS = {
         "DEEP_SEA": "D",
@@ -25,7 +29,6 @@ class BoardRenderer:
             print("The board is empty.")
             return
 
-        # Determine coordinate bounds
         coordinates = list(board.tiles.keys())
 
         min_x = min(x for x, y in coordinates)
@@ -33,8 +36,7 @@ class BoardRenderer:
         min_y = min(y for x, y in coordinates)
         max_y = max(y for x, y in coordinates)
 
-        # Convert grid coordinates into display coordinates.
-        # Diagonal directions receive their own visual spacing.
+        # Scatter tiles using their existing grid coordinates
         positions = {}
 
         for x, y in coordinates:
@@ -43,7 +45,6 @@ class BoardRenderer:
 
             positions[(x, y)] = (display_x, display_y)
 
-        # Determine canvas size
         canvas_width = max(
             px for px, py in positions.values()
         ) + self.TILE_WIDTH + 2
@@ -62,9 +63,8 @@ class BoardRenderer:
 
             px, py = positions[coordinate]
 
-            environment_name = tile.environment.name
             symbol = self.environment_symbols.get(
-                environment_name, "?"
+                tile.environment.name, "?"
             )
 
             is_player = (
@@ -75,7 +75,6 @@ class BoardRenderer:
             if is_player:
                 symbol = "@"
 
-            # Octagonal-style tile
             tile_art = [
                 " /---\\ ",
                 "|  {}  |".format(symbol),
@@ -95,14 +94,20 @@ class BoardRenderer:
                     ):
                         canvas[draw_y][draw_x] = character
 
-        # Print board
+        # Progressive map display
         print("\n--- BOARD ---\n")
+        time.sleep(self.MAP_START_DELAY)
 
         for row in canvas:
-            print("".join(row).rstrip())
+            print("".join(row).rstrip(), flush=True)
+            time.sleep(self.ROW_DELAY)
+
+        time.sleep(self.MAP_END_DELAY)
 
         print("\nLegend:")
         print("@ = Your bacterium")
         print("D = Deep Sea")
         print("O = Open Ocean")
         print("I = Island")
+
+        time.sleep(0.5)
