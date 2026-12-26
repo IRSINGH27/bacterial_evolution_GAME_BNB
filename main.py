@@ -22,7 +22,7 @@ from interface.board_renderer import BoardRenderer
 # GAME SETTINGS
 # -----------------------------
 
-SEED = 42
+SEED = None
 MAP_SIZE = 30
 STARTING_ATP = 100
 MAX_TURNS = 100
