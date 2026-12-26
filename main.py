@@ -1,5 +1,6 @@
 
 import random
+import time
 
 from world.map_generator import MapGenerator
 from organisms.bacterium import Bacterium
@@ -30,14 +31,35 @@ MAX_TURNS = 100
 ATP_FITNESS_MULTIPLIER = 2.0
 
 
+# -----------------------------
+# DISPLAY SETTINGS
+# -----------------------------
+
+SECTION_DELAY = 0.8
+TEXT_DELAY = 0.015
+
+
+def pause(duration=SECTION_DELAY):
+    time.sleep(duration)
+
+
+def slow_print(message, delay=TEXT_DELAY):
+
+    for character in str(message):
+        print(character, end="", flush=True)
+        time.sleep(delay)
+
+    print()
+
+
 def display_traits(bacterium):
 
     nutritional = bacterium.traits.nutritional_strategy
 
-    print(f"Energy source: {nutritional.energy_source.name}")
-    print(f"Carbon source: {nutritional.carbon_source.name}")
-    print(f"Electron donor: {nutritional.electron_donor.name}")
-    print(f"Movement: {bacterium.traits.movement_strategy.name}")
+    slow_print(f"Energy source: {nutritional.energy_source.name}")
+    slow_print(f"Carbon source: {nutritional.carbon_source.name}")
+    slow_print(f"Electron donor: {nutritional.electron_donor.name}")
+    slow_print(f"Movement: {bacterium.traits.movement_strategy.name}")
 
 
 def main():
@@ -108,14 +130,19 @@ def main():
     # INITIAL GAME DISPLAY
     # -----------------------------
 
-    print("\n========== BACTERIAL EVOLUTION ==========")
+    slow_print("\n========== BACTERIAL EVOLUTION ==========")
+    pause()
 
-    print(f"\nBacterium: {bacterium.name}")
-    print(f"ATP: {bacterium.atp}")
-    print(f"Starting location: {bacterium.location}")
+    slow_print(f"\nBacterium: {bacterium.name}")
+    slow_print(f"ATP: {bacterium.atp}")
+    slow_print(f"Starting location: {bacterium.location}")
 
-    print("\nInitial traits:")
+    pause()
+
+    slow_print("\nInitial traits:")
     display_traits(bacterium)
+
+    pause()
 
     renderer.render(board, bacterium)
 
@@ -129,10 +156,13 @@ def main():
 
         while turn <= MAX_TURNS and bacterium.alive:
 
-            print(f"\n========== TURN {turn} ==========")
+            slow_print(f"\n========== TURN {turn} ==========")
+            pause()
 
-            print(f"\nStarting ATP: {bacterium.atp}")
-            print(f"Location: {bacterium.location}")
+            slow_print(f"\nStarting ATP: {bacterium.atp}")
+            slow_print(f"Location: {bacterium.location}")
+
+            pause()
 
             # -----------------------------
             # ENVIRONMENTAL FITNESS
@@ -140,9 +170,11 @@ def main():
 
             current_tile = board.get_tile(bacterium.location)
 
-            print("\n========== ENVIRONMENTAL EFFECT ==========")
+            slow_print("\n========== ENVIRONMENTAL EFFECT ==========")
+            pause()
 
-            print(f"Environment: {current_tile.environment.name}")
+            slow_print(f"Environment: {current_tile.environment.name}")
+            pause()
 
             environmental_event = environmental_engine.evaluate(
                 bacterium,
@@ -151,40 +183,45 @@ def main():
 
             if environmental_event:
 
-                print("\nTrait fitness:")
+                slow_print("\nTrait fitness:")
 
                 for category, fitness in environmental_event.trait_fitness.items():
-                    print(f"{category}: {fitness:+d}")
+                    slow_print(f"{category}: {fitness:+d}")
 
-                print(
-                    f"\nTotal fitness: "
+                pause()
+
+                slow_print(
+                    f"Total fitness: "
                     f"{environmental_event.total_fitness:+d}"
                 )
 
-                print(
+                slow_print(
                     f"ATP multiplier: "
                     f"{environmental_event.multiplier}"
                 )
 
-                print(
+                slow_print(
                     f"ATP adjustment: "
                     f"{environmental_event.atp_adjustment:+.2f}"
                 )
 
-                print(
+                slow_print(
                     f"Actual ATP change: "
                     f"{environmental_event.actual_atp_change:+.2f}"
                 )
 
-            print(f"ATP after environmental effect: {bacterium.atp}")
+            pause()
 
-            # Check survival before movement
+            slow_print(f"ATP after environmental effect: {bacterium.atp}")
+
             if not bacterium.alive:
-                print("\nBacterium died from ATP depletion.")
+                slow_print("\nBacterium died from ATP depletion.")
                 break
 
+            pause()
+
             # -----------------------------
-            # DISPLAY CURRENT MAP
+            # DISPLAY MAP
             # -----------------------------
 
             renderer.render(board, bacterium)
@@ -193,7 +230,8 @@ def main():
             # HUMAN MOVEMENT
             # -----------------------------
 
-            print("\n========== YOUR TURN ==========")
+            slow_print("\n========== YOUR TURN ==========")
+            pause()
 
             choices = human_player.choose_movement(
                 bacterium,
@@ -210,39 +248,52 @@ def main():
             # MOVEMENT RESULTS
             # -----------------------------
 
-            print("\n========== MOVEMENT RESULT ==========")
+            slow_print("\n========== MOVEMENT RESULT ==========")
+            pause()
 
-            print(f"Action: {event.action}")
-            print(f"Moved: {event.moved}")
-            print(f"Starting position: {event.start}")
-            print(f"Ending position: {event.end}")
+            slow_print(f"Action: {event.action}")
+            slow_print(f"Moved: {event.moved}")
+            slow_print(f"Starting position: {event.start}")
+            slow_print(f"Ending position: {event.end}")
+
+            pause()
 
             for detail in event.details:
-                print(detail)
+                slow_print(detail)
+                pause(0.3)
+
+            pause()
 
             # -----------------------------
             # UPDATED BACTERIUM STATUS
             # -----------------------------
 
-            print("\n========== UPDATED STATUS ==========")
+            slow_print("\n========== UPDATED STATUS ==========")
+            pause()
 
-            print(f"ATP: {bacterium.atp}")
-            print(f"Location: {bacterium.location}")
-            print(f"Alive: {bacterium.alive}")
+            slow_print(f"ATP: {bacterium.atp}")
+            slow_print(f"Location: {bacterium.location}")
+            slow_print(f"Alive: {bacterium.alive}")
 
-            print("\nCurrent traits:")
+            pause()
+
+            slow_print("\nCurrent traits:")
             display_traits(bacterium)
+
+            pause()
 
             renderer.render(board, bacterium)
 
             if not bacterium.alive:
-                print("\nBacterium died.")
+                slow_print("\nBacterium died.")
                 break
 
             turn += 1
 
+            pause()
+
         if turn > MAX_TURNS:
-            print("\nMaximum turn limit reached.")
+            slow_print("\nMaximum turn limit reached.")
 
     except (KeyboardInterrupt, EOFError):
         print("\n\nGame stopped by player.")
@@ -251,15 +302,17 @@ def main():
     # GAME SUMMARY
     # -----------------------------
 
-    print("\n========== GAME ENDED ==========")
+    pause()
 
-    print(f"Turns completed: {turn if not bacterium.alive else turn - 1}")
-    print(f"Final ATP: {bacterium.atp}")
-    print(f"Final location: {bacterium.location}")
-    print(f"Alive: {bacterium.alive}")
+    slow_print("\n========== GAME ENDED ==========")
+
+    slow_print(f"Turns completed: {turn if not bacterium.alive else turn - 1}")
+    slow_print(f"Final ATP: {bacterium.atp}")
+    slow_print(f"Final location: {bacterium.location}")
+    slow_print(f"Alive: {bacterium.alive}")
 
     if bacterium.death_reason:
-        print(f"Death reason: {bacterium.death_reason}")
+        slow_print(f"Death reason: {bacterium.death_reason}")
 
 
 if __name__ == "__main__":
