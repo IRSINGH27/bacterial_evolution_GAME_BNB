@@ -39,7 +39,7 @@ class MovementEngine:
         self.flagella_costs = (
             flagella_costs
             if flagella_costs is not None
-            else {1: 0, 2: 0, 3: 0}
+            else {1: 2, 2: 1, 3: 0}
         )
 
         if set(self.flagella_costs) != {1, 2, 3}:

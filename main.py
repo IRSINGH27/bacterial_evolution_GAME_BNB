@@ -2,7 +2,6 @@
 import random
 
 from world.map_generator import MapGenerator
-from world.environment import Environment
 from organisms.bacterium import Bacterium
 from organisms.traits import (
     EnergySource,
@@ -14,6 +13,7 @@ from organisms.traits import (
 )
 from organisms.mutation import MutationEngine
 from mechanics.movement import MovementEngine
+from mechanics.environmental_effect import EnvironmentalEffectEngine
 from players.human import HumanPlayer
 from interface.board_renderer import BoardRenderer
 
@@ -26,6 +26,18 @@ SEED = None
 MAP_SIZE = 30
 STARTING_ATP = 100
 MAX_TURNS = 100
+
+ATP_FITNESS_MULTIPLIER = 2.0
+
+
+def display_traits(bacterium):
+
+    nutritional = bacterium.traits.nutritional_strategy
+
+    print(f"Energy source: {nutritional.energy_source.name}")
+    print(f"Carbon source: {nutritional.carbon_source.name}")
+    print(f"Electron donor: {nutritional.electron_donor.name}")
+    print(f"Movement: {bacterium.traits.movement_strategy.name}")
 
 
 def main():
@@ -85,6 +97,10 @@ def main():
         mutation_engine=mutation_engine,
     )
 
+    environmental_engine = EnvironmentalEffectEngine(
+        multiplier=ATP_FITNESS_MULTIPLIER
+    )
+
     human_player = HumanPlayer()
     renderer = BoardRenderer()
 
@@ -99,10 +115,7 @@ def main():
     print(f"Starting location: {bacterium.location}")
 
     print("\nInitial traits:")
-    print(f"Energy source: {traits.nutritional_strategy.energy_source.name}")
-    print(f"Carbon source: {traits.nutritional_strategy.carbon_source.name}")
-    print(f"Electron donor: {traits.nutritional_strategy.electron_donor.name}")
-    print(f"Movement: {traits.movement_strategy.name}")
+    display_traits(bacterium)
 
     renderer.render(board, bacterium)
 
@@ -113,15 +126,67 @@ def main():
     turn = 1
 
     try:
-        while turn <= MAX_TURNS:
+
+        while turn <= MAX_TURNS and bacterium.alive:
 
             print(f"\n========== TURN {turn} ==========")
 
-            print(f"\nATP: {bacterium.atp}")
+            print(f"\nStarting ATP: {bacterium.atp}")
             print(f"Location: {bacterium.location}")
-            print(f"Movement: {bacterium.traits.movement_strategy.name}")
 
-            # Display current map
+            # -----------------------------
+            # ENVIRONMENTAL FITNESS
+            # -----------------------------
+
+            current_tile = board.get_tile(bacterium.location)
+
+            print("\n========== ENVIRONMENTAL EFFECT ==========")
+
+            print(f"Environment: {current_tile.environment.name}")
+
+            environmental_event = environmental_engine.evaluate(
+                bacterium,
+                current_tile.environment,
+            )
+
+            if environmental_event:
+
+                print("\nTrait fitness:")
+
+                for category, fitness in environmental_event.trait_fitness.items():
+                    print(f"{category}: {fitness:+d}")
+
+                print(
+                    f"\nTotal fitness: "
+                    f"{environmental_event.total_fitness:+d}"
+                )
+
+                print(
+                    f"ATP multiplier: "
+                    f"{environmental_event.multiplier}"
+                )
+
+                print(
+                    f"ATP adjustment: "
+                    f"{environmental_event.atp_adjustment:+.2f}"
+                )
+
+                print(
+                    f"Actual ATP change: "
+                    f"{environmental_event.actual_atp_change:+.2f}"
+                )
+
+            print(f"ATP after environmental effect: {bacterium.atp}")
+
+            # Check survival before movement
+            if not bacterium.alive:
+                print("\nBacterium died from ATP depletion.")
+                break
+
+            # -----------------------------
+            # DISPLAY CURRENT MAP
+            # -----------------------------
+
             renderer.render(board, bacterium)
 
             # -----------------------------
@@ -166,34 +231,35 @@ def main():
             print(f"Alive: {bacterium.alive}")
 
             print("\nCurrent traits:")
-            print(
-                f"Energy source: "
-                f"{bacterium.traits.nutritional_strategy.energy_source.name}"
-            )
-            print(
-                f"Carbon source: "
-                f"{bacterium.traits.nutritional_strategy.carbon_source.name}"
-            )
-            print(
-                f"Electron donor: "
-                f"{bacterium.traits.nutritional_strategy.electron_donor.name}"
-            )
-            print(f"Movement: {bacterium.traits.movement_strategy.name}")
+            display_traits(bacterium)
 
-            # Display updated map
             renderer.render(board, bacterium)
+
+            if not bacterium.alive:
+                print("\nBacterium died.")
+                break
 
             turn += 1
 
-        print("\nMaximum turn limit reached.")
+        if turn > MAX_TURNS:
+            print("\nMaximum turn limit reached.")
 
     except (KeyboardInterrupt, EOFError):
         print("\n\nGame stopped by player.")
 
+    # -----------------------------
+    # GAME SUMMARY
+    # -----------------------------
+
     print("\n========== GAME ENDED ==========")
-    print(f"Turns completed: {turn - 1}")
+
+    print(f"Turns completed: {turn if not bacterium.alive else turn - 1}")
     print(f"Final ATP: {bacterium.atp}")
     print(f"Final location: {bacterium.location}")
+    print(f"Alive: {bacterium.alive}")
+
+    if bacterium.death_reason:
+        print(f"Death reason: {bacterium.death_reason}")
 
 
 if __name__ == "__main__":
