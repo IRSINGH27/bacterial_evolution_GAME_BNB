@@ -13,6 +13,7 @@ from organisms.lineage import Lineage
 from organisms.environmental_fitness import (
     copy_environmental_fitness,
     validate_fitness_signs,
+    get_bacterium_fitness,
 )
 from organisms.traits import (
     EnergySource,
@@ -58,8 +59,8 @@ class SimulationGame:
     """
     Runs one complete headless bacterial evolution game.
 
-    Candidate fitness tables can be supplied independently
-    for parameter optimization.
+    Records individual and population-level data
+    at every simulation turn.
     """
 
     def __init__(
@@ -69,10 +70,6 @@ class SimulationGame:
         seed=None,
         fitness_table=None,
     ):
-
-        # ------------------------------------------
-        # VALIDATE CONFIGURATION
-        # ------------------------------------------
 
         if not isinstance(game_config, dict):
             raise ValueError(
@@ -97,9 +94,7 @@ class SimulationGame:
             ["atp_fitness_multiplier"]
         )
 
-        # ------------------------------------------
-        # CANDIDATE FITNESS TABLE
-        # ------------------------------------------
+        # Candidate fitness table
 
         self.fitness_table = copy_environmental_fitness(
             fitness_table
@@ -109,9 +104,7 @@ class SimulationGame:
             self.fitness_table
         )
 
-        # ------------------------------------------
-        # RANDOM SEED
-        # ------------------------------------------
+        # Random seed
 
         if seed is None:
             seed = game_settings.get("seed")
@@ -136,9 +129,7 @@ class SimulationGame:
 
         self.game_config["game"]["seed"] = seed
 
-        # ------------------------------------------
-        # BOT STRATEGIES
-        # ------------------------------------------
+        # Bot strategies
 
         if bot_strategies is None:
             bot_strategies = ["random"] * self.player_count
@@ -157,9 +148,7 @@ class SimulationGame:
             for strategy in bot_strategies
         ]
 
-        # ------------------------------------------
-        # GAME STATE
-        # ------------------------------------------
+        # Game state
 
         self.round_number = 1
         self.players = []
@@ -168,9 +157,11 @@ class SimulationGame:
         self.completed = False
         self.results = None
 
-        # ------------------------------------------
-        # GAME ENGINES
-        # ------------------------------------------
+        # New: population history
+
+        self.population_history = []
+
+        # Game engines
 
         self.environmental_engine = EnvironmentalEffectEngine(
             multiplier=self.atp_multiplier,
@@ -179,9 +170,7 @@ class SimulationGame:
 
         self.necrosis_engine = NecrosisEngine()
 
-        # ------------------------------------------
-        # INITIALIZE WORLD AND PLAYERS
-        # ------------------------------------------
+        # Initialize world and players
 
         self._initialize_world()
         self._initialize_players()
@@ -191,7 +180,6 @@ class SimulationGame:
     # --------------------------------------------------
 
     def _initialize_world(self):
-        """Generate the board using the configured world seed."""
 
         map_generator = MapGenerator(
             seed=self.seed
@@ -212,7 +200,6 @@ class SimulationGame:
     # --------------------------------------------------
 
     def _initialize_players(self):
-        """Create independent bacteria, lineages and bot engines."""
 
         starting_locations = self.random.sample(
             list(self.board.tiles.keys()),
@@ -246,10 +233,6 @@ class SimulationGame:
         bacterium_id = f"B{player_number}"
         lineage_id = f"L{player_number:03d}"
 
-        # ------------------------------------------
-        # GENERATE TRAITS
-        # ------------------------------------------
-
         nutritional_strategy = NutritionalStrategy(
             energy_source=self.random.choice(
                 list(EnergySource)
@@ -272,10 +255,6 @@ class SimulationGame:
             ),
         )
 
-        # ------------------------------------------
-        # CREATE BACTERIUM
-        # ------------------------------------------
-
         bacterium = Bacterium(
             bacterium_id=bacterium_id,
             name=f"Simulation Bacterium {player_number}",
@@ -285,10 +264,6 @@ class SimulationGame:
             created_turn=0,
         )
 
-        # ------------------------------------------
-        # CREATE LINEAGE
-        # ------------------------------------------
-
         lineage = Lineage(
             lineage_id=lineage_id,
             name=f"Simulation Lineage {player_number}",
@@ -296,17 +271,11 @@ class SimulationGame:
             created_turn=0,
         )
 
-        # ------------------------------------------
-        # GENERATE INDEPENDENT SEEDS
-        # ------------------------------------------
+        # Independent random seeds
 
         mutation_seed = self.random.getrandbits(64)
         movement_seed = self.random.getrandbits(64)
         controller_seed = self.random.getrandbits(64)
-
-        # ------------------------------------------
-        # CREATE MUTATION ENGINE
-        # ------------------------------------------
 
         mutation_engine = MutationEngine(
             seed=mutation_seed,
@@ -315,19 +284,11 @@ class SimulationGame:
             },
         )
 
-        # ------------------------------------------
-        # CREATE MOVEMENT ENGINE
-        # ------------------------------------------
-
         movement_engine = MovementEngine(
             seed=movement_seed,
             mutation_engine=mutation_engine,
             necrosis_engine=self.necrosis_engine,
         )
-
-        # ------------------------------------------
-        # CREATE BOT
-        # ------------------------------------------
 
         controller = BotPlayer(
             player_id=player_id,
@@ -341,20 +302,12 @@ class SimulationGame:
             self.atp_multiplier
         )
 
-        # ------------------------------------------
-        # INITIALIZE METRICS
-        # ------------------------------------------
-
         metrics = SimulationMetrics(
             bacterium_id=bacterium_id,
             initial_atp=self.starting_atp,
         )
 
         metrics.update_final_state(bacterium)
-
-        # ------------------------------------------
-        # RETURN PLAYER
-        # ------------------------------------------
 
         return SimulationPlayer(
             player_id=player_id,
@@ -367,11 +320,46 @@ class SimulationGame:
         )
 
     # --------------------------------------------------
+    # POPULATION HISTORY
+    # --------------------------------------------------
+
+    def _record_population_state(self, turn):
+
+        alive = [
+            player for player in self.players
+            if player.alive
+        ]
+
+        dead = [
+            player for player in self.players
+            if not player.alive
+        ]
+
+        self.population_history.append({
+            "turn": turn,
+            "population": len(self.players),
+            "alive": len(alive),
+            "dead": len(dead),
+
+            "mean_atp": (
+                sum(
+                    player.bacterium.atp
+                    for player in alive
+                ) / len(alive)
+                if alive else 0.0
+            ),
+
+            "total_atp": sum(
+                player.bacterium.atp
+                for player in alive
+            ),
+        })
+
+    # --------------------------------------------------
     # ENVIRONMENTAL EFFECTS
     # --------------------------------------------------
 
     def _apply_environmental_effect(self, player):
-        """Apply environmental ATP changes and check survival."""
 
         bacterium = player.bacterium
 
@@ -382,7 +370,7 @@ class SimulationGame:
         if current_tile is None:
             raise ValueError(
                 f"Bacterium {bacterium.bacterium_id} "
-                f"is located outside the board."
+                "is located outside the board."
             )
 
         event = self.environmental_engine.evaluate(
@@ -391,26 +379,26 @@ class SimulationGame:
         )
 
         if event is not None:
+
             player.metrics.record_atp_change(
                 event.actual_atp_change
             )
 
-        if not self.necrosis_engine.evaluate(bacterium):
+        survived = self.necrosis_engine.evaluate(
+            bacterium
+        )
 
-            player.metrics.update_final_state(
-                bacterium
-            )
+        player.metrics.update_final_state(
+            bacterium
+        )
 
-            return False
-
-        return True
+        return survived
 
     # --------------------------------------------------
     # MOVEMENT
     # --------------------------------------------------
 
     def _apply_movement(self, player):
-        """Execute one bot movement decision."""
 
         bacterium = player.bacterium
 
@@ -431,6 +419,7 @@ class SimulationGame:
         )
 
         for mutation_event in movement_event.mutation_results:
+
             player.lineage.record_mutation(
                 mutation_event
             )
@@ -442,26 +431,112 @@ class SimulationGame:
     # --------------------------------------------------
 
     def _run_player_turn(self, player):
-        """Execute one complete turn for a living bacterium."""
 
         if not player.alive:
             return
 
-        survived_environment = (
-            self._apply_environmental_effect(player)
+        bacterium = player.bacterium
+        metrics = player.metrics
+
+        atp_start = bacterium.atp
+
+        current_tile = self.board.get_tile(
+            bacterium.location
         )
 
-        if not survived_environment:
-            return
+        if current_tile is None:
+            raise ValueError(
+                f"Bacterium {bacterium.bacterium_id} "
+                "is located outside the board."
+            )
 
-        self._apply_movement(player)
+        environment = current_tile.environment
 
-        if player.alive:
-            player.metrics.record_turn()
-
-        player.metrics.update_final_state(
-            player.bacterium
+        environmental_event = self.environmental_engine.evaluate(
+            bacterium,
+            environment,
         )
+
+        environmental_atp_change = 0.0
+        environmental_fitness = {}
+
+        if environmental_event is not None:
+
+            environmental_atp_change = (
+                environmental_event.actual_atp_change
+            )
+
+            environmental_fitness = (
+                environmental_event.trait_fitness
+            )
+
+            metrics.record_atp_change(
+                environmental_atp_change
+            )
+
+        movement_event = None
+
+        survived_environment = self.necrosis_engine.evaluate(
+            bacterium
+        )
+
+        if survived_environment:
+
+            movement_event = self._apply_movement(
+                player
+            )
+
+            if bacterium.alive:
+                metrics.record_turn()
+
+        mutation_events = (
+            movement_event.mutation_results
+            if movement_event is not None
+            else []
+        )
+
+        actual_trait_changes = sum(
+            len(
+                getattr(
+                    event,
+                    "changed_categories",
+                    [],
+                )
+            )
+            for event in mutation_events
+        )
+
+        metrics.record_observation(
+            turn=self.round_number,
+            atp_start=atp_start,
+            environment=environment,
+            environmental_fitness=environmental_fitness,
+            environmental_atp_change=environmental_atp_change,
+
+            movement_atp_cost=(
+                movement_event.atp_spent
+                if movement_event is not None
+                else 0.0
+            ),
+
+            moved=(
+                movement_event.moved
+                if movement_event is not None
+                else False
+            ),
+
+            environment_transitions=(
+                len(movement_event.environment_transitions)
+                if movement_event is not None
+                else 0
+            ),
+
+            mutation_count=len(mutation_events),
+            actual_trait_changes=actual_trait_changes,
+            bacterium=bacterium,
+        )
+
+        metrics.update_final_state(bacterium)
 
     # --------------------------------------------------
     # GAME TERMINATION
@@ -502,12 +577,11 @@ class SimulationGame:
     # --------------------------------------------------
 
     def run(self):
-        """Run the complete headless game."""
 
         if self.completed:
             return self.results
 
-        # Initial survival check.
+        # Initial survival checks
 
         for player in self.players:
 
@@ -519,7 +593,11 @@ class SimulationGame:
                     player.bacterium
                 )
 
-        # Main game loop.
+        # Record initial population
+
+        self._record_population_state(0)
+
+        # Main game loop
 
         while self.round_number <= self.max_turns:
 
@@ -536,14 +614,21 @@ class SimulationGame:
                 if self._check_termination():
                     break
 
+            # Record the population after this round
+
+            self._record_population_state(
+                self.round_number
+            )
+
             if self._check_termination():
                 break
 
             self.round_number += 1
 
-        # Final metrics.
+        # Final metrics
 
         for player in self.players:
+
             player.metrics.update_final_state(
                 player.bacterium
             )
@@ -558,7 +643,6 @@ class SimulationGame:
     # --------------------------------------------------
 
     def get_results(self):
-        """Return a structured summary of the simulation."""
 
         survivors = self._get_survivors()
 
@@ -570,9 +654,11 @@ class SimulationGame:
                 "name": player.bacterium.name,
                 "strategy": player.controller.strategy_name,
                 "lineage_id": player.lineage.lineage_id,
+
                 "lineage_mutations": (
                     player.lineage.total_mutation_events
                 ),
+
                 "metrics": player.metrics.to_dict(),
             }
 
@@ -584,17 +670,32 @@ class SimulationGame:
 
         return {
             "seed": self.seed,
+
             "rounds_completed": min(
                 self.round_number,
                 self.max_turns,
             ),
+
             "max_turns": self.max_turns,
             "completed": self.completed,
+
             "winner": winner_id,
+
             "survivor_count": len(survivors),
+
             "survivors": [
                 player.player_id
                 for player in survivors
             ],
+
             "players": player_results,
+
+            # New population-level history
+            "population_history": self.population_history,
+
+            # New individual-level history
+            "player_history": {
+                player.player_id: player.metrics.history
+                for player in self.players
+            },
         }

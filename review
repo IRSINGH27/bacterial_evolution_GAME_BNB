@@ -1,0 +1,7038 @@
+
+========== BAYESIAN OPTIMIZATION ==========
+Trials: 50
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 10 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 30 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 9 cards
+  1 changes: 26 cards
+  2 changes: 34 cards
+  3 changes: 31 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 17 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 20 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 16 cards
+  1 changes: 32 cards
+  2 changes: 31 cards
+  3 changes: 21 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 27 cards
+  1 changes: 37 cards
+  2 changes: 25 cards
+  3 changes: 11 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 18 cards
+  1 changes: 34 cards
+  2 changes: 30 cards
+  3 changes: 18 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 38 cards
+  1 changes: 37 cards
+  2 changes: 19 cards
+  3 changes: 6 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 33 cards
+  1 changes: 38 cards
+  2 changes: 21 cards
+  3 changes: 8 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 32 cards
+  1 changes: 37 cards
+  2 changes: 22 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 51 cards
+  1 changes: 34 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 70 cards
+  1 changes: 25 cards
+  2 changes: 4 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 61 cards
+  1 changes: 30 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 50 cards
+  1 changes: 35 cards
+  2 changes: 12 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 72 cards
+  1 changes: 24 cards
+  2 changes: 4 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 41 cards
+  1 changes: 37 cards
+  2 changes: 17 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 35 cards
+  1 changes: 38 cards
+  2 changes: 20 cards
+  3 changes: 7 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 47 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 3 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 53 cards
+  1 changes: 34 cards
+  2 changes: 11 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 31 cards
+  1 changes: 37 cards
+  2 changes: 23 cards
+  3 changes: 9 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 63 cards
+  1 changes: 29 cards
+  2 changes: 7 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 65 cards
+  1 changes: 28 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 74 cards
+  1 changes: 23 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 46 cards
+  1 changes: 36 cards
+  2 changes: 14 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 55 cards
+  1 changes: 33 cards
+  2 changes: 10 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 59 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 57 cards
+  1 changes: 32 cards
+  2 changes: 9 cards
+  3 changes: 2 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 77 cards
+  1 changes: 20 cards
+  2 changes: 3 cards
+  3 changes: 0 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 60 cards
+  1 changes: 31 cards
+  2 changes: 8 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 42 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 5 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 68 cards
+  1 changes: 26 cards
+  2 changes: 5 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 66 cards
+  1 changes: 27 cards
+  2 changes: 6 cards
+  3 changes: 1 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 43 cards
+  1 changes: 37 cards
+  2 changes: 16 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+Mutation deck generated:
+  0 changes: 45 cards
+  1 changes: 36 cards
+  2 changes: 15 cards
+  3 changes: 4 cards
+  Total cards: 100
+
+========== OPTIMIZATION RESULTS ==========
+Completed trials: 50
+Best balance score: 0.9017
+
+Best parameters:
+  atp_multiplier: 1.0550
+  energy_source_scale: 0.7985
+  carbon_source_scale: 2.0094
+  electron_donor_scale: 1.6120
+  respiration_scale: 0.7101
+  mutation_lambda: 0.5162
+
+Best aggregate metrics:
+  total_bacteria: 20
+  total_survivors: 20
+  survival_rate: 1.0000
+  mean_final_atp: 305.6641
+  mean_survivor_atp: 305.6641
+  mean_atp_gained: 245.3514
+  mean_atp_consumed: 39.6874
+  mean_atp_balance: 205.6641
+  mean_turns_survived: 100.0000
+  total_movement_attempts: 2000
+  total_successful_moves: 920
+  movement_success_rate: 0.4600
+  mean_environment_transitions: 26.9000
+  mean_mutations: 26.9000
+  mean_mutation_categories_selected: 13.1500
+  mean_actual_trait_changes: 7.0000
+  total_environment_transitions: 538
+  total_mutations: 538
+  total_mutation_categories_selected: 263
+  total_actual_trait_changes: 140
+  death_reasons: {}

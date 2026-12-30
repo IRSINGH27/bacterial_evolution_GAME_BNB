@@ -1,0 +1,87 @@
+{
+    "games": 10,
+    "bacteria": 20,
+    "survivors": 20,
+    "deaths": 0,
+    "survival_rate": 1.0,
+    "death_reasons": {},
+    "descriptive_statistics": {
+        "initial_atp": {
+            "count": 20,
+            "mean": 100.0,
+            "std": 0.0,
+            "min": 100.0,
+            "max": 100.0
+        },
+        "final_atp": {
+            "count": 20,
+            "mean": 338.7,
+            "std": 164.62880095919778,
+            "min": 61.0,
+            "max": 682.0
+        },
+        "turns_survived": {
+            "count": 20,
+            "mean": 100.0,
+            "std": 0.0,
+            "min": 100.0,
+            "max": 100.0
+        },
+        "atp_gained": {
+            "count": 20,
+            "mean": 301.5,
+            "std": 148.90035523622396,
+            "min": 114.0,
+            "max": 612.0
+        },
+        "atp_consumed": {
+            "count": 20,
+            "mean": 62.8,
+            "std": 43.51841715387805,
+            "min": 3.0,
+            "max": 167.0
+        },
+        "movement_attempts": {
+            "count": 20,
+            "mean": 100.0,
+            "std": 0.0,
+            "min": 100.0,
+            "max": 100.0
+        },
+        "successful_moves": {
+            "count": 20,
+            "mean": 45.85,
+            "std": 9.460583046458996,
+            "min": 23.0,
+            "max": 63.0
+        },
+        "environment_transitions": {
+            "count": 20,
+            "mean": 24.8,
+            "std": 14.544306174763483,
+            "min": 1.0,
+            "max": 48.0
+        },
+        "mutations": {
+            "count": 20,
+            "mean": 24.8,
+            "std": 14.544306174763483,
+            "min": 1.0,
+            "max": 48.0
+        },
+        "mutation_categories_selected": {
+            "count": 20,
+            "mean": 22.9,
+            "std": 14.138041254937537,
+            "min": 1.0,
+            "max": 48.0
+        },
+        "actual_trait_changes": {
+            "count": 20,
+            "mean": 12.55,
+            "std": 8.230079618467599,
+            "min": 0.0,
+            "max": 29.0
+        }
+    }
+}

@@ -153,11 +153,12 @@ class SimulationRunner:
     # --------------------------------------------------
 
     def _generate_seeds(self):
-        """Generate deterministic, unique seeds for each game."""
+        """Generate independent random seeds for each game."""
+        import secrets
 
         return [
-            self.seed + index
-            for index in range(self.games_per_batch)
+            secrets.randbelow(2**32)
+            for _ in range(self.games_per_batch)
         ]
 
     # --------------------------------------------------

@@ -1,0 +1,35 @@
+========== OPTIMIZATION RESULTS ==========
+
+Completed trials: 50
+Best balance score: 0.883847
+
+Best parameters:
+  atp_multiplier: 0.738333
+  energy_source_scale: 1.856173
+  carbon_source_scale: 2.968964
+  electron_donor_scale: 2.093015
+  respiration_scale: 1.368415
+  mutation_lambda: 1.294399
+
+Best aggregate metrics:
+  total_bacteria: 20
+  total_survivors: 20
+  survival_rate: 1.0
+  mean_final_atp: 309.1452902000518
+  mean_survivor_atp: 309.1452902000518
+  mean_atp_gained: 259.2976480674026
+  mean_atp_consumed: 50.15235786735073
+  mean_atp_balance: 209.14529020005185
+  mean_turns_survived: 100.0
+  total_movement_attempts: 2000
+  total_successful_moves: 921
+  movement_success_rate: 0.4605
+  mean_environment_transitions: 22.9
+  mean_mutations: 22.9
+  mean_mutation_categories_selected: 25.4
+  mean_actual_trait_changes: 13.75
+  total_environment_transitions: 458
+  total_mutations: 458
+  total_mutation_categories_selected: 508
+  total_actual_trait_changes: 275
+  death_reasons: {}

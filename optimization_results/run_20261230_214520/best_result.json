@@ -1,0 +1,56 @@
+{
+    "trial_number": 36,
+    "state": "COMPLETE",
+    "score": 0.882216595567976,
+    "parameters": {
+        "atp_multiplier": 0.9332427668296684,
+        "energy_source_scale": 2.983964726408077,
+        "carbon_source_scale": 1.1442156841358224,
+        "electron_donor_scale": 0.5848255997926335,
+        "respiration_scale": 1.745526939259007,
+        "mutation_lambda": 1.1958607825281502
+    },
+    "aggregate": {
+        "total_bacteria": 20,
+        "total_survivors": 20,
+        "survival_rate": 1.0,
+        "mean_final_atp": 317.7922592314723,
+        "mean_survivor_atp": 317.7922592314723,
+        "mean_atp_gained": 287.0786865156225,
+        "mean_atp_consumed": 69.28642728415028,
+        "mean_atp_balance": 217.79225923147223,
+        "mean_turns_survived": 100.0,
+        "total_movement_attempts": 2000,
+        "total_successful_moves": 936,
+        "movement_success_rate": 0.468,
+        "mean_environment_transitions": 23.0,
+        "mean_mutations": 23.0,
+        "mean_mutation_categories_selected": 25.3,
+        "mean_actual_trait_changes": 14.3,
+        "total_environment_transitions": 460,
+        "total_mutations": 460,
+        "total_mutation_categories_selected": 506,
+        "total_actual_trait_changes": 286,
+        "death_reasons": {}
+    },
+    "game_summary": {
+        "total_games": 10,
+        "games_with_winner": 0,
+        "games_without_winner": 10,
+        "mean_rounds_completed": 100.0,
+        "mean_survivors_per_game": 2.0
+    },
+    "simulation_seed": 3493596231,
+    "game_seeds": [
+        3493596231,
+        3493596232,
+        3493596233,
+        3493596234,
+        3493596235,
+        3493596236,
+        3493596237,
+        3493596238,
+        3493596239,
+        3493596240
+    ]
+}

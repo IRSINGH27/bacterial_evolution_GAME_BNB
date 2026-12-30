@@ -1,9 +1,10 @@
-from dataclasses import dataclass
+
+from dataclasses import dataclass, field
 
 
 @dataclass
 class SimulationMetrics:
-    """Collect performance, survival and evolutionary metrics."""
+    """Collect cumulative and per-turn bacterial statistics."""
 
     bacterium_id: str
     initial_atp: float
@@ -26,6 +27,9 @@ class SimulationMetrics:
     final_alive: bool = True
     death_reason: str = None
     final_location: tuple = None
+
+    # Per-turn history
+    history: list = field(default_factory=list)
 
     def record_turn(self):
         self.turns_survived += 1
@@ -52,17 +56,9 @@ class SimulationMetrics:
         )
 
         for mutation_event in movement_event.mutation_results:
-
             self.record_mutation(mutation_event)
 
     def record_mutation(self, mutation_event=None):
-        """
-        Record one mutation event.
-
-        If an event is supplied, also record how many
-        categories were selected and how many traits
-        actually changed.
-        """
 
         self.mutations += 1
 
@@ -84,6 +80,65 @@ class SimulationMetrics:
                 [],
             )
         )
+
+    def record_observation(
+        self,
+        turn,
+        atp_start,
+        environment,
+        environmental_fitness=None,
+        environmental_atp_change=0.0,
+        movement_atp_cost=0.0,
+        moved=False,
+        environment_transitions=0,
+        mutation_count=0,
+        actual_trait_changes=0,
+        bacterium=None,
+    ):
+        """Record one bacterium's state and events during a turn."""
+
+        if bacterium is None:
+            raise ValueError(
+                "A bacterium is required for turn observations."
+            )
+
+        if hasattr(environment, "value"):
+            environment = environment.value
+
+        fitness = environmental_fitness or {}
+
+        fitness = {
+            str(
+                key.value if hasattr(key, "value") else key
+            ): float(value)
+            for key, value in fitness.items()
+        }
+
+        self.history.append({
+            "turn": turn,
+            "bacterium_id": self.bacterium_id,
+
+            "atp_start": atp_start,
+            "atp_end": bacterium.atp,
+
+            "environment": environment,
+            "environmental_fitness": fitness,
+
+            "environmental_atp_change": environmental_atp_change,
+            "movement_atp_cost": movement_atp_cost,
+
+            "atp_change": bacterium.atp - atp_start,
+
+            "moved": moved,
+            "environment_transitions": environment_transitions,
+
+            "mutations": mutation_count,
+            "actual_trait_changes": actual_trait_changes,
+
+            "alive": bacterium.alive,
+            "death_reason": bacterium.death_reason,
+            "location": bacterium.location,
+        })
 
     def update_final_state(self, bacterium):
 
@@ -117,4 +172,6 @@ class SimulationMetrics:
             "final_alive": self.final_alive,
             "death_reason": self.death_reason,
             "final_location": self.final_location,
+
+            "history": self.history,
         }
