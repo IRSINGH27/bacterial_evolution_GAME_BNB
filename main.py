@@ -27,6 +27,7 @@ from organisms.mutation import MutationEngine
 
 from mechanics.movement import MovementEngine
 from mechanics.environmental_effect import EnvironmentalEffectEngine
+from mechanics.necrosis import NecrosisEngine
 
 from players.human import HumanPlayer
 from players.bot import BotPlayer
@@ -370,26 +371,14 @@ def deserialize_board(tiles_data):
 
     board = Board(tiles=tiles)
 
-    # ----------------------------------------------
-    # VALIDATE BOARD CONNECTIVITY
-    # ----------------------------------------------
-
     if not board.is_connected():
-
-        raise ValueError(
-            "Saved board is disconnected."
-        )
-
-    # ----------------------------------------------
-    # VALIDATE NEIGHBOUR REFERENCES
-    # ----------------------------------------------
+        raise ValueError("Saved board is disconnected.")
 
     for coordinate, tile in board.tiles.items():
 
         for neighbour in tile.neighbours.values():
 
             if neighbour not in board.tiles:
-
                 raise ValueError(
                     f"Tile {coordinate} references "
                     f"non-existent neighbour {neighbour}."
@@ -411,6 +400,7 @@ def create_player(
     game_random,
     mutation_config,
     atp_multiplier,
+    necrosis_engine,
     player_type="human",
     bot_strategy="random",
 ):
@@ -485,6 +475,7 @@ def create_player(
     movement_engine = MovementEngine(
         seed=movement_seed,
         mutation_engine=mutation_engine,
+        necrosis_engine=necrosis_engine,
     )
 
     # ----------------------------------------------
@@ -534,6 +525,7 @@ def restore_player(
     player_data,
     mutation_config,
     atp_multiplier,
+    necrosis_engine,
 ):
 
     if not isinstance(player_data, dict):
@@ -551,7 +543,6 @@ def restore_player(
     missing_fields = required_fields - set(player_data)
 
     if missing_fields:
-
         raise ValueError(
             f"Player save is missing fields: {missing_fields}"
         )
@@ -596,6 +587,7 @@ def restore_player(
     movement_engine = MovementEngine(
         seed=0,
         mutation_engine=mutation_engine,
+        necrosis_engine=necrosis_engine,
     )
 
     movement_engine.load_save_state(
@@ -739,19 +731,16 @@ def validate_loaded_game(save_data, game_config):
     player_data = save_data.get("players")
 
     if not isinstance(player_data, list):
-
         raise ValueError(
             "Saved player list is missing or invalid."
         )
 
     if len(player_data) != player_count:
-
         raise ValueError(
             "Saved player count does not match game configuration."
         )
 
     if not PLAYER_COUNT_MIN <= len(player_data) <= PLAYER_COUNT_MAX:
-
         raise ValueError(
             "Saved player count must be between 2 and 4."
         )
@@ -763,13 +752,11 @@ def validate_loaded_game(save_data, game_config):
     ]
 
     if len(player_ids) != player_count:
-
         raise ValueError(
             "One or more player records are invalid."
         )
 
     if len(set(player_ids)) != player_count:
-
         raise ValueError(
             "Duplicate player IDs found in save file."
         )
@@ -783,7 +770,6 @@ def validate_loaded_game(save_data, game_config):
     )
 
     if len(board) < player_count:
-
         raise ValueError(
             "Saved board does not contain enough tiles "
             "for the configured players."
@@ -794,7 +780,6 @@ def validate_loaded_game(save_data, game_config):
     # ----------------------------------------------
 
     if len(board) != game_config["game"]["map_size"]:
-
         raise ValueError(
             "Saved board size does not match game configuration."
         )
@@ -980,7 +965,6 @@ def display_game_summary(
         display_lineage(player.lineage)
 
         if player.bacterium.death_reason:
-
             slow_print(
                 f"Death reason: "
                 f"{player.bacterium.death_reason}"
@@ -1060,6 +1044,7 @@ def main(game_config=None, save_data=None):
 
     if save_data is None:
         seed = prepare_game_seed(game_config)
+
     else:
         seed = game_config.get("game", {}).get("seed")
 
@@ -1080,13 +1065,11 @@ def main(game_config=None, save_data=None):
     )
 
     if not PLAYER_COUNT_MIN <= player_count <= PLAYER_COUNT_MAX:
-
         raise ValueError(
             "Player count must be between 2 and 4."
         )
 
     if map_size < player_count:
-
         raise ValueError(
             "Map size must be at least equal to the number of players."
         )
@@ -1097,6 +1080,10 @@ def main(game_config=None, save_data=None):
 
     environmental_engine = EnvironmentalEffectEngine()
     environmental_engine.multiplier = atp_multiplier
+
+    # Shared survival engine used by environmental effects
+    # and every player's movement engine.
+    necrosis_engine = NecrosisEngine()
 
     renderer = BoardRenderer()
     game_menu = GameMenu()
@@ -1150,7 +1137,6 @@ def main(game_config=None, save_data=None):
             bot_strategy = "random"
 
             if player_type == "bot":
-
                 bot_strategy = choose_bot_strategy()
 
             lineage_name = create_lineage_name(
@@ -1166,6 +1152,7 @@ def main(game_config=None, save_data=None):
                 game_random=game_random,
                 mutation_config=mutation_config,
                 atp_multiplier=atp_multiplier,
+                necrosis_engine=necrosis_engine,
                 player_type=player_type,
                 bot_strategy=bot_strategy,
             )
@@ -1199,6 +1186,7 @@ def main(game_config=None, save_data=None):
                 player_data,
                 mutation_config,
                 atp_multiplier,
+                necrosis_engine,
             )
             for player_data in save_data["players"]
         ]
@@ -1210,12 +1198,24 @@ def main(game_config=None, save_data=None):
         for player in players:
 
             if player.bacterium.location not in board.tiles:
-
                 raise ValueError(
                     f"{player.name}'s bacterium is located "
                     f"outside the saved board: "
                     f"{player.bacterium.location}"
                 )
+
+    # --------------------------------------------------
+    # INITIAL NECROSIS CHECK
+    # --------------------------------------------------
+
+    for player in players:
+
+        if not necrosis_engine.evaluate(player.bacterium):
+
+            slow_print(
+                f"\n{player.name}'s bacterium is eliminated: "
+                f"{player.bacterium.death_reason}"
+            )
 
     # --------------------------------------------------
     # INITIAL GAME DISPLAY
@@ -1253,6 +1253,12 @@ def main(game_config=None, save_data=None):
 
         slow_print("\nInitial traits:")
         display_traits(player.bacterium)
+
+        if not player.alive:
+            slow_print(
+                f"Status: ELIMINATED "
+                f"({player.bacterium.death_reason})"
+            )
 
         pause()
 
@@ -1316,7 +1322,6 @@ def main(game_config=None, save_data=None):
             )
 
             if current_tile is None:
-
                 raise ValueError(
                     f"{player.name}'s bacterium is not "
                     f"on the board: {player.bacterium.location}"
@@ -1370,6 +1375,22 @@ def main(game_config=None, save_data=None):
                 f"ATP after environmental effect: "
                 f"{player.bacterium.atp:.2f}"
             )
+
+            # ------------------------------------------
+            # ENVIRONMENTAL NECROSIS CHECK
+            # ------------------------------------------
+
+            if not necrosis_engine.evaluate(player.bacterium):
+
+                slow_print(
+                    f"\n{player.name}'s bacterium died "
+                    f"from environmental ATP changes."
+                )
+
+                slow_print(
+                    f"Death reason: "
+                    f"{player.bacterium.death_reason}"
+                )
 
             pause()
 

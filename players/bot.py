@@ -23,6 +23,7 @@ class BotPlayer:
         name="Bot",
         strategy="random",
         seed=None,
+        fitness_table=None,
     ):
 
         strategy = strategy.lower()
@@ -38,7 +39,8 @@ class BotPlayer:
         self.strategy_name = strategy
 
         self.strategy = BOT_STRATEGIES[strategy](
-            seed=seed
+            seed=seed,
+            fitness_table=fitness_table,
         )
 
     # --------------------------------------------------

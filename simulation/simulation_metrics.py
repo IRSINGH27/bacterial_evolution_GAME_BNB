@@ -1,10 +1,9 @@
-
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
 class SimulationMetrics:
-    """Collect performance and survival metrics for one bacterium."""
+    """Collect performance, survival and evolutionary metrics."""
 
     bacterium_id: str
     initial_atp: float
@@ -18,7 +17,10 @@ class SimulationMetrics:
     successful_moves: int = 0
 
     environment_transitions: int = 0
+
     mutations: int = 0
+    mutation_categories_selected: int = 0
+    actual_trait_changes: int = 0
 
     final_atp: float = 0.0
     final_alive: bool = True
@@ -26,12 +28,9 @@ class SimulationMetrics:
     final_location: tuple = None
 
     def record_turn(self):
-        """Record one completed turn for this bacterium."""
-
         self.turns_survived += 1
 
     def record_atp_change(self, actual_change):
-        """Record an ATP gain or loss from an external game event."""
 
         if actual_change > 0:
             self.atp_gained += actual_change
@@ -40,7 +39,6 @@ class SimulationMetrics:
             self.atp_consumed += abs(actual_change)
 
     def record_movement(self, movement_event):
-        """Record movement information from MovementEvent."""
 
         self.movement_attempts += 1
 
@@ -53,17 +51,41 @@ class SimulationMetrics:
             movement_event.environment_transitions
         )
 
-        self.mutations += len(
-            movement_event.mutation_results
-        )
+        for mutation_event in movement_event.mutation_results:
 
-    def record_mutation(self):
-        """Record a mutation occurring outside a movement event."""
+            self.record_mutation(mutation_event)
+
+    def record_mutation(self, mutation_event=None):
+        """
+        Record one mutation event.
+
+        If an event is supplied, also record how many
+        categories were selected and how many traits
+        actually changed.
+        """
 
         self.mutations += 1
 
+        if mutation_event is None:
+            return
+
+        self.mutation_categories_selected += len(
+            getattr(
+                mutation_event,
+                "affected_categories",
+                [],
+            )
+        )
+
+        self.actual_trait_changes += len(
+            getattr(
+                mutation_event,
+                "changed_categories",
+                [],
+            )
+        )
+
     def update_final_state(self, bacterium):
-        """Capture the bacterium's final state."""
 
         self.final_atp = bacterium.atp
         self.final_alive = bacterium.alive
@@ -71,19 +93,27 @@ class SimulationMetrics:
         self.final_location = bacterium.location
 
     def to_dict(self):
-        """Return metrics in a serializable dictionary."""
 
         return {
             "bacterium_id": self.bacterium_id,
             "initial_atp": self.initial_atp,
             "final_atp": self.final_atp,
             "turns_survived": self.turns_survived,
+
             "atp_gained": self.atp_gained,
             "atp_consumed": self.atp_consumed,
+
             "movement_attempts": self.movement_attempts,
             "successful_moves": self.successful_moves,
+
             "environment_transitions": self.environment_transitions,
+
             "mutations": self.mutations,
+            "mutation_categories_selected": (
+                self.mutation_categories_selected
+            ),
+            "actual_trait_changes": self.actual_trait_changes,
+
             "final_alive": self.final_alive,
             "death_reason": self.death_reason,
             "final_location": self.final_location,

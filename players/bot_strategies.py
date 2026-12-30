@@ -8,15 +8,22 @@ from config.settings import ATP_FITNESS_MULTIPLIER
 
 class BaseStrategy:
 
-    def __init__(self, seed=None):
+    def __init__(
+        self,
+        seed=None,
+        fitness_table=None,
+    ):
+
         self.rng = random.Random(seed)
         self.atp_multiplier = ATP_FITNESS_MULTIPLIER
+        self.fitness_table = fitness_table
 
     def evaluate_environment(self, bacterium, environment):
 
         fitness = get_bacterium_fitness(
             environment,
-            bacterium
+            bacterium,
+            fitness_table=self.fitness_table,
         )
 
         total_fitness = sum(fitness.values())
@@ -111,9 +118,6 @@ class SurvivalStrategy(BaseStrategy):
 
         current_atp = bacterium.atp
 
-        # Find the neighbouring environment with
-        # the best expected environmental ATP change.
-
         best_direction = None
         best_gain = float("-inf")
 
@@ -130,17 +134,11 @@ class SurvivalStrategy(BaseStrategy):
                 best_gain = gain
                 best_direction = direction
 
-        # If ATP is low, avoid unnecessary movement costs.
-        # Option 3 has no flagella ATP cost.
-
         if current_atp <= 10:
 
             return {
                 "flagella_option": 3
             }
-
-        # Option 2 costs 1 ATP and allows direction choice.
-        # Use it when a better neighbouring environment exists.
 
         if best_gain > 0:
 
@@ -149,7 +147,6 @@ class SurvivalStrategy(BaseStrategy):
                 "direction_provider": lambda: best_direction
             }
 
-        # Otherwise conserve ATP by passing.
         return {
             "flagella_option": 1,
             "move_choice": False
@@ -162,9 +159,16 @@ class SurvivalStrategy(BaseStrategy):
 
 class ExplorerStrategy(BaseStrategy):
 
-    def __init__(self, seed=None):
+    def __init__(
+        self,
+        seed=None,
+        fitness_table=None,
+    ):
 
-        super().__init__(seed)
+        super().__init__(
+            seed=seed,
+            fitness_table=fitness_table,
+        )
 
         self.visited = set()
 
@@ -250,23 +254,18 @@ class AdaptiveStrategy(BaseStrategy):
                 destination.environment
             )
 
-            # Score expected ATP after environmental effects
-            # and movement cost for option 2.
-
             score = expected_gain - 1
 
             if score > best_score:
                 best_score = score
                 best_direction = direction
 
-        # Avoid spending ATP when energy is critically low.
         if current_atp <= 2:
 
             return {
                 "flagella_option": 3
             }
 
-        # If moving is beneficial, choose the best direction.
         if best_score > 0:
 
             return {
@@ -274,7 +273,6 @@ class AdaptiveStrategy(BaseStrategy):
                 "direction_provider": lambda: best_direction
             }
 
-        # Otherwise use the free movement option.
         return {
             "flagella_option": 3
         }
