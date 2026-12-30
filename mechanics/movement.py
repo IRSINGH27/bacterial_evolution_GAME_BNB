@@ -37,7 +37,7 @@ class MovementEngine:
         self.mutation_engine = mutation_engine
 
         self.flagella_costs = (
-            flagella_costs
+            flagella_costs.copy()
             if flagella_costs is not None
             else {1: 2, 2: 1, 3: 0}
         )

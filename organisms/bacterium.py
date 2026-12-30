@@ -19,6 +19,8 @@ Coordinate = Tuple[int, int]
 class Bacterium:
     """One organism and its current individual game state."""
 
+    MAX_ATP = 1000.0
+
     bacterium_id: str
     name: str
     atp: float
@@ -55,25 +57,16 @@ class Bacterium:
                 "An organism with a parent must have generation > 0."
             )
 
-        if self.atp == 0:
-            self.alive = False
-            self.death_reason = self.death_reason or "ATP depleted"
-
     def adjust_atp(self, amount: float) -> float:
-        """Change ATP, clamp at zero, and return the actual change."""
+        """Change ATP without clamping. NecrosisEngine checks survival."""
 
         if not self.alive:
             return 0.0
 
         previous_atp = self.atp
-        self.atp = max(0.0, self.atp + amount)
-        actual_change = self.atp - previous_atp
+        self.atp += amount
 
-        if self.atp == 0:
-            self.alive = False
-            self.death_reason = "ATP depleted"
-
-        return actual_change
+        return self.atp - previous_atp
 
     def move_to(self, new_location: Coordinate) -> None:
 
@@ -90,12 +83,11 @@ class Bacterium:
         self.traits = new_traits
 
     def kill(self, reason: str) -> None:
-        """Mark death from a cause other than ATP depletion."""
+        """Mark the bacterium as dead."""
 
         if self.alive:
             self.alive = False
             self.death_reason = reason
-            self.atp = 0.0
 
     # -----------------------------
     # SAVE / LOAD STATE

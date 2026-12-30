@@ -67,7 +67,7 @@ class MutationEngine:
         magnitude_config = mutation_config["magnitude"]
 
         self.distribution_type = distribution["type"]
-        self.lambda_value = float(distribution["lambda"])+random.gauss(mu=0.0, sigma=.05)
+        self.lambda_value = float(distribution["lambda"])+self.random.gauss(mu=0.0, sigma=0.05)
 
         self.deck_size = int(deck["size"])
 

@@ -1,9 +1,9 @@
-trait_category	trait	deep_sea	open_ocean	island
-energy_source	phototrophy	-1	1	1
-energy_source	chemotrophy	1	0	0
-carbon_source	autotrophy	0	1	1
-carbon_source	heterotrophy	1	0	0
-electron_donor	lithotrophy	1	0	0
-electron_donor	organotrophy	0	0	1
-respiration	aerobic	-1	1	1
-respiration	anaerobic	1	-1	-1
+trait_category	trait	deep_sea	open_ocean	shallow_ocean	island
+energy_source	phototrophy	-1	1	1	1
+energy_source	chemotrophy	1	0	0	0
+carbon_source	autotrophy	0	1	1	1
+carbon_source	heterotrophy	1	0	0	0
+electron_donor	lithotrophy	1	0	0	0
+electron_donor	organotrophy	0	0	1	1
+respiration	aerobic	-1	1	1	1
+respiration	anaerobic	1	-1	-1	-1

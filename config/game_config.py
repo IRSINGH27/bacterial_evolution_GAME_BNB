@@ -37,7 +37,17 @@ def load_mutation_config():
 def create_game_config(
     mode="Normal",
     overrides=None,
+    player_count=None,
 ):
+
+    if (
+        not isinstance(player_count, int)
+        or isinstance(player_count, bool)
+        or not 2 <= player_count <= 4
+    ):
+        raise ValueError(
+            "Player count must be an integer between 2 and 4."
+        )
 
     mutation_config = load_mutation_config()
 
@@ -45,6 +55,7 @@ def create_game_config(
         "mode": mode,
 
         "game": {
+            "player_count": player_count,
             "map_size": SETTINGS["game"]["default_map_size"]["value"],
             "seed": SETTINGS["game"]["default_seed"]["value"],
             "starting_atp": 100,
@@ -90,6 +101,8 @@ def create_game_config(
 
             config[section].update(deepcopy(values))
 
+    validate_game_config(config)
+
     return config
 
 
@@ -107,12 +120,35 @@ def validate_game_config(config):
 
     game = config["game"]
 
+    # --------------------------------------------------
+    # PLAYER COUNT
+    # --------------------------------------------------
+
+    player_count = game["player_count"]
+
+    if (
+        not isinstance(player_count, int)
+        or isinstance(player_count, bool)
+        or not 2 <= player_count <= 4
+    ):
+        raise ValueError(
+            "Player count must be an integer between 2 and 4."
+        )
+
+    # --------------------------------------------------
+    # MAP SIZE
+    # --------------------------------------------------
+
     if (
         not isinstance(game["map_size"], int)
         or isinstance(game["map_size"], bool)
         or game["map_size"] < 1
     ):
         raise ValueError("Map size must be a positive integer.")
+
+    # --------------------------------------------------
+    # STARTING ATP
+    # --------------------------------------------------
 
     if (
         not isinstance(game["starting_atp"], (int, float))
@@ -121,12 +157,20 @@ def validate_game_config(config):
     ):
         raise ValueError("Starting ATP must be positive.")
 
+    # --------------------------------------------------
+    # MAXIMUM TURNS
+    # --------------------------------------------------
+
     if (
         not isinstance(game["max_turns"], int)
         or isinstance(game["max_turns"], bool)
         or game["max_turns"] < 1
     ):
         raise ValueError("Maximum turns must be a positive integer.")
+
+    # --------------------------------------------------
+    # ENVIRONMENTAL EFFECT
+    # --------------------------------------------------
 
     multiplier = config["environmental_effect"]["atp_fitness_multiplier"]
 
@@ -136,6 +180,10 @@ def validate_game_config(config):
         or multiplier < 0
     ):
         raise ValueError("ATP fitness multiplier must be non-negative.")
+
+    # --------------------------------------------------
+    # MUTATION CONFIGURATION
+    # --------------------------------------------------
 
     mutation = config["mutation"]
     distribution = mutation["distribution"]
@@ -149,6 +197,10 @@ def validate_game_config(config):
         or distribution["lambda"] <= 0
     ):
         raise ValueError("Mutation lambda must be greater than zero.")
+
+    # --------------------------------------------------
+    # RANDOM SEED
+    # --------------------------------------------------
 
     if (
         game["seed"] is not None

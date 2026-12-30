@@ -5,21 +5,24 @@
       "id": "deep_sea",
       "name": "Deep Sea",
       "symbol": "D",
-      "generation_weight": 1,
       "description": "A deep marine environment characterised by little to no sunlight, high hydrostatic pressure, low temperatures in many regions, and potentially reduced inorganic compounds near hydrothermal systems."
     },
     {
       "id": "open_ocean",
       "name": "Open Ocean",
       "symbol": "O",
-      "generation_weight": 1,
-      "description": "An illuminated marine environment where sunlight supports phototrophic activity. Dissolved inorganic nutrients and organic matter support diverse microbial communities."
+      "description": "An offshore marine environment where sunlight supports phototrophic activity. Dissolved inorganic nutrients and organic matter support diverse microbial communities."
+    },
+    {
+      "id": "shallow_ocean",
+      "name": "Shallow Ocean",
+      "symbol": "S",
+      "description": "A coastal marine environment with relatively shallow water, greater interaction with terrestrial inputs, variable nutrient availability, and sunlight penetration."
     },
     {
       "id": "island",
       "name": "Island",
       "symbol": "I",
-      "generation_weight": 1,
       "description": "A terrestrial environment exposed to sunlight and atmospheric conditions, containing diverse organic matter, mineral nutrients, and variable moisture availability."
     }
   ]

@@ -1,5 +1,15 @@
 
+from utils.save_manager import SaveManager
+
+
 class GameMenu:
+
+    def __init__(self):
+        self.save_manager = SaveManager()
+
+    # --------------------------------------------------
+    # DISPLAY GAME MENU
+    # --------------------------------------------------
 
     def display(self):
 
@@ -24,13 +34,12 @@ class GameMenu:
                     print("Save name cannot be empty.")
                     continue
 
-                # Validate the name before returning it.
-                from utils.save_manager import SaveManager
-
                 try:
-                    save_name = SaveManager._validate_slot_name(
+
+                    save_name = self.save_manager._validate_slot_name(
                         save_name
                     )
+
                     return "save_exit", save_name
 
                 except ValueError as error:
