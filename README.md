@@ -14,17 +14,21 @@ Originally conceived as a lab game, this project has gradually evolved into a co
 
 ---
 
+# 🎮 The Game
+
 ## 🌍 1. Procedurally Generated World
 
 Every game takes place in a randomly generated world consisting of different environments.
 
 ### Available environments
+
 - 🌊 Deep Sea
 - 🌊 Open Ocean
 - 🪸 Shallow Ocean
 - 🏝️ Island / Terrain
 
 ### Map generation features
+
 - Configurable map dimensions.
 - Random environmental distribution.
 - Connected world generation.
@@ -57,10 +61,12 @@ These dimensions produce:
 possible nutritional strategy combinations.
 
 ### Respiration
+
 - Aerobic
 - Anaerobic
 
 ### Movement
+
 - Flagella
 - Non-motile
 - Shape Advantage
@@ -76,6 +82,7 @@ possible complete phenotypes.
 Initial bacterial traits are randomly generated.
 
 Each bacterium also maintains:
+
 - ATP reserves.
 - Current location.
 - Generation and parent information.
@@ -96,10 +103,12 @@ Movement depends on the bacterium's movement strategy.
 | 3 | Random move/pass and direction | 0 |
 
 ### Non-motile
+
 - Randomly determines whether to move.
 - Direction is selected randomly.
 
 ### Shape Advantage
+
 - Can attempt two independent movement steps per turn.
 - Each step is evaluated separately.
 - A blocked first step does not prevent the second attempt.
@@ -121,6 +130,7 @@ P(K=k)=\frac{e^{-\lambda}\lambda^k}{k!}
 \]
 
 where:
+
 - \(K\) is the number of selected trait categories.
 - \(\lambda\) is the mutation parameter.
 
@@ -135,6 +145,7 @@ The current configurable parameters are:
 The mutation deck contains cards representing zero, one, two or three selected trait categories. Cards are shuffled and drawn without replacement.
 
 ### Mutable categories
+
 - Energy source
 - Carbon source
 - Electron donor
@@ -143,6 +154,7 @@ The mutation deck contains cards representing zero, one, two or three selected t
 A mutation event does not necessarily result in a changed phenotype. A randomly selected replacement may be identical to the existing trait.
 
 The simulation distinguishes between:
+
 - Mutation events.
 - Mutation categories selected.
 - Actual trait changes.
@@ -203,7 +215,23 @@ ATP determines bacterial survival.
 
 Death events retain their causes for subsequent analysis.
 
-## 🤖 7. Human and Bot Players
+## 🤝 7. Cooperation
+
+Bacteria can interact through a configurable cooperation system.
+
+Cooperation is controlled by parameters including:
+
+- Interaction probability.
+- Cooperation probability.
+- Maximum contribution fraction.
+- Benefit-cost ratio.
+- Maximum interactions per bacterium per round.
+
+These parameters allow experiments into the effects of resource sharing and cooperative behaviour on bacterial survival.
+
+The cooperation mechanics are separated from gameplay coordination so that they can also be used by headless simulations.
+
+## 🤖 8. Human and Bot Players
 
 The game supports 2–4 players sharing a common world.
 
@@ -222,11 +250,12 @@ Bot decision-making is separated from movement execution, allowing new strategie
 
 Human and bot players can participate in the same game.
 
-## 💾 8. Save and Load
+## 💾 9. Save and Load
 
 Games can be saved and restored.
 
 The save system preserves:
+
 - Game configuration.
 - World-generation seed.
 - Board layout and environment assignments.
@@ -245,9 +274,9 @@ The current multiplayer save format uses schema version 2.
 
 Beyond the interactive game, the project includes a separate simulation framework for running batches of games without requiring human input.
 
-The simulation architecture separates the biological mechanics from terminal interaction, allowing the same underlying mechanics to be used in both interactive gameplay and automated experiments.
+The simulation architecture separates biological mechanics from terminal interaction, allowing the same underlying mechanics to be used in both interactive gameplay and automated experiments.
 
-## 📊 9. Batch Simulation
+## 📊 10. Batch Simulation
 
 Multiple independent games can be executed automatically using configurable random seeds.
 
@@ -256,6 +285,7 @@ The framework collects statistics across games and individual bacteria.
 ### Current measurements
 
 **Survival and energy**
+
 - Survival rates.
 - Initial and final ATP.
 - ATP gained and consumed.
@@ -263,12 +293,14 @@ The framework collects statistics across games and individual bacteria.
 - Death causes.
 
 **Movement and exploration**
+
 - Movement attempts.
 - Successful moves.
 - Movement success rates.
 - Environmental transitions.
 
 **Mutation and phenotype evolution**
+
 - Mutation frequency.
 - Mutation categories selected.
 - Actual trait changes.
@@ -278,6 +310,7 @@ The framework collects statistics across games and individual bacteria.
 - Complete phenotype transitions.
 
 **Population-level behaviour**
+
 - Population history.
 - Survivor frequencies.
 - Strategy diversity.
@@ -286,7 +319,7 @@ The framework collects statistics across games and individual bacteria.
 
 The framework also records individual game results, bacterial histories and random seeds to support reproducibility.
 
-## 🧬 10. Phenotype and Evolutionary Analysis
+## 🧬 11. Phenotype and Evolutionary Analysis
 
 The simulation tracks bacterial phenotypes at multiple stages:
 
@@ -297,6 +330,14 @@ The simulation tracks bacterial phenotypes at multiple stages:
 Nutritional strategies are analysed independently from respiration and movement.
 
 This allows the analysis to distinguish between changes in metabolic strategy and changes in the complete bacterial phenotype.
+
+### Nutritional strategy diversity
+
+The framework tracks eight possible nutritional strategies.
+
+### Complete phenotype diversity
+
+The framework tracks 48 possible complete phenotypes.
 
 ### Diversity measurements
 
@@ -309,6 +350,7 @@ H=-\sum_{i=1}^{S}p_i\ln(p_i)
 \]
 
 where:
+
 - \(S\) is the number of observed strategies.
 - \(p_i\) is the relative frequency of strategy \(i\).
 
@@ -324,7 +366,7 @@ These measurements allow comparisons of nutritional and complete phenotype diver
 
 Survival can also be compared against initial nutritional strategies to investigate whether particular starting phenotypes are associated with better survival under the configured environmental conditions.
 
-## 📈 11. Statistical Analysis and Visualization
+## 📈 12. Statistical Analysis and Visualization
 
 Simulation results can be exported as JSON and CSV files.
 
@@ -337,14 +379,17 @@ The analysis pipeline generates visualizations including:
 - Movement and environmental exploration.
 - Death-turn distributions.
 - Death-cause distributions.
+- Optimization convergence.
+- Parameter-performance relationships.
+- Phenotypic diversity and strategy frequencies.
 
 The exported statistics can be used to compare different simulation configurations and inspect the behaviour of individual bacteria.
 
-## 🧠 12. Bayesian Parameter Optimization
+## 🧠 13. Bayesian Parameter Optimization
 
 The project includes a Bayesian optimization framework using Optuna's Tree-structured Parzen Estimator (TPE).
 
-The optimizer explores **27 configurable parameters**:
+The optimizer explores **27 configurable parameters**.
 
 ### General simulation parameters
 
@@ -386,6 +431,7 @@ Score =
 \]
 
 where:
+
 - \(S\) represents survival performance.
 - \(A\) represents ATP performance relative to a target.
 - \(E\) represents environmental transition performance relative to a target.
@@ -398,6 +444,7 @@ The component scores are calculated and normalized by the experiment framework.
 Optimization results can be analysed to investigate relationships between environmental fitness parameters and biological outcomes.
 
 Examples include:
+
 - Fitness magnitudes versus survival.
 - Fitness magnitudes versus ATP dynamics.
 - Fitness magnitudes versus nutritional strategy frequencies.
@@ -420,26 +467,81 @@ Controlled experiments and replicated simulations are needed to investigate caus
 
 ---
 
+# 🏗️ Architecture and Documentation
+
+The project is organized into separate modules for biological modelling, world generation, gameplay, presentation, and computational experiments.
+
+```text
+bacterial_evolution_GAME_BNB/
+│
+├── config/             # Configuration definitions
+├── data/               # JSON configuration files
+├── docs/               # Project documentation
+├── game/               # Gameplay orchestration
+├── interface/          # Terminal interface and rendering
+├── mechanics/          # Shared biological mechanics
+├── organisms/          # Bacteria, traits, mutation and lineage
+├── players/            # Human and bot players
+├── simulation/         # Headless simulations and optimization
+│   └── analysis/       # Statistical analysis and plotting
+├── tests/              # Automated tests
+├── utils/              # Shared utilities and persistence
+├── world/              # Board, tiles and environments
+│
+├── game_replay.py
+├── game_replay_map.py
+├── inspect_saves.py
+├── lineage_visulizer.py
+├── main.py
+├── README.md
+└── LICENSE.md
+```
+
+### Documentation
+
+The `docs/` directory contains detailed project documentation:
+
+| Document | Description |
+|---|---|
+| `01_PROJECT_OVERVIEW.md` | Project introduction and objectives. |
+| `02_PROJECT_STRUCTURE.md` | Directory and file organization. |
+| `03_MODULE_REFERENCE.md` | Individual module responsibilities. |
+| `04_ARCHITECTURE.md` | System architecture. |
+| `05_DEPENDENCY_FLOWCHARTS.md` | Module dependencies and execution flow. |
+| `06_BIOLOGICAL_MECHANICS.md` | Biological model and game mechanics. |
+| `07_SIMULATION_AND_OPTIMIZATION.md` | Simulation and optimization framework. |
+| `AI_HANDOFF.md` | Technical handoff for AI-assisted development. |
+
+The documentation is maintained alongside the source code to make the project easier to understand, extend and maintain.
+
+---
+
 # 🚧 What's Next?
 
 This is still a work in progress. Some of the ideas I'm interested in exploring next:
 
 ### 🌱 Resource-dependent metabolism
+
 Move from abstract environmental fitness values towards actual environmental resource pools.
 
 Bacteria will require compatible resources to sustain their metabolic strategies.
 
 ### 🧫 Resource competition
+
 Introduce resource consumption and competition between bacteria.
 
 ### 🧬 Reproduction and lineage evolution
+
 Allow bacteria to reproduce after reaching an ATP threshold, creating descendants with inherited traits.
 
 ### 🎮 Lineage-based gameplay
+
 Allow control to pass to a surviving descendant when the original human-controlled bacterium dies.
 
 ### 📍 Game replay and visualization
+
 Build tools to reconstruct:
+
 - World maps.
 - Player positions and movement paths.
 - Bacterial lineages.
@@ -447,6 +549,7 @@ Build tools to reconstruct:
 - ATP trajectories.
 
 ### 🌍 More complex ecosystems
+
 Explore environmental selection, metabolic diversity, resource availability and long-term evolutionary dynamics.
 
 ---
@@ -477,32 +580,6 @@ For simulation analysis and optimization, install the relevant optional dependen
 ```bash
 pip install matplotlib optuna
 ```
-
----
-
-# 📁 Project Structure
-
-```text
-bacterial_evolution_GAME_BNB/
-│
-├── config/
-├── data/
-├── interface/
-├── mechanics/
-├── organisms/
-├── players/
-├── saves/
-├── simulation/
-├── tests/
-├── utils/
-├── world/
-│
-├── main.py
-├── test_simulation.py
-└── README.md
-```
-
-The architecture separates world generation, bacterial biology, game mechanics, player controllers, interface rendering and automated simulations.
 
 ---
 
