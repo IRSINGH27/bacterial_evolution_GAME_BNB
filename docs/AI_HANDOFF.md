@@ -149,9 +149,9 @@ Each bacterium has three nutritional characteristics:
 
 There are eight possible nutritional strategies:
 
-\[
+$$
 2 \times 2 \times 2 = 8
-\]
+$$
 
 ### 6.2 Additional Characteristics
 
@@ -162,9 +162,9 @@ There are eight possible nutritional strategies:
 
 There are 48 possible complete phenotypes:
 
-\[
+$$
 2 \times 2 \times 2 \times 2 \times 3 = 48
-\]
+$$
 
 Do not confuse nutritional strategy with complete phenotype.
 
@@ -189,9 +189,9 @@ Environmental fitness parameters should preserve their intended signs and zero-v
 
 The mutation model uses a Poisson-distributed number of mutation events.
 
-\[
+$$
 P(K=k)=\frac{e^{-\lambda}\lambda^k}{k!}
-\]
+$$
 
 The documented mutable categories are:
 
@@ -272,16 +272,16 @@ The documented optimizer uses 27 parameters:
 
 The objective function is:
 
-\[
+$$
 Score=0.35S+0.25A+0.20E+0.20M
-\]
+$$
 
 Where:
 
-- \(S\): Survival.
-- \(A\): ATP performance.
-- \(E\): Environmental transitions.
-- \(M\): Mutation and trait-change activity.
+- $S$: Survival.
+- $A$: ATP performance.
+- $E$: Environmental transitions.
+- $M$: Mutation and trait-change activity.
 
 Inspect `simulation_experiment.py` before changing the objective function or its component calculations.
 

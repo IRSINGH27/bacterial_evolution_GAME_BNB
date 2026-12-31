@@ -102,9 +102,9 @@ The simulation records:
 
 The nutritional strategy consists of:
 
-\[
+$$
 \text{Energy} + \text{Carbon} + \text{Electron Donor}
-\]
+$$
 
 The complete phenotype additionally includes respiration and movement.
 
@@ -137,21 +137,21 @@ Phenotypic diversity is evaluated using richness and Shannon entropy.
 
 Richness:
 
-\[
+$$
 S = \text{Number of distinct observed categories}
-\]
+$$
 
 Shannon entropy:
 
-\[
+$$
 H = -\sum_{i=1}^{S}p_i\ln(p_i)
-\]
+$$
 
 Normalized Shannon entropy:
 
-\[
+$$
 H_{\text{norm}} = \frac{H}{\ln(S)}
-\]
+$$
 
 These measurements can be calculated for nutritional strategies and complete phenotypes.
 
@@ -227,22 +227,22 @@ flowchart TD
 
 The documented objective function combines four components:
 
-\[
+$$
 Score =
 0.35S +
 0.25A +
 0.20E +
 0.20M
-\]
+$$
 
 Where:
 
 | Symbol | Component | Weight |
 |---|---|---:|
-| \(S\) | Survival | 0.35 |
-| \(A\) | ATP performance | 0.25 |
-| \(E\) | Environmental transitions | 0.20 |
-| \(M\) | Mutation and trait-change activity | 0.20 |
+| $S$ | Survival | 0.35 |
+| $A$ | ATP performance | 0.25 |
+| $E$ | Environmental transitions | 0.20 |
+| $M$ | Mutation and trait-change activity | 0.20 |
 
 The objective function is designed to balance survival, energy availability, environmental adaptation, and evolutionary activity.
 

@@ -61,9 +61,9 @@ Each bacterium has three nutritional characteristics:
 
 These characteristics produce:
 
-\[
+$$
 2 \times 2 \times 2 = 8
-\]
+$$
 
 possible nutritional strategies.
 
@@ -78,9 +78,9 @@ Bacteria also have:
 
 Combining all five characteristics produces:
 
-\[
+$$
 2 \times 2 \times 2 \times 2 \times 3 = 48
-\]
+$$
 
 possible complete phenotypes.
 
@@ -146,9 +146,9 @@ It supports:
 
 The optimization framework evaluates seven general game parameters and twenty non-zero environmental fitness parameters, giving a total of:
 
-\[
+$$
 7 + 20 = 27
-\]
+$$
 
 optimization parameters.
 

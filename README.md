@@ -54,9 +54,9 @@ Nutritional strategies are represented through three independently inherited tra
 
 These dimensions produce:
 
-\[
+$$
 2 \times 2 \times 2 = 8
-\]
+$$
 
 possible nutritional strategy combinations.
 
@@ -73,9 +73,9 @@ possible nutritional strategy combinations.
 
 Combining all five trait categories gives:
 
-\[
+$$
 2 \times 2 \times 2 \times 2 \times 3 = 48
-\]
+$$
 
 possible complete phenotypes.
 
@@ -125,14 +125,14 @@ Bacteria can change their traits through a mutation system.
 
 Mutation magnitude follows a Poisson-based distribution:
 
-\[
+$$
 P(K=k)=\frac{e^{-\lambda}\lambda^k}{k!}
-\]
+$$
 
 where:
 
-- \(K\) is the number of selected trait categories.
-- \(\lambda\) is the mutation parameter.
+- $K$ is the number of selected trait categories.
+- $\lambda$ is the mutation parameter.
 
 The current configurable parameters are:
 
@@ -182,22 +182,22 @@ Environmental fitness values are represented as:
 
 The fitness contributions are combined to calculate the environmental fitness score:
 
-\[
+$$
 F_{\mathrm{env}} =
 F_{\mathrm{energy}}+
 F_{\mathrm{carbon}}+
 F_{\mathrm{donor}}+
 F_{\mathrm{respiration}}
-\]
+$$
 
 The ATP adjustment is:
 
-\[
+$$
 \Delta ATP_{\mathrm{env}} =
 F_{\mathrm{env}}\times M_{\mathrm{ATP}}
-\]
+$$
 
-where \(M_{\mathrm{ATP}}\) is the configurable ATP fitness multiplier.
+where $M_{\mathrm{ATP}}$ is the configurable ATP fitness multiplier.
 
 The current default multiplier is 2.0.
 
@@ -209,9 +209,9 @@ ATP determines bacterial survival.
 
 | ATP condition | Outcome |
 |---|---|
-| \(ATP \leq 0\) | Death by ATP depletion |
-| \(0 < ATP \leq 1000\) | Survives |
-| \(ATP > 1000\) | Death by ATP overload |
+| $ATP \leq 0$ | Death by ATP depletion |
+| $0 < ATP \leq 1000$ | Survives |
+| $ATP > 1000$ | Death by ATP overload |
 
 Death events retain their causes for subsequent analysis.
 
@@ -343,24 +343,24 @@ The framework tracks 48 possible complete phenotypes.
 
 The framework calculates strategy richness and Shannon diversity.
 
-For a collection of strategies with frequencies \(p_i\):
+For a collection of strategies with frequencies $p_i$:
 
-\[
+$$
 H=-\sum_{i=1}^{S}p_i\ln(p_i)
-\]
+$$
 
 where:
 
-- \(S\) is the number of observed strategies.
-- \(p_i\) is the relative frequency of strategy \(i\).
+- $S$ is the number of observed strategies.
+- $p_i$ is the relative frequency of strategy $i$.
 
 Normalized Shannon diversity is:
 
-\[
+$$
 H_{\mathrm{norm}}=\frac{H}{\ln(S)}
-\]
+$$
 
-for \(S>1\).
+for $S>1$.
 
 These measurements allow comparisons of nutritional and complete phenotype diversity across simulations.
 
@@ -422,20 +422,20 @@ The objective is to identify parameter combinations that produce a balanced and 
 
 The current objective combines four components:
 
-\[
+$$
 Score =
 0.35S+
 0.25A+
 0.20E+
 0.20M
-\]
+$$
 
 where:
 
-- \(S\) represents survival performance.
-- \(A\) represents ATP performance relative to a target.
-- \(E\) represents environmental transition performance relative to a target.
-- \(M\) represents actual trait-change activity relative to selected mutation categories.
+- $S$ represents survival performance.
+- $A$ represents ATP performance relative to a target.
+- $E$ represents environmental transition performance relative to a target.
+- $M$ represents actual trait-change activity relative to selected mutation categories.
 
 The component scores are calculated and normalized by the experiment framework.
 
@@ -455,11 +455,11 @@ Examples include:
 
 Pearson correlation is calculated as:
 
-\[
+$$
 r_{XY}=
 \frac{\operatorname{Cov}(X,Y)}
 {\sigma_X\sigma_Y}
-\]
+$$
 
 These correlations are exploratory. Because the optimizer adaptively selects parameter configurations, correlations should not be interpreted as independent causal effects.
 

@@ -74,9 +74,9 @@ The three nutritional characteristics each have two possible states.
 
 Therefore:
 
-\[
+$$
 N = 2^3 = 8
-\]
+$$
 
 The eight possible nutritional combinations are:
 
@@ -97,11 +97,11 @@ These combinations represent the nutritional strategies tracked by the simulatio
 
 The complete phenotype includes all five characteristics.
 
-\[
+$$
 N_{\text{phenotypes}}
 = 2 \times 2 \times 2 \times 2 \times 3
 = 48
-\]
+$$
 
 The simulation can therefore distinguish eight nutritional strategies and 48 complete phenotypes.
 
@@ -135,18 +135,18 @@ The sign convention is:
 
 A conceptual environmental fitness expression is:
 
-\[
+$$
 F_{\text{environment}}
 =
 F_E + F_C + F_D + F_R
-\]
+$$
 
 Where:
 
-- \(F_E\): Energy-source fitness.
-- \(F_C\): Carbon-source fitness.
-- \(F_D\): Electron-donor fitness.
-- \(F_R\): Respiration fitness.
+- $F_E$: Energy-source fitness.
+- $F_C$: Carbon-source fitness.
+- $F_D$: Electron-donor fitness.
+- $F_R$: Respiration fitness.
 
 The resulting fitness contribution is used in environmental ATP calculations.
 
@@ -154,13 +154,13 @@ The resulting fitness contribution is used in environmental ATP calculations.
 
 The environmental contribution is scaled by an ATP multiplier:
 
-\[
+$$
 \Delta ATP_{\text{environment}}
 =
 F_{\text{environment}} \times M_{\text{ATP}}
-\]
+$$
 
-Where \(M_{\text{ATP}}\) is the configured ATP multiplier.
+Where $M_{\text{ATP}}$ is the configured ATP multiplier.
 
 The exact implementation, including the order of ATP costs and gains, is defined by the environmental mechanics module.
 
@@ -172,17 +172,17 @@ Mutation introduces variation into bacterial populations.
 
 The mutation process uses a Poisson-distributed number of mutation events.
 
-\[
+$$
 P(K=k)
 =
 \frac{e^{-\lambda}\lambda^k}{k!}
-\]
+$$
 
 Where:
 
-- \(K\) is the number of mutation events.
-- \(\lambda\) is the mutation-rate parameter.
-- \(k\) is a non-negative integer.
+- $K$ is the number of mutation events.
+- $\lambda$ is the mutation-rate parameter.
+- $k$ is a non-negative integer.
 
 The mutation configuration controls the mutation process.
 
@@ -323,27 +323,27 @@ The simulation uses richness and Shannon entropy to quantify diversity.
 
 Richness:
 
-\[
+$$
 S = \text{Number of distinct observed phenotypes}
-\]
+$$
 
 Shannon entropy:
 
-\[
+$$
 H = -\sum_{i=1}^{S} p_i \ln(p_i)
-\]
+$$
 
-Where \(p_i\) is the relative frequency of phenotype \(i\).
+Where $p_i$ is the relative frequency of phenotype $i$.
 
 Normalized Shannon entropy:
 
-\[
+$$
 H_{\text{normalized}}
 =
 \frac{H}{\ln(S)}
-\]
+$$
 
-For \(S > 1\), this normalizes entropy to a range between zero and one.
+For $S > 1$, this normalizes entropy to a range between zero and one.
 
 For a single observed category, normalized entropy requires a special-case definition in the implementation.
 
