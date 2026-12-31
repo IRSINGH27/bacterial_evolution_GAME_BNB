@@ -457,7 +457,7 @@ Pearson correlation is calculated as:
 
 $$
 r_{XY}=
-\frac{\operatorname{Cov}(X,Y)}
+\frac{\mathrm{Cov}(X,Y)}
 {\sigma_X\sigma_Y}
 $$
 
