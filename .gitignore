@@ -53,4 +53,5 @@ linkdn/
 simulation_results/
 saves/
 optimization_results/
+optimization_results/analysis/
 .main.py.bkp
