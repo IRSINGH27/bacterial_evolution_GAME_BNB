@@ -47,3 +47,9 @@ Desktop.ini
 
 # Jupyter
 .ipynb_checkpoints/
+
+# linkdn
+linkdn/
+simulation_results/
+saves/
+optimization_results/
