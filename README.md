@@ -575,13 +575,15 @@ Run tests:
 python -m unittest discover -s tests -v
 ```
 
-For simulation analysis and optimization, install the relevant optional dependencies:
+### Optional simulation dependencies
+
+The interactive game primarily uses Python's standard library.
+
+For simulation analysis, visualization and Bayesian optimization, install:
 
 ```bash
-pip install matplotlib optuna
+pip install -r requirements.txt
 ```
-
----
 
 ## 👥 Credits and Acknowledgements
 
