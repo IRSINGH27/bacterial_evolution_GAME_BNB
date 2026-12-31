@@ -1,6 +1,7 @@
 
 import csv
 import json
+import secrets
 import optuna
 
 from datetime import datetime
@@ -14,9 +15,25 @@ class SimulationOptimizer:
     """
     Bayesian parameter optimization using Optuna TPE.
 
-    Saves every trial, including parameters, scores,
-    simulation metrics and random seeds.
+    Optimizes:
+    - ATP multiplier
+    - Individual environment-trait fitness magnitudes
+    - Mutation rate
+    - Cooperation parameters
+
+    Environmental fitness signs and zero values are preserved
+    by SimulationExperiment.
     """
+
+    BASE_PARAMETER_NAMES = [
+        "atp_multiplier",
+        "mutation_lambda",
+        "interaction_probability",
+        "cooperation_probability",
+        "max_contribution_fraction",
+        "benefit_cost_ratio",
+        "max_interactions_per_bacterium_per_round",
+    ]
 
     def __init__(
         self,
@@ -40,15 +57,44 @@ class SimulationOptimizer:
                 "n_trials must be a positive integer."
             )
 
+        if seed is not None and (
+            not isinstance(seed, int)
+            or isinstance(seed, bool)
+            or not 0 <= seed <= 2**32 - 1
+        ):
+            raise ValueError(
+                "Seed must be an integer between 0 and 2**32 - 1."
+            )
+
         self.experiment = experiment
         self.n_trials = n_trials
-        self.seed = None
+
+        self.seed = (
+            seed
+            if seed is not None
+            else secrets.randbelow(2**32)
+        )
+
+        # ------------------------------------------
+        # DYNAMIC FITNESS PARAMETERS
+        # ------------------------------------------
+
+        self.fitness_parameters = (
+            self.experiment.get_fitness_parameters()
+        )
+
+        self.parameter_names = (
+            self.BASE_PARAMETER_NAMES
+            + list(self.fitness_parameters.keys())
+        )
 
         # ------------------------------------------
         # OPTUNA SAMPLER
         # ------------------------------------------
 
-        sampler = optuna.samplers.TPESampler()
+        sampler = optuna.samplers.TPESampler(
+            seed=self.seed
+        )
 
         self.study = optuna.create_study(
             direction="maximize",
@@ -84,46 +130,79 @@ class SimulationOptimizer:
     # PARAMETER SEARCH SPACE
     # --------------------------------------------------
 
-    @staticmethod
-    def suggest_parameters(trial):
+    def suggest_parameters(self, trial):
 
         parameters = {
+
+            # --------------------------------------
+            # ATP
+            # --------------------------------------
+
             "atp_multiplier": trial.suggest_float(
                 "atp_multiplier",
                 0.25,
-                5.0,
-            ),
-
-            "energy_source_scale": trial.suggest_float(
-                "energy_source_scale",
-                0.25,
                 3.0,
             ),
 
-            "carbon_source_scale": trial.suggest_float(
-                "carbon_source_scale",
-                0.25,
-                3.0,
-            ),
-
-            "electron_donor_scale": trial.suggest_float(
-                "electron_donor_scale",
-                0.25,
-                3.0,
-            ),
-
-            "respiration_scale": trial.suggest_float(
-                "respiration_scale",
-                0.25,
-                3.0,
-            ),
+            # --------------------------------------
+            # MUTATION
+            # --------------------------------------
 
             "mutation_lambda": trial.suggest_float(
                 "mutation_lambda",
                 0.25,
                 3.0,
             ),
+
+            # --------------------------------------
+            # COOPERATION
+            # --------------------------------------
+
+            "interaction_probability": trial.suggest_float(
+                "interaction_probability",
+                0.0,
+                1.0,
+            ),
+
+            "cooperation_probability": trial.suggest_float(
+                "cooperation_probability",
+                0.0,
+                1.0,
+            ),
+
+            "max_contribution_fraction": trial.suggest_float(
+                "max_contribution_fraction",
+                0.05,
+                0.5,
+            ),
+
+            "benefit_cost_ratio": trial.suggest_float(
+                "benefit_cost_ratio",
+                1.01,
+                5.0,
+                log=True,
+            ),
+
+            "max_interactions_per_bacterium_per_round": (
+                trial.suggest_int(
+                    "max_interactions_per_bacterium_per_round",
+                    1,
+                    3,
+                )
+            ),
         }
+
+        # ------------------------------------------
+        # ENVIRONMENT-SPECIFIC FITNESS MAGNITUDES
+        # ------------------------------------------
+
+        for parameter_name in self.fitness_parameters:
+
+            parameters[parameter_name] = trial.suggest_float(
+                parameter_name,
+                0.1,
+                3.0,
+            )
 
         return parameters
 
@@ -141,18 +220,23 @@ class SimulationOptimizer:
 
         score = evaluation["score"]
 
+        if score is None:
+            raise ValueError(
+                "Experiment returned no optimization score."
+            )
+
         # ------------------------------------------
         # STORE METRICS IN OPTUNA TRIAL
         # ------------------------------------------
 
         trial.set_user_attr(
             "aggregate",
-            evaluation["aggregate"],
+            evaluation.get("aggregate", {}),
         )
 
         trial.set_user_attr(
             "game_summary",
-            evaluation["game_summary"],
+            evaluation.get("game_summary", {}),
         )
 
         # ------------------------------------------
@@ -174,7 +258,7 @@ class SimulationOptimizer:
             simulation_results.get("game_seeds", []),
         )
 
-        return score
+        return float(score)
 
     # --------------------------------------------------
     # CONVERT TRIAL TO RECORD
@@ -183,7 +267,7 @@ class SimulationOptimizer:
     @staticmethod
     def trial_to_record(trial):
 
-        record = {
+        return {
             "trial_number": trial.number,
             "state": trial.state.name,
             "score": trial.value,
@@ -205,8 +289,6 @@ class SimulationOptimizer:
             ),
         }
 
-        return record
-
     # --------------------------------------------------
     # COLLECT ALL TRIALS
     # --------------------------------------------------
@@ -219,21 +301,24 @@ class SimulationOptimizer:
         ]
 
     # --------------------------------------------------
+    # CSV VALUE CONVERSION
+    # --------------------------------------------------
+
+    @staticmethod
+    def csv_value(value):
+
+        if isinstance(value, (dict, list, tuple)):
+            return json.dumps(value)
+
+        return value
+
+    # --------------------------------------------------
     # SAVE CSV
     # --------------------------------------------------
 
     def save_csv(self, records):
 
         output_path = self.run_dir / "trials.csv"
-
-        parameter_names = [
-            "atp_multiplier",
-            "energy_source_scale",
-            "carbon_source_scale",
-            "electron_donor_scale",
-            "respiration_scale",
-            "mutation_lambda",
-        ]
 
         aggregate_names = sorted({
             key
@@ -247,7 +332,7 @@ class SimulationOptimizer:
             "score",
             "simulation_seed",
             "game_seeds",
-        ] + parameter_names + aggregate_names
+        ] + self.parameter_names + aggregate_names
 
         with output_path.open(
             "w",
@@ -274,8 +359,17 @@ class SimulationOptimizer:
                     ),
                 }
 
-                row.update(record["parameters"])
-                row.update(record["aggregate"])
+                # All optimization parameters
+                for name in self.parameter_names:
+
+                    row[name] = record["parameters"].get(
+                        name
+                    )
+
+                # All aggregate simulation metrics
+                for name, value in record["aggregate"].items():
+
+                    row[name] = self.csv_value(value)
 
                 writer.writerow(row)
 
@@ -349,6 +443,10 @@ class SimulationOptimizer:
         )
 
         lines.append(
+            f"Optimization seed: {self.seed}"
+        )
+
+        lines.append(
             f"Best balance score: {results['best_score']:.6f}"
         )
 
@@ -358,7 +456,7 @@ class SimulationOptimizer:
         for name, value in results["best_parameters"].items():
 
             lines.append(
-                f"  {name}: {value:.6f}"
+                f"  {name}: {value}"
             )
 
         lines.append("")
@@ -389,8 +487,14 @@ class SimulationOptimizer:
 
         self.save_csv(records)
         self.save_json(records)
-        self.save_best_result()
-        self.save_log()
+
+        if any(
+            trial.state == optuna.trial.TrialState.COMPLETE
+            for trial in self.study.trials
+        ):
+
+            self.save_best_result()
+            self.save_log()
 
         print("\n========== EXPORT COMPLETE ==========")
         print(f"Output directory: {self.run_dir}")
@@ -404,6 +508,9 @@ class SimulationOptimizer:
         print("\n========== BAYESIAN OPTIMIZATION ==========")
 
         print(f"Trials: {self.n_trials}")
+        print(f"Optimization seed: {self.seed}")
+        print(f"Optimization parameters: {len(self.parameter_names)}")
+        print(f"Environmental fitness parameters: {len(self.fitness_parameters)}")
         print(f"Output: {self.run_dir}")
 
         self.study.optimize(
@@ -421,6 +528,25 @@ class SimulationOptimizer:
 
     def get_results(self):
 
+        completed_trials = [
+            trial
+            for trial in self.study.trials
+            if trial.state == optuna.trial.TrialState.COMPLETE
+        ]
+
+        if not completed_trials:
+
+            return {
+                "best_score": None,
+                "best_parameters": {},
+                "best_aggregate": {},
+                "best_game_summary": {},
+                "total_trials": len(self.study.trials),
+                "completed_trials": 0,
+                "optimization_seed": self.seed,
+                "study": self.study,
+            }
+
         best_trial = self.study.best_trial
 
         return {
@@ -429,14 +555,20 @@ class SimulationOptimizer:
             "best_parameters": best_trial.params,
 
             "best_aggregate": best_trial.user_attrs.get(
-                "aggregate"
+                "aggregate",
+                {},
             ),
 
             "best_game_summary": best_trial.user_attrs.get(
-                "game_summary"
+                "game_summary",
+                {},
             ),
 
             "total_trials": len(self.study.trials),
+
+            "completed_trials": len(completed_trials),
+
+            "optimization_seed": self.seed,
 
             "study": self.study,
         }
@@ -452,8 +584,16 @@ class SimulationOptimizer:
         print("\n========== OPTIMIZATION RESULTS ==========")
 
         print(
-            f"Completed trials: {results['total_trials']}"
+            f"Completed trials: {results['completed_trials']}"
         )
+
+        print(
+            f"Total trials: {results['total_trials']}"
+        )
+
+        if results["best_score"] is None:
+            print("No successful optimization trials.")
+            return
 
         print(
             f"Best balance score: {results['best_score']:.4f}"
@@ -463,7 +603,7 @@ class SimulationOptimizer:
 
         for name, value in results["best_parameters"].items():
 
-            print(f"  {name}: {value:.4f}")
+            print(f"  {name}: {value}")
 
         print("\nBest aggregate metrics:")
 

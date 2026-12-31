@@ -25,6 +25,7 @@ class MovementEvent:
     details: List[str] = field(default_factory=list)
     environment_transitions: List[tuple] = field(default_factory=list)
     mutation_results: List[object] = field(default_factory=list)
+    movement_steps: List[dict] = field(default_factory=list)
 
 
 class MovementEngine:
@@ -175,7 +176,6 @@ class MovementEngine:
             action=""
         )
 
-        # Check survival before attempting movement.
         if not self._evaluate_survival(bacterium, event):
             event.end = bacterium.location
             return event
@@ -236,7 +236,6 @@ class MovementEngine:
             f"Flagella ATP cost: {event.atp_spent}"
         )
 
-        # Immediately evaluate necrosis after ATP expenditure.
         if not self._evaluate_survival(bacterium, event):
 
             event.details.append(
@@ -474,6 +473,14 @@ class MovementEngine:
 
         event.moved = True
 
+        event.movement_steps.append({
+            "from": list(previous),
+            "to": list(destination),
+            "direction": direction,
+            "from_environment": previous_environment.name,
+            "to_environment": new_environment.name,
+        })
+
         event.details.append(
             f"Moved from {previous} to {destination}."
         )
@@ -496,8 +503,6 @@ class MovementEngine:
                 f"{new_environment.name}"
             )
 
-            # Trigger mutation immediately on entering
-            # the new environment.
             if self.mutation_engine is not None:
 
                 mutation_event = self.mutation_engine.mutate(

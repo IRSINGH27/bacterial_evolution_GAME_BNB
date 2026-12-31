@@ -43,15 +43,8 @@ class SimulationAnalyzer:
         self.plot_dir = self.output_dir / "plots"
         self.csv_dir = self.output_dir / "csv"
 
-        self.plot_dir.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        self.csv_dir.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+        self.plot_dir.mkdir(parents=True, exist_ok=True)
+        self.csv_dir.mkdir(parents=True, exist_ok=True)
 
         self.game_results = results["game_results"]
 
@@ -77,10 +70,7 @@ class SimulationAnalyzer:
 
                 metrics = player_data["metrics"]
 
-                history = result["player_history"].get(
-                    player_id,
-                    [],
-                )
+                history = result["player_history"].get(player_id, [])
 
                 death_turn = None
 
@@ -94,10 +84,7 @@ class SimulationAnalyzer:
                         **observation,
                     })
 
-                    if (
-                        not observation["alive"]
-                        and death_turn is None
-                    ):
+                    if not observation["alive"] and death_turn is None:
                         death_turn = turn
 
                 self.bacterium_records.append({
@@ -271,7 +258,6 @@ class SimulationAnalyzer:
             )
 
             writer.writeheader()
-
             writer.writerows(self.bacterium_records)
 
     # ----------------------------------------------
@@ -366,7 +352,6 @@ class SimulationAnalyzer:
             )
 
             writer.writeheader()
-
             writer.writerows(rows)
 
     # ----------------------------------------------
@@ -382,7 +367,6 @@ class SimulationAnalyzer:
         for game_record in self.game_results:
 
             result = game_record["result"]
-
             history = result["population_history"]
 
             if not history:
@@ -403,7 +387,7 @@ class SimulationAnalyzer:
             plt.plot(
                 turns,
                 alive,
-                alpha=0.45,
+                alpha=0.4,
                 label=f"Game {game_record['game_index']}",
             )
 
@@ -422,8 +406,6 @@ class SimulationAnalyzer:
 
                 for turns, alive in all_curves:
 
-                    # Carry forward the last observed population
-                    # after a game terminates.
                     value = alive[0]
 
                     for observed_turn, observed_alive in zip(
@@ -436,9 +418,7 @@ class SimulationAnalyzer:
 
                     values.append(value)
 
-                mean_values.append(
-                    statistics.mean(values)
-                )
+                mean_values.append(statistics.mean(values))
 
             plt.plot(
                 range(max_turn + 1),
@@ -452,7 +432,9 @@ class SimulationAnalyzer:
         plt.title("Population Survival Over Time")
 
         plt.grid(alpha=0.3)
-        plt.legend()
+
+        if all_curves:
+            plt.legend(title="Simulation")
 
         plt.tight_layout()
 
@@ -471,40 +453,68 @@ class SimulationAnalyzer:
 
         plt.figure(figsize=(12, 7))
 
-        for game_record in self.game_results:
+        strategies = sorted({
+            record["strategy"]
+            for record in self.bacterium_records
+        })
 
-            result = game_record["result"]
+        for strategy in strategies:
 
-            for player_id, history in result["player_history"].items():
+            for game_record in self.game_results:
 
-                if not history:
-                    continue
+                result = game_record["result"]
 
-                turns = [
-                    item["turn"]
-                    for item in history
-                ]
+                for player_id, history in result["player_history"].items():
 
-                atp = [
-                    item["atp_end"]
-                    for item in history
-                ]
+                    player_data = result["players"].get(player_id)
 
-                plt.plot(
-                    turns,
-                    atp,
-                    alpha=0.6,
-                    label=(
-                        f"Game {game_record['game_index']} "
-                        f"{player_id}"
-                    ),
-                )
+                    if not player_data:
+                        continue
+
+                    if player_data["strategy"] != strategy:
+                        continue
+
+                    if not history:
+                        continue
+
+                    turns = [
+                        item["turn"]
+                        for item in history
+                    ]
+
+                    atp = [
+                        item["atp_end"]
+                        for item in history
+                    ]
+
+                    plt.plot(
+                        turns,
+                        atp,
+                        alpha=0.35,
+                        label=strategy,
+                    )
 
         plt.xlabel("Turn")
         plt.ylabel("ATP")
         plt.title("Individual Bacterial ATP Trajectories")
 
         plt.grid(alpha=0.3)
+
+        # One legend entry per strategy.
+        handles, labels = plt.gca().get_legend_handles_labels()
+
+        unique = {}
+
+        for handle, label in zip(handles, labels):
+            if label not in unique:
+                unique[label] = handle
+
+        if unique:
+            plt.legend(
+                unique.values(),
+                unique.keys(),
+                title="Bot strategy",
+            )
 
         plt.tight_layout()
 
@@ -561,14 +571,18 @@ class SimulationAnalyzer:
             label="Mean movement ATP cost",
         )
 
-        plt.axhline(0, linewidth=0.8)
+        plt.axhline(
+            0,
+            linewidth=0.8,
+            label="Zero ATP change",
+        )
 
         plt.xlabel("Turn")
         plt.ylabel("ATP per bacterium observation")
         plt.title("Environmental Energy Gains vs Movement Costs")
 
         plt.grid(alpha=0.3)
-        plt.legend()
+        plt.legend(title="Energy component")
 
         plt.tight_layout()
 
@@ -630,7 +644,7 @@ class SimulationAnalyzer:
         plt.title("Mutation and Evolutionary Activity")
 
         plt.grid(alpha=0.3)
-        plt.legend()
+        plt.legend(title="Event type")
 
         plt.tight_layout()
 
@@ -692,7 +706,7 @@ class SimulationAnalyzer:
         plt.title("Movement and Environmental Exploration")
 
         plt.grid(alpha=0.3)
-        plt.legend()
+        plt.legend(title="Movement metric")
 
         plt.tight_layout()
 
@@ -722,6 +736,21 @@ class SimulationAnalyzer:
             plt.hist(
                 death_turns,
                 bins="auto",
+                label="Bacterial deaths",
+                alpha=0.75,
+            )
+
+            plt.legend(title="Event")
+
+        else:
+
+            plt.text(
+                0.5,
+                0.5,
+                "No bacterial deaths recorded",
+                ha="center",
+                va="center",
+                transform=plt.gca().transAxes,
             )
 
         plt.xlabel("Turn of death")
@@ -729,7 +758,6 @@ class SimulationAnalyzer:
         plt.title("Distribution of Bacterial Deaths")
 
         plt.grid(alpha=0.3)
-
         plt.tight_layout()
 
         plt.savefig(
@@ -758,6 +786,20 @@ class SimulationAnalyzer:
             plt.bar(
                 list(reasons.keys()),
                 list(reasons.values()),
+                label="Number of deaths",
+            )
+
+            plt.legend(title="Event")
+
+        else:
+
+            plt.text(
+                0.5,
+                0.5,
+                "No bacterial deaths recorded",
+                ha="center",
+                va="center",
+                transform=plt.gca().transAxes,
             )
 
         plt.xlabel("Death reason")
@@ -810,37 +852,20 @@ class SimulationAnalyzer:
 
         print("\n========== SIMULATION ANALYSIS ==========")
 
-        print(
-            f"Games: {summary['games']}"
-        )
-
-        print(
-            f"Bacteria: {summary['bacteria']}"
-        )
-
-        print(
-            f"Survivors: {summary['survivors']}"
-        )
-
-        print(
-            f"Deaths: {summary['deaths']}"
-        )
-
-        print(
-            f"Survival rate: {summary['survival_rate']:.3f}"
-        )
+        print(f"Games: {summary['games']}")
+        print(f"Bacteria: {summary['bacteria']}")
+        print(f"Survivors: {summary['survivors']}")
+        print(f"Deaths: {summary['deaths']}")
+        print(f"Survival rate: {summary['survival_rate']:.3f}")
 
         print("\nDeath reasons:")
 
         for reason, count in summary["death_reasons"].items():
-
             print(f"  {reason}: {count}")
 
         print("\nDescriptive statistics:")
 
-        for metric, values in summary[
-            "descriptive_statistics"
-        ].items():
+        for metric, values in summary["descriptive_statistics"].items():
 
             print(
                 f"{metric}: "
@@ -860,9 +885,7 @@ class SimulationAnalyzer:
 
 def main():
 
-    timestamp = datetime.now().strftime(
-        "%Y%m%d_%H%M%S"
-    )
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
     output_dir = OUTPUT_ROOT / f"batch_{timestamp}"
 

@@ -38,6 +38,9 @@ class BotPlayer:
         self.player_type = "bot"
         self.strategy_name = strategy
 
+        # Preserve the seed for saving and restoration.
+        self.seed = seed
+
         self.strategy = BOT_STRATEGIES[strategy](
             seed=seed,
             fitness_table=fitness_table,

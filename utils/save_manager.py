@@ -10,9 +10,9 @@ from datetime import datetime
 
 SAVE_DIR = Path(__file__).resolve().parent.parent / "saves"
 
-CURRENT_SAVE_VERSION = 2
+CURRENT_SAVE_VERSION = 3
 
-SUPPORTED_SAVE_VERSIONS = (1, 2)
+SUPPORTED_SAVE_VERSIONS = (1, 2, 3)
 
 
 # --------------------------------------------------

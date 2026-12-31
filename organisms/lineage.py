@@ -40,6 +40,12 @@ class Lineage:
 
     def record_mutation(self, event: MutationEvent) -> None:
         """Add a mutation event to the lineage history."""
+
+        if not isinstance(event, MutationEvent):
+            raise TypeError(
+                "Lineage history requires a MutationEvent."
+            )
+
         self.mutation_history.append(event)
 
     @property
@@ -63,9 +69,14 @@ class Lineage:
                     "turn": event.turn,
                     "magnitude": event.magnitude,
                     "affected_categories": event.affected_categories.copy(),
+                    "changed_categories": event.changed_categories.copy(),
                     "details": event.details.copy(),
-                    "old_traits": self._serialize_traits(event.old_traits),
-                    "new_traits": self._serialize_traits(event.new_traits),
+                    "old_traits": self._serialize_traits(
+                        event.old_traits
+                    ),
+                    "new_traits": self._serialize_traits(
+                        event.new_traits
+                    ),
                 }
                 for event in self.mutation_history
             ],
@@ -123,15 +134,27 @@ class Lineage:
 
         self.__post_init__()
 
+        mutation_history = state.get("mutation_history", [])
+
+        if not isinstance(mutation_history, list):
+            raise ValueError("Invalid lineage mutation history.")
+
         self.mutation_history = []
 
-        for item in state["mutation_history"]:
+        for item in mutation_history:
+
+            if not isinstance(item, dict):
+                raise ValueError("Invalid mutation event in lineage.")
 
             event = MutationEvent(
                 bacterium_id=item["bacterium_id"],
                 turn=item["turn"],
                 magnitude=item["magnitude"],
                 affected_categories=item["affected_categories"].copy(),
+                changed_categories=item.get(
+                    "changed_categories",
+                    [],
+                ).copy(),
                 details=item["details"].copy(),
                 old_traits=self._deserialize_traits(item["old_traits"]),
                 new_traits=self._deserialize_traits(item["new_traits"]),

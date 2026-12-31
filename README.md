@@ -1,260 +1,157 @@
-# Bacterial Evolution — Stage 1
+# 🦠 Bacterial Evolution Game
 
-A Python-based, turn-based bacterial evolution and survival game.
+### A little world of bacteria, evolution, survival and chaos.
 
-The game design originated with the Bugbears of our lab. The prototype simulates bacterial survival, environmental adaptation, movement, mutation, and competition across a randomly generated world.
+A Python-based, turn-based ASCII bacterial evolution game.
 
-The game currently runs in the terminal. Its architecture separates game mechanics, world generation, player controllers, and display systems to support future simulation experiments and graphical interfaces.
+The idea is to generate a world, introduce bacteria with different metabolic strategies, and let them explore, adapt, mutate and survive.
 
-## Project Overview
+Originally conceived as a lab game, this project is gradually becoming a playground for exploring evolutionary dynamics through computational simulations.
 
-The game supports:
+**Currently a fun side project. Nothing too serious (for now).** 😄
 
-- Randomly generated, connected environments.
-- Multiple independently evolving bacteria.
-- Nutritional and movement strategies.
-- Environmental fitness and ATP dynamics.
-- Environment-triggered mutations.
-- Human-controlled and bot-controlled players.
-- Turn-based multiplayer competition.
-- Independent random seeds for game systems.
-- Game saving and restoration.
+🔗 **Repository:** https://github.com/IRSINGH27/bacterial_evolution_GAME_BNB
 
 ---
 
-# Implemented Systems
+## 🌍 1. Procedurally Generated World
 
-## Stage 1: World Generation
+Every game takes place in a randomly generated world consisting of different environments.
 
-The world consists of a randomly generated, connected coordinate-grid board.
+### Available environments
+- 🌊 Deep Sea
+- 🌊 Open Ocean
+- 🪸 Shallow Ocean
+- 🏝️ Island / Terrain
 
-### Environments
+### Map generation features
+- Configurable map dimensions.
+- Random environmental distribution.
+- Connected world generation.
+- Eight-direction movement (N, NE, E, SE, S, SW, W, NW).
+- Explicit neighbour relationships between tiles.
+- Independent world-generation seeds.
 
-- Deep Sea
-- Open Ocean
-- Shallow Ocean
-- Island / Terrain
+The result is a different world to explore in each game.
 
-### Map Mechanics
+## 🧬 2. Bacterial Biology
 
-- Configurable map size and environment distribution.
-- Eight-direction movement: N, NE, E, SE, S, SW, W, NW.
-- Neighbour relationships are explicitly stored for each tile.
-- The generated board is connected.
-- Each tile has an associated environment.
-- Each game uses a configurable world-generation seed.
+Each bacterium has its own biological state and collection of traits.
 
-The terminal renderer displays bacteria and their positions on the board.
+### Nutritional strategies
 
-## Stage 2: Bacteria and Traits
+Three independently represented metabolic dimensions:
 
-Each bacterium maintains its own biological and evolutionary state.
+| Category | Strategies |
+|---|---|
+| Energy source | Phototrophy / Chemotrophy |
+| Carbon source | Autotrophy / Heterotrophy |
+| Electron donor | Lithotrophy / Organotrophy |
 
-### Bacterium Properties
-
-- ATP (energy resource).
-- Board location.
-- Survival state.
-- Death reason.
-- Nutritional strategy.
-- Respiration strategy.
-- Movement strategy.
-- Mutation history.
-
-### Nutritional Strategy
-
-Three independently represented components:
-
-**Energy source**
-- Phototrophy
-- Chemotrophy
-
-**Carbon source**
-- Autotrophy
-- Heterotrophy
-
-**Electron donor**
-- Lithotrophy
-- Organotrophy
-
-### Respiration Strategy
-
+### Respiration
 - Aerobic
 - Anaerobic
 
-### Movement Strategy
-
+### Movement
 - Flagella
 - Non-motile
 - Shape Advantage
 
-Initial traits are randomized independently when creating a new bacterium.
+Initial bacterial traits are randomly generated.
 
-## Stage 3: Movement System
+Each bacterium also maintains:
+- ATP reserves.
+- Current location.
+- Generation and parent information.
+- Survival status.
+- Mutation history.
 
-The movement engine supports three movement strategies.
+## 🎲 3. Movement Mechanics
+
+Movement depends on the bacterium's movement strategy.
 
 ### Flagella
-
 Three movement options:
 
-1. Player chooses move/pass and direction.
-2. Binary die determines move/pass; player or bot chooses direction.
-3. Binary die and direction die determine movement.
-
-| Option | Movement decision | ATP cost |
+| Option | Behaviour | ATP cost |
 |---|---|---:|
 | 1 | Direct movement control | 2 |
 | 2 | Random move/pass, selected direction | 1 |
 | 3 | Random move/pass and direction | 0 |
 
-The ATP costs are configurable through the movement engine.
-
 ### Non-motile
-
-- Rolls a binary die to determine move/pass.
-- If moving, direction is randomly selected.
+- Randomly determines whether to move.
+- Direction is selected randomly.
 
 ### Shape Advantage
-
-- Attempts two independent movement steps.
-- Each step uses a randomly selected direction.
+- Can attempt two independent movement steps per turn.
+- Each step is evaluated separately.
 - A blocked first step does not prevent the second attempt.
-- Each successful step is evaluated independently.
 
-### Movement Rules
+Movement is restricted to valid neighbouring tiles.
 
-- Movement is restricted to existing neighbouring tiles.
-- Movement outside the generated map is blocked.
-- Successful movement updates the bacterium's location.
-- Movement events record starting and ending positions, ATP expenditure, and movement details.
+Environmental transitions are detected whenever a bacterium enters a different environment.
 
-### Environment Transition Detection
+## 🔀 4. Mutation and Evolution
 
-Every successful movement step checks whether the bacterium entered a different environment.
+Bacteria can change their traits through a mutation system.
 
-- Same environment: no transition.
-- Different environment: transition is recorded.
-- Each transition can trigger a mutation event.
+### Mutation deck
 
-A Shape Advantage move can therefore produce multiple environment transitions in one turn.
+Mutation magnitude follows a Poisson-based distribution.
 
-## Stage 4: Mutation System
+Current configurable parameters:
 
-Entering a different environment triggers a compulsory mutation event.
+| Parameter | Default |
+|---|---:|
+| Lambda | 1.0 |
+| Deck size | 100 |
+| Maximum mutation magnitude | 3 |
 
-### Mutation Magnitude
-
-Mutation magnitude is determined by drawing one card from a finite, Poisson-based mutation deck.
-
-| Parameter | Default | Description |
-|---|---:|---|
-| `LAMBDA` | 1.0 | Poisson distribution parameter |
-| `DECK_SIZE` | 100 | Total mutation cards |
-| `MAX_MUTATION_MAGNITUDE` | 3 | Maximum number of trait changes |
-
-The deck contains cards representing:
-
-- 0 trait changes
-- 1 trait change
-- 2 trait changes
-- 3 trait changes
-
-Card counts are calculated from Poisson probabilities, normalized over the configured magnitude range, and rounded to integer counts.
+The deck contains cards representing zero, one, two or three selected trait categories.
 
 Cards are shuffled and drawn without replacement.
 
-The mutation engine maintains its own random state.
+### Mutable categories
+- Energy source
+- Carbon source
+- Electron donor
+- Movement strategy
 
-### Mutable Trait Categories
+A mutation event does not necessarily mean that a trait changes: a randomly selected replacement can be identical to the existing trait.
 
-Four independently mutable categories:
+This distinction is tracked in the simulation statistics.
 
-1. Energy source
-2. Carbon source
-3. Electron donor
-4. Movement strategy
+## ⚡ 5. Environmental Fitness and ATP
 
-The mutation engine randomly selects affected categories according to the drawn mutation magnitude.
+The environment influences bacterial energy dynamics.
 
-A replacement trait is selected uniformly from its available options.
-
-A mutation can produce the same trait as before and still counts as a mutation event.
-
-### Current Mutation Limitations
-
-- Trait replacement uses uniform random selection.
-- Mutation probabilities are not yet weighted by environmental fitness.
-- Deck replenishment after exhaustion has not yet been implemented.
-
-## Stage 5: Environmental Fitness and ATP
-
-Environmental fitness determines the ATP adjustment received by a bacterium.
-
-The current fitness model evaluates four categories:
+Each bacterium is evaluated using four fitness categories:
 
 - Energy source
 - Carbon source
 - Electron donor
 - Respiration
 
-Movement strategy is excluded from environmental fitness.
+Fitness contributions are represented as:
 
-### Fitness Values
-
-| Fitness | Meaning |
-|---:|---|
+| Value | Interpretation |
+|---|---|
 | +1 | Advantage |
 | 0 | Neutral |
 | -1 | Disadvantage |
 
-### Environmental Fitness Table
+The contributions are summed and multiplied by the configured ATP fitness multiplier.
 
-| Trait | Deep Sea | Open Ocean | Shallow Ocean | Island |
-|---|---:|---:|---:|---:|
-| Phototrophy | -1 | +1 | +1 | +1 |
-| Chemotrophy | +1 | 0 | 0 | 0 |
-| Autotrophy | 0 | +1 | +1 | +1 |
-| Heterotrophy | +1 | 0 | 0 | 0 |
-| Lithotrophy | +1 | 0 | 0 | 0 |
-| Organotrophy | 0 | 0 | +1 | +1 |
-| Aerobic | -1 | +1 | +1 | +1 |
-| Anaerobic | +1 | -1 | -1 | -1 |
+**ATP adjustment = Total fitness × ATP fitness multiplier**
 
-These values are game-balance assumptions, not universal biological classifications.
+The current default multiplier is 2.0.
 
-### ATP Adjustment
+These environmental fitness values are game-model assumptions rather than universal biological classifications.
 
-The fitness contributions are summed:
+## ☠️ 6. Survival and Necrosis
 
-`Total fitness = Sum of individual trait fitness values`
-
-The result is multiplied by the configured ATP fitness multiplier.
-
-`ATP adjustment = Total fitness × ATP fitness multiplier`
-
-Current default:
-
-`ATP fitness multiplier = 2.0`
-
-For example:
-
-- Total fitness of +2 produces +4 ATP.
-- Total fitness of -1 produces -2 ATP.
-- Total fitness of 0 produces no ATP adjustment.
-
-### Evaluation Timing
-
-- Environmental fitness is evaluated at the beginning of each player's turn.
-- The bacterium is evaluated against its current environment.
-- Moving into another environment changes the environment used for the next turn's evaluation.
-- Environmental effects and movement expenditure are recorded separately.
-
-## Stage 6: ATP and Necrosis
-
-ATP represents the bacterium's energy reserve.
-
-The current survival boundaries are:
+ATP determines bacterial survival.
 
 | ATP condition | Outcome |
 |---|---|
@@ -262,271 +159,206 @@ The current survival boundaries are:
 | 0 < ATP ≤ 1,000 | Survives |
 | ATP > 1,000 | Death by ATP overload |
 
-ATP is not intended to be silently capped before evaluating the upper survival boundary.
+Death events retain their causes for subsequent analysis.
 
-Death events retain their associated death reason for game statistics.
+## 🤖 7. Human and Bot Players
 
-## Stage 7: Multiplayer System
+The game supports 2–4 players sharing a common world.
 
-The game supports 2–4 players sharing a common board.
+Players can be human-controlled or bot-controlled.
 
-Each player has an independent:
-
-- Bacterium.
-- Lineage.
-- Mutation engine.
-- Movement engine.
-- Player controller.
-
-### Player Types
-
-**Human player**
-
-Makes movement decisions interactively through the terminal.
-
-**Bot player**
-
-Uses an automated decision-making strategy through the same controller interface as a human player.
-
-Human and bot players can participate in the same game.
-
-### Available Bot Strategies
+### Available bot strategies
 
 | Bot | Behaviour |
 |---|---|
-| Random | Makes randomized movement decisions |
+| Random | Randomized movement decisions |
 | Survival | Prioritizes environmental ATP potential and energy conservation |
 | Explorer | Prefers unexplored locations |
 | Adaptive | Evaluates environmental ATP potential and movement costs |
 
-Bot strategies are implemented separately from the movement engine. Bots select actions; the movement engine executes them.
+Bot decision-making is separated from movement execution, allowing new strategies to be introduced independently.
 
-This separation allows new decision-making algorithms to be introduced without changing the underlying game mechanics.
+Human and bot players can participate in the same game.
 
-### Turn-Based Competition
+## 💾 8. Save and Load
 
-Players take turns sequentially.
+Games can be saved and restored.
 
-During each turn:
-
-1. Evaluate environmental fitness.
-2. Apply the ATP adjustment.
-3. Check whether the bacterium remains alive.
-4. Display the current game state.
-5. Request a human or bot movement decision.
-6. Execute movement.
-7. Detect environmental transitions.
-8. Trigger mutations.
-9. Update lineage history and player status.
-10. Advance to the next player.
-
-Eliminated players are skipped.
-
-### Game Ending
-
-The game ends when:
-
-- Only one bacterium remains alive.
-- All bacteria have been eliminated.
-- The configured maximum round limit is reached.
-
-## Stage 8: Save and Load
-
-The multiplayer game supports saving and restoring game state.
-
-Saved information includes:
-
+The save system preserves:
 - Game configuration.
-- World generation seed.
-- Board layout.
-- Environment assignments.
+- World-generation seed.
+- Board layout and environment assignments.
 - Neighbour connections.
 - Player information.
-- Bacterium state.
-- Lineage state.
-- Mutation engine state.
-- Movement engine state.
+- Bacterial states and lineage information.
+- Mutation and movement engine states.
 - Current round and player index.
-- Player controller type and bot strategy.
+- Controller type and bot strategy.
 
 The current multiplayer save format uses schema version 2.
 
-Legacy schema-v2 saves without controller information restore their players as human-controlled.
+---
 
-Exact restoration of bot decision history and strategy-specific memory is still under development.
+# 🔬 Simulation and Computational Experiments
+
+Beyond the interactive game, the project includes a separate simulation framework for running batches of games without requiring human input.
+
+## 📊 9. Batch Simulation
+
+Run multiple games automatically and collect statistics across players and games.
+
+Currently supported measurements include:
+
+- Survival rates.
+- Initial and final ATP.
+- ATP gained and consumed.
+- Movement attempts and successful moves.
+- Environmental transitions.
+- Mutation frequency.
+- Mutation categories selected.
+- Actual trait changes.
+- Death causes.
+- Per-turn population and bacterial histories.
+
+The framework also records individual game results and random seeds.
+
+## 📈 10. Statistical Analysis and Visualization
+
+Simulation results can be exported as JSON and CSV files.
+
+The analysis pipeline generates plots including:
+
+- Population survival curves.
+- Individual ATP trajectories.
+- Energy dynamics.
+- Mutation activity.
+- Movement and environmental exploration.
+- Death-turn distributions.
+- Death-cause distributions.
+
+These visualizations help inspect how the simulated ecosystem behaves across repeated games.
+
+## 🧠 11. Bayesian Parameter Optimization
+
+The project also includes Bayesian optimization using Optuna's Tree-structured Parzen Estimator (TPE).
+
+The current optimization framework explores parameters such as:
+
+- ATP fitness multiplier.
+- Energy-source fitness scaling.
+- Carbon-source fitness scaling.
+- Electron-donor fitness scaling.
+- Respiration fitness scaling.
+- Mutation lambda.
+
+The objective is to explore parameter combinations that produce a more balanced ecosystem.
 
 ---
 
-# Running the Game
+# 🚧 What's Next?
 
-From the project root:
+This is still a work in progress. Some of the ideas I'm interested in exploring next:
+
+### 🌱 Resource-dependent metabolism
+Move from abstract environmental fitness values towards actual environmental resource pools.
+
+Bacteria will require compatible resources to sustain their metabolic strategies.
+
+### 🧫 Resource competition
+Introduce resource consumption and competition between bacteria.
+
+### 🧬 Reproduction and lineage evolution
+Allow bacteria to reproduce after reaching an ATP threshold, creating descendants with inherited traits.
+
+### 🎮 Lineage-based gameplay
+Allow control to pass to a surviving descendant when the original human-controlled bacterium dies.
+
+### 📍 Game replay and visualization
+Build tools to reconstruct:
+- World maps.
+- Player positions and movement paths.
+- Bacterial lineages.
+- Trait changes across generations.
+- ATP trajectories.
+
+### 🌍 More complex ecosystems
+Explore environmental selection, metabolic diversity, resource availability and long-term evolutionary dynamics.
+
+---
+
+# 🛠️ Running the Game
+
+Clone the repository:
+
+```bash
+git clone https://github.com/IRSINGH27/bacterial_evolution_GAME_BNB.git
+cd bacterial_evolution_GAME_BNB
+```
+
+Run the game:
 
 ```bash
 python main.py
 ```
 
-The startup menu allows the user to:
-
-- Start a new game.
-- Load a saved game.
-- Exit.
-
-During new-game setup, each player can be configured as a human or bot.
-
-Bot players can use Random, Survival, Explorer, or Adaptive strategies.
-
-## Running Tests
-
-From the project root:
+Run tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
----
+For simulation analysis and optimization, install the relevant optional dependencies:
 
-# Project Structure
-
-```text
-bacterial_evolution/
-│
-├── main.py
-│
-├── config/
-│   ├── settings.py
-│   └── game_config.py
-│
-├── world/
-│   ├── environment.py
-│   ├── tile.py
-│   ├── board.py
-│   └── map_generator.py
-│
-├── organisms/
-│   ├── bacterium.py
-│   ├── lineage.py
-│   ├── traits.py
-│   ├── trait_factory.py
-│   ├── mutation.py
-│   └── environmental_fitness.py
-│
-├── mechanics/
-│   ├── movement.py
-│   ├── environmental_effect.py
-│   └── necrosis.py
-│
-├── players/
-│   ├── human.py
-│   ├── bot.py
-│   └── bot_strategies.py
-│
-├── interface/
-│   ├── board_renderer.py
-│   ├── startup_menu.py
-│   └── game_menu.py
-│
-├── utils/
-│   ├── dice.py
-│   └── save_manager.py
-│
-├── simulation/
-│
-├── saves/
-│
-└── tests/
+```bash
+pip install matplotlib optuna
 ```
 
 ---
 
-# Planned Development
+# 📁 Project Structure
 
-## Stage 9: Automated Simulation Framework
+```text
+bacterial_evolution_GAME_BNB/
+│
+├── config/
+├── data/
+├── interface/
+├── mechanics/
+├── organisms/
+├── players/
+├── saves/
+├── simulation/
+├── tests/
+├── utils/
+├── world/
+│
+├── main.py
+├── test_simulation.py
+└── README.md
+```
 
-Develop a headless simulation system for running repeated games without human input or terminal rendering.
-
-Planned capabilities:
-
-- Bot-versus-bot experiments.
-- Configurable game counts.
-- Reproducible simulation seeds.
-- Automated game execution.
-- Per-player performance metrics.
-- CSV result export.
-- Strategy comparison.
-
-## Stage 10: Bot Optimization
-
-Evaluate bot performance through repeated simulations.
-
-Potential metrics:
-
-- Survival duration.
-- Final ATP.
-- Total ATP gained and consumed.
-- Number of mutations.
-- Environmental occupancy.
-- Movement frequency.
-- Win rate.
-- Death reason.
-
-Explore optimization methods to identify effective bot decision parameters.
-
-## Stage 11: Evolutionary and Environmental Experiments
-
-Potential research directions:
-
-- Environmental selection and adaptation.
-- Nutritional strategy evolution.
-- Mutation frequency and magnitude.
-- Environmental transitions and survival.
-- Competitive interactions between bacterial lineages.
-- Long-term evolutionary dynamics.
-
-## Stage 12: Extended Game Mechanics
-
-Potential additions:
-
-- Environment-dependent mutation probabilities.
-- Environmental exposure thresholds.
-- Boundary-crossing penalties.
-- Death and corpse generation.
-- Corpse consumption and ATP recovery.
-- DNA acquisition through corpse consumption.
-- More complex evolutionary interactions.
-
-## Stage 13: Interface Development
-
-Potential future additions:
-
-- Rich terminal interface.
-- Graphical board visualization.
-- Interactive game dashboard.
-- Simulation result visualization.
+The architecture separates world generation, bacterial biology, game mechanics, player controllers, interface rendering and automated simulations.
 
 ---
 
-# Development Approach
+## 👥 Credits and Acknowledgements
 
-The project is developed incrementally.
+### Original Concept - Lab Bugbears (2023–2024)
 
-Core mechanics are implemented and tested independently before integration into the game loop.
+The original concept of *Bacteria: Evolution* emerged through a collaborative effort by the Lab Bugbears, who designed and developed the initial physical board game.
 
-The architecture separates:
+The original game provided the conceptual foundation for this project, introducing the idea of exploring bacterial survival and evolution through gameplay.
 
-- World generation.
-- Organism state and traits.
-- Evolutionary mechanics.
-- Player decision-making.
-- Game execution.
-- User interface.
-- Automated simulation.
+### Digital Development and Further Expansion
 
-This separation is intended to support reproducible computational experiments and future extensions.
+The present digital version builds upon that foundation but has since evolved considerably beyond the scope of the original board game.
 
-Undecided game parameters remain configurable rather than being assigned arbitrary values.
+What began as a digital adaptation has developed into an independent computational framework, incorporating procedural world generation, configurable bacterial traits and metabolic strategies, environmental fitness, mutation mechanics, multiple player and bot strategies, automated simulation experiments, statistical analysis and Bayesian parameter optimization.
 
-# Acknowledgements
+These additions represent a substantial expansion of the original gameplay concept, with new computational and biological abstractions developed specifically for the digital implementation.
 
-**Game design:** Originated with the Bugbears (our lab).
+**Digital implementation, architecture and subsequent development:** Inder Raj Singh, with AI-assisted coding and development.
 
-**Code development:** A collaboration between Inder Raj Singh and AI.
+The project acknowledges its collaborative origins while recognizing the independent development and substantial scope of the current implementation.
+
+*This is an ongoing personal project. Expect bugs, experiments and evolutionary chaos.*
