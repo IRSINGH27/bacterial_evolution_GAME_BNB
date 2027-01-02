@@ -465,10 +465,6 @@ class GameController:
         if not expressed:
             lines.append("No expressed traits.")
 
-        # ----------------------------------------------------
-        # ENVIRONMENTAL REQUIREMENTS
-        # ----------------------------------------------------
-
         metabolism_engine = getattr(
             self.game,
             "metabolism_engine",
@@ -561,10 +557,6 @@ class GameController:
                     f"Matching traits: "
                     f"{matched_categories}/{total_categories}"
                 ])
-
-        # ----------------------------------------------------
-        # PREDICTED METABOLISM
-        # ----------------------------------------------------
 
         if metabolism_report is not None:
 
@@ -1095,7 +1087,6 @@ class GameController:
 
             self.select_organism(organism)
 
-            # Explicitly use the Player controller field.
             if owner.controller == "human":
 
                 report = self._human_movement(
@@ -1118,17 +1109,711 @@ class GameController:
                 )
 
             if report is not None:
-                reports.append(report)
+
+                if hasattr(report, "get_state"):
+                    reports.append(report.get_state())
+
+                elif isinstance(report, dict):
+                    reports.append(report)
 
         return reports
+
+    # ========================================================
+    # METABOLISM PHASE
+    # ========================================================
+
+    def metabolism_phase(self, turn_organisms):
+
+        reports = []
+
+        population = self.game.population_engine
+        metabolism_engine = self.game.metabolism_engine
+
+        for organism in turn_organisms:
+
+            if not organism.alive:
+                continue
+
+            position = population.get_position(
+                organism.organism_id
+            )
+
+            if position is None:
+
+                raise RuntimeError(
+                    f"Organism has no position: "
+                    f"{organism.organism_id}"
+                )
+
+            tile = self.game.board.get_tile(position)
+
+            if tile is None:
+
+                raise RuntimeError(
+                    f"Organism is located on an invalid tile: "
+                    f"{position}"
+                )
+
+            environment_key, _ = self.get_environment_data(
+                tile
+            )
+
+            energy_before = float(organism.energy)
+
+            report = metabolism_engine.calculate_metabolism(
+                organism,
+                environment_key
+            )
+
+            energy_change = float(
+                report.net_energy_change
+            )
+
+            energy_after = energy_before + energy_change
+
+            died = energy_after <= 0.0
+
+            if died:
+
+                organism.energy = 0.0
+
+                population.register_death(
+                    organism.organism_id
+                )
+
+            else:
+
+                organism.energy = energy_after
+
+            reports.append({
+
+                "organism_id": organism.organism_id,
+
+                "environment": environment_key,
+
+                "energy_before": energy_before,
+
+                "environmental_energy": (
+                    report.environmental_energy
+                ),
+
+                "atp_yield": (
+                    report.atp_adjusted_energy
+                ),
+
+                "maintenance_cost": float(
+                    report.normalized_maintenance_cost
+                ),
+
+                "energy_change": energy_change,
+
+                "energy_after": float(organism.energy),
+
+                "died": died
+
+            })
+
+        return reports
+
+    # ========================================================
+    # MUTATION HELPERS
+    # ========================================================
+
+    @staticmethod
+    def get_trait_dictionary(traits):
+
+        result = {}
+
+        for trait in traits:
+
+            if not trait.get("present", True):
+                continue
+
+            key = (
+                trait.get("category", "?"),
+                trait.get("trait", "?")
+            )
+
+            result[key] = float(
+                trait.get("similarity", 0.0)
+            )
+
+        return result
+
+    @staticmethod
+    def compare_trait_lists(old_traits, new_traits):
+
+        old = GameController.get_trait_dictionary(
+            old_traits
+        )
+
+        new = GameController.get_trait_dictionary(
+            new_traits
+        )
+
+        gained = []
+        lost = []
+        changed = []
+        unchanged = []
+
+        for key, similarity in new.items():
+
+            if key not in old:
+
+                gained.append((key, similarity))
+
+            elif abs(old[key] - similarity) > 0.0001:
+
+                changed.append((
+                    key,
+                    old[key],
+                    similarity
+                ))
+
+            else:
+
+                unchanged.append(key)
+
+        for key, similarity in old.items():
+
+            if key not in new:
+                lost.append((key, similarity))
+
+        return {
+            "gained": gained,
+            "lost": lost,
+            "changed": changed,
+            "unchanged": unchanged
+        }
+
+    @staticmethod
+    def compare_traits(parent, daughter):
+
+        return GameController.compare_trait_lists(
+            parent.traits,
+            daughter.traits
+        )
+
+    @staticmethod
+    def serialize_mutation_report(mutation_report):
+
+        if mutation_report is None:
+            return []
+
+        events = []
+
+        for mutation in mutation_report.events:
+
+            events.append({
+
+                "position": mutation.position,
+
+                "type": mutation.mutation_type,
+
+                "original": mutation.original_base,
+
+                "mutated": mutation.mutated_base
+
+            })
+
+        return events
+
+    # ========================================================
+    # TURN MUTATION PHASE
+    # ========================================================
+
+    def turn_mutation_phase(self, turn_organisms):
+
+        mutation_engine = (
+            self.game.replication_engine.mutation_engine
+        )
+
+        organism_engine = self.game.organism_engine
+
+        config = mutation_engine.config
+
+        turn_config = config.get(
+            "turn_mutation",
+            {}
+        )
+
+        enabled = turn_config.get(
+            "enabled",
+            True
+        )
+
+        probability = float(
+            turn_config.get("probability", 0.01)
+        )
+
+        if not 0 <= probability <= 1:
+
+            raise ValueError(
+                "Turn mutation probability must be between 0 and 1."
+            )
+
+        reports = []
+
+        if not enabled:
+            return reports
+
+        for organism in turn_organisms:
+
+            if not organism.alive:
+                continue
+
+            # One independent mutation-process check per organism
+            # per turn.
+            triggered = (
+                mutation_engine.rng.random() < probability
+            )
+
+            event = {
+
+                "organism_id": organism.organism_id,
+
+                "triggered": triggered,
+
+                "mutation_count": 0,
+
+                "mutation_events": [],
+
+                "phenotype_changes": None,
+
+                "genome_changed": False
+
+            }
+
+            if not triggered:
+
+                reports.append(event)
+                continue
+
+            old_traits = [
+                trait.copy()
+                for trait in organism.traits
+            ]
+
+            old_genome = organism.genome
+
+            mutation_report = mutation_engine.mutate(
+                old_genome
+            )
+
+            event["mutation_events"] = (
+                self.serialize_mutation_report(
+                    mutation_report
+                )
+            )
+
+            event["mutation_count"] = (
+                mutation_report.mutation_count
+            )
+
+            new_genome = (
+                mutation_report.mutated_sequence
+            )
+
+            if new_genome != old_genome:
+
+                # Recalculate genes and phenotype.
+                update_report = (
+                    organism_engine.update_organism_genome(
+                        organism,
+                        new_genome
+                    )
+                )
+
+                event["genome_changed"] = True
+
+                event["old_genome_length"] = (
+                    update_report["old_genome_length"]
+                )
+
+                event["new_genome_length"] = (
+                    update_report["new_genome_length"]
+                )
+
+                event["phenotype_changes"] = (
+                    self.compare_trait_lists(
+                        old_traits,
+                        organism.traits
+                    )
+                )
+
+            reports.append(event)
+
+        return reports
+
+    # ========================================================
+    # REPLICATION PHASE
+    # ========================================================
+
+    def reproduction_phase(self, turn_organisms):
+
+        replication_engine = getattr(
+            self.game,
+            "replication_engine",
+            None
+        )
+
+        if replication_engine is None:
+
+            raise RuntimeError(
+                "GameSession has no ReplicationEngine."
+            )
+
+        population = self.game.population_engine
+
+        reports = []
+
+        for parent in turn_organisms:
+
+            if not parent.alive:
+                continue
+
+            owner = self.game.get_organism_owner(
+                parent.organism_id
+            )
+
+            if owner is None:
+                continue
+
+            if parent.energy < replication_engine.division_threshold:
+                continue
+
+            position = population.get_position(
+                parent.organism_id
+            )
+
+            tile = self.game.board.get_tile(position)
+
+            if tile is None:
+                continue
+
+            environment_key, _ = self.get_environment_data(
+                tile
+            )
+
+            parent_energy_before = float(parent.energy)
+
+            report = replication_engine.replicate(
+                parent,
+                environment_key
+            )
+
+            event = {
+
+                "success": report.success,
+
+                "reason": report.reason,
+
+                "parent_id": parent.organism_id,
+
+                "parent_energy_before": parent_energy_before,
+
+                "parent_energy_after": float(parent.energy),
+
+                "replication_cost": report.replication_cost,
+
+                "mutation_triggered": report.mutation_triggered,
+
+                "mutation_events": [],
+
+                "phenotype_changes": None,
+
+                "daughter_id": None
+
+            }
+
+            if report.success:
+
+                daughter = report.daughter
+
+                # Daughter inherits the parent's ownership.
+                self.game.assign_ownership(
+                    daughter.organism_id,
+                    owner.player_id
+                )
+
+                event["daughter_id"] = (
+                    daughter.organism_id
+                )
+
+                event["mutation_events"] = (
+                    self.serialize_mutation_report(
+                        report.mutation_report
+                    )
+                )
+
+                event["phenotype_changes"] = (
+                    self.compare_traits(
+                        parent,
+                        daughter
+                    )
+                )
+
+            reports.append(event)
+
+        return reports
+
+    # ========================================================
+    # MUTATION DISPLAY HELPERS
+    # ========================================================
+
+    def mutation_description(self, mutation):
+
+        mutation_type = mutation["type"]
+
+        original = mutation["original"]
+        mutated = mutation["mutated"]
+
+        if mutation_type == "substitution":
+
+            return f"{original} -> {mutated}"
+
+        if mutation_type == "insertion":
+
+            return (
+                f"Inserted {mutated} before "
+                f"{original}"
+            )
+
+        if mutation_type == "deletion":
+
+            return f"Deleted {original}"
+
+        return f"{original} -> {mutated}"
+
+    def add_mutation_lines(self, lines, mutations):
+
+        if not mutations:
+
+            lines.append(
+                "No individual genome positions mutated."
+            )
+
+            return
+
+        for mutation in mutations:
+
+            lines.append(
+                f"  Position {mutation['position']}: "
+                f"{mutation['type']} | "
+                f"{self.mutation_description(mutation)}"
+            )
+
+    def add_phenotype_lines(self, lines, phenotype):
+
+        if phenotype is None:
+            return
+
+        lines.extend([
+            "",
+            f"{self.BOLD}PHENOTYPE COMPARISON{self.RESET}",
+            f"Gained traits: {len(phenotype['gained'])}"
+        ])
+
+        for key, similarity in phenotype["gained"]:
+
+            lines.append(
+                f"  + {key[0]}: {key[1]} "
+                f"({similarity:.3f})"
+            )
+
+        lines.append(
+            f"Lost traits: {len(phenotype['lost'])}"
+        )
+
+        for key, similarity in phenotype["lost"]:
+
+            lines.append(
+                f"  - {key[0]}: {key[1]} "
+                f"({similarity:.3f})"
+            )
+
+        lines.append(
+            f"Changed similarities: "
+            f"{len(phenotype['changed'])}"
+        )
+
+        for key, old, new in phenotype["changed"]:
+
+            lines.append(
+                f"  ~ {key[0]}: {key[1]} "
+                f"({old:.3f} -> {new:.3f})"
+            )
+
+        if (
+            not phenotype["gained"]
+            and not phenotype["lost"]
+            and not phenotype["changed"]
+        ):
+
+            lines.append(
+                "No detectable phenotypic change."
+            )
+
+    # ========================================================
+    # TURN MUTATION DISPLAY
+    # ========================================================
+
+    def display_turn_mutation_reports(self, reports):
+
+        lines = [
+
+            f"{self.BOLD}{self.CYAN}"
+            "TURN MUTATION REPORT"
+            f"{self.RESET}",
+
+            "=" * 65
+
+        ]
+
+        if not reports:
+
+            lines.append(
+                "No organisms available for turn mutation."
+            )
+
+        for report in reports:
+
+            lines.extend([
+                "",
+                f"Organism: {report['organism_id'][:12]}"
+            ])
+
+            if not report["triggered"]:
+
+                lines.append(
+                    "Mutation process: Not triggered."
+                )
+
+                continue
+
+            lines.append(
+                f"{self.YELLOW}Mutation process triggered.{self.RESET}"
+            )
+
+            if report["mutation_count"] == 0:
+
+                lines.append(
+                    "No genome positions mutated."
+                )
+
+            else:
+
+                lines.append(
+                    f"Mutation events: {report['mutation_count']}"
+                )
+
+                self.add_mutation_lines(
+                    lines,
+                    report["mutation_events"]
+                )
+
+            if report["genome_changed"]:
+
+                lines.append(
+                    f"Genome length: "
+                    f"{report['old_genome_length']} -> "
+                    f"{report['new_genome_length']}"
+                )
+
+            self.add_phenotype_lines(
+                lines,
+                report["phenotype_changes"]
+            )
+
+        self.write_frame(lines)
+        self.pause(1.5)
+
+    # ========================================================
+    # REPLICATION DISPLAY
+    # ========================================================
+
+    def display_replication_reports(self, reports):
+
+        lines = [
+            f"{self.BOLD}{self.CYAN}REPLICATION REPORT{self.RESET}",
+            "=" * 65
+        ]
+
+        if not reports:
+            lines.append("No organisms attempted replication.")
+
+        for report in reports:
+
+            lines.extend([
+                "",
+                f"Parent: {report['parent_id'][:12]}"
+            ])
+
+            if not report["success"]:
+
+                lines.append(
+                    f"{self.YELLOW}Replication failed: "
+                    f"{report['reason']}{self.RESET}"
+                )
+
+                continue
+
+            lines.extend([
+                f"{self.GREEN}Replication successful{self.RESET}",
+                f"Daughter: {report['daughter_id'][:12]}",
+                f"Replication cost: {report['replication_cost']:.3f}",
+                (
+                    f"Parent energy: "
+                    f"{report['parent_energy_before']:.2f} -> "
+                    f"{report['parent_energy_after']:.2f}"
+                )
+            ])
+
+            if not report["mutation_triggered"]:
+
+                lines.append(
+                    "Mutation: No inheritance mutation process triggered."
+                )
+
+            elif not report["mutation_events"]:
+
+                lines.append(
+                    "Mutation process triggered, "
+                    "but no genome positions mutated."
+                )
+
+            else:
+
+                lines.append(
+                    f"{self.YELLOW}Mutation events: "
+                    f"{len(report['mutation_events'])}{self.RESET}"
+                )
+
+                self.add_mutation_lines(
+                    lines,
+                    report["mutation_events"]
+                )
+
+            self.add_phenotype_lines(
+                lines,
+                report["phenotype_changes"]
+            )
+
+        self.write_frame(lines)
+        self.pause(1.5)
 
     # ========================================================
     # TURN SUMMARY
     # ========================================================
 
-    def display_turn_summary(self):
+    def display_turn_summary(
+        self,
+        metabolism_reports=None
+    ):
 
         population = self.game.population_engine
+
+        metabolism_reports = metabolism_reports or []
 
         lines = [
             f"{self.CYAN}{self.BOLD}"
@@ -1136,8 +1821,49 @@ class GameController:
             f"{self.RESET}",
             "=" * 65,
             f"Living organisms: {population.get_organism_count()}",
-            ""
+            f"Total births: {population.births}",
+            f"Total deaths: {population.deaths}",
+            "",
+            f"{self.BOLD}METABOLISM{self.RESET}",
+            "-" * 65
         ]
+
+        for report in metabolism_reports:
+
+            status = (
+                f"{self.RED}DEAD{self.RESET}"
+                if report["died"]
+                else f"{self.GREEN}ALIVE{self.RESET}"
+            )
+
+            change = report["energy_change"]
+
+            change_colour = (
+                self.GREEN if change >= 0 else self.RED
+            )
+
+            lines.append(
+                f"{report['organism_id'][:8]} | "
+                f"{report['environment']}"
+            )
+
+            lines.append(
+                f"  Energy: {report['energy_before']:.2f} "
+                f"-> {report['energy_after']:.2f} | "
+                f"Change: {change_colour}{change:+.3f}{self.RESET}"
+            )
+
+            lines.append(
+                f"  ATP yield: {report['atp_yield']:.3f} | "
+                f"Maintenance: {report['maintenance_cost']:.3f} | "
+                f"{status}"
+            )
+
+        lines.extend([
+            "",
+            f"{self.BOLD}PLAYER POPULATIONS{self.RESET}",
+            "-" * 65
+        ])
 
         for player in self.game.players:
 
@@ -1183,8 +1909,8 @@ class GameController:
             self.running = False
             return False
 
-        # Snapshot: newly created organisms will not act
-        # during this same turn.
+        # Snapshot: daughters do not act during
+        # the turn in which they were created.
         turn_organisms = list(living)
 
         self.game.turn += 1
@@ -1193,6 +1919,7 @@ class GameController:
             self.select_organism(turn_organisms[0])
 
         turn_record = {
+
             "turn": self.game.turn,
 
             "organisms_at_start": [
@@ -1200,15 +1927,74 @@ class GameController:
                 for organism in turn_organisms
             ],
 
-            "movement": []
+            "movement": [],
+
+            "metabolism": [],
+
+            "turn_mutations": [],
+
+            "replication": []
+
         }
 
         self.display_map()
 
         try:
 
+            # ----------------------------------------------
+            # PHASE 1: MOVEMENT
+            # ----------------------------------------------
+
             movement_reports = self.movement_phase(
                 turn_organisms
+            )
+
+            turn_record["movement"] = movement_reports
+
+            # ----------------------------------------------
+            # PHASE 2: METABOLISM
+            # ----------------------------------------------
+
+            metabolism_reports = self.metabolism_phase(
+                turn_organisms
+            )
+
+            turn_record["metabolism"] = metabolism_reports
+
+            # ----------------------------------------------
+            # PHASE 3: TURN-ASSOCIATED MUTATION
+            # ----------------------------------------------
+
+            turn_mutation_reports = (
+                self.turn_mutation_phase(
+                    turn_organisms
+                )
+            )
+
+            turn_record["turn_mutations"] = (
+                turn_mutation_reports
+            )
+
+            self.display_turn_mutation_reports(
+                turn_mutation_reports
+            )
+
+            # ----------------------------------------------
+            # PHASE 4: REPRODUCTION
+            # ----------------------------------------------
+
+            replication_reports = (
+                self.reproduction_phase(
+                    turn_organisms
+                )
+            )
+
+            turn_record["replication"] = (
+                replication_reports
+            )
+
+            self.display_replication_reports(
+                replication_reports
             )
 
         except KeyboardInterrupt:
@@ -1216,14 +2002,25 @@ class GameController:
             self.running = False
             return False
 
-        turn_record["movement"] = [
-            report.get_state()
-            for report in movement_reports
-        ]
-
         self.turn_history.append(turn_record)
 
-        self.display_turn_summary()
+        # ----------------------------------------------
+        # PHASE 5: SUMMARY
+        # ----------------------------------------------
+
+        self.display_turn_summary(
+            metabolism_reports
+        )
+
+        if not self.game.population_engine.get_living_organisms():
+
+            self.running = False
+
+            print(
+                f"\n{self.RED}All organisms have died.{self.RESET}"
+            )
+
+            return False
 
         return True
 
@@ -1281,6 +2078,16 @@ class GameController:
             self.game.lineage_engine.get_statistics()
         )
 
+        print("\nReplication statistics:")
+        print(
+            self.game.replication_engine.get_statistics()
+        )
+
+        print("\nOrganism engine statistics:")
+        print(
+            self.game.organism_engine.get_statistics()
+        )
+
         self.display_map()
 
     # ========================================================
@@ -1291,13 +2098,33 @@ class GameController:
 
         return [
             {
+
                 **turn,
 
-                "organisms_at_start": turn[
-                    "organisms_at_start"
-                ].copy(),
+                "organisms_at_start": (
+                    turn["organisms_at_start"].copy()
+                ),
 
-                "movement": turn["movement"].copy()
+                "movement": [
+                    report.copy()
+                    for report in turn["movement"]
+                ],
+
+                "metabolism": [
+                    report.copy()
+                    for report in turn["metabolism"]
+                ],
+
+                "turn_mutations": [
+                    report.copy()
+                    for report in turn["turn_mutations"]
+                ],
+
+                "replication": [
+                    report.copy()
+                    for report in turn["replication"]
+                ]
+
             }
 
             for turn in self.turn_history

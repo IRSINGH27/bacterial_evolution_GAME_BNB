@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
-from OrganismEngine.CostEngine import CostEngine
+from Engine.OrganismEngine.CostEngine import CostEngine
 
 
 @dataclass

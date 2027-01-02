@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Dict, Tuple
-
-from EnvironmentEngine.Environment import Environment
-
+from Engine.EnvironmentEngine.Environment import Environment
 
 GridCoordinate = Tuple[int, int]
 

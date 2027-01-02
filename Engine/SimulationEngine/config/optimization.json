@@ -1,0 +1,22 @@
+{
+    "optimization": {
+        "environment_mode": "most_environments",
+        "environments": [
+            "deep_sea",
+            "open_ocean",
+            "shallow_ocean",
+            "island"
+        ],
+        "minimum_successful_environments": 3,
+
+        "replicates_per_environment": 10,
+        "max_turns": 100,
+
+        "objectives": {
+            "successful_reproduction": true,
+            "population_persistence": true,
+            "population_growth": true,
+            "energy_stability": true
+        }
+    }
+}

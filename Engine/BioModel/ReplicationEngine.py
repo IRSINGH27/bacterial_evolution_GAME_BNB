@@ -5,7 +5,7 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from OrganismEngine.MutationEngine import MutationEngine
+from Engine.OrganismEngine.MutationEngine import MutationEngine
 
 
 @dataclass

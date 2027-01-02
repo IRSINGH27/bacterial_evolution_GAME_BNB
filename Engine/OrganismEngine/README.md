@@ -242,9 +242,9 @@ Genes are translated into abstract sequences and compared against ideal forms.
 
 Expression is determined using normalized Levenshtein similarity:
 
-\[
+$$
 Similarity = 1 - \frac{Distance(A,B)}{\max(|A|,|B|)}
-\]
+$$
 
 A gene is considered to express a trait when its similarity reaches or exceeds the configured minimum threshold.
 

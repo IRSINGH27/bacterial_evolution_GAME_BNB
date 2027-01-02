@@ -1,8 +1,6 @@
-
-from interface.startup_menu import StartupMenu
-from game.game_setup import GameSetup
-from game.game_runner import GameRunner
-from config.game_config import create_game_config
+from Engine.Interface.startup_menu import StartupMenu
+from Engine.GameEngine.GameSetup import GameSetup
+from Engine.GameEngine.GameController import GameController
 
 
 def main():
@@ -11,31 +9,49 @@ def main():
 
     while True:
 
-        action, selection = startup_menu.display()
+        try:
+            action, selection = startup_menu.display()
 
-        if action == "exit":
-            print("\nExiting Bacterial Evolution.")
-            break
-        if action == "new":
+            if action == "exit":
+                print("\nExiting Bacterial Evolution.")
+                break
 
-            game_config = create_game_config(player_count=selection)
-            session = GameSetup.create_new_game(game_config)
+            elif action == "new":
+                print("\nInitializing new game...")
 
-        elif action == "load":
+                setup = GameSetup()
+                session = setup.create_game(
+                    player_configs=selection
+                )
 
-            save_data = startup_menu.save_manager.load_game(
-                selection
+                session.display_overview()
+                input("\nPress Enter to begin...")
+
+            elif action == "load":
+                print("\nLoading saved games is not connected yet.")
+                input("\nPress Enter to return to the menu.")
+                continue
+
+            else:
+                continue
+
+            controller = GameController(
+                game_session=session,
+                animation_delay=0.01,
+                pause_delay=0.5,
+                animations=True
             )
 
-            session = GameSetup.load_game(
-                save_data["game_data"]
-            )
+            controller.run()
 
-        else:
-            continue
+        except KeyboardInterrupt:
+            print("\n\nReturning to startup menu.")
 
-        runner = GameRunner(session)
-        runner.run()
+        except Exception as error:
+            print("\nGAME ERROR")
+            print("=" * 50)
+            print(f"{type(error).__name__}: {error}")
+            input("\nPress Enter to return to the menu.")
 
 
 if __name__ == "__main__":

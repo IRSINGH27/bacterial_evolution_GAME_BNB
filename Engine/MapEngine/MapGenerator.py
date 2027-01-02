@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import deque
 from typing import Optional
 
-from EnvironmentEngine.Environment import Environment
+from Engine.EnvironmentEngine.Environment import Environment
 from .Board import Board
 from .Tile import Tile
 
