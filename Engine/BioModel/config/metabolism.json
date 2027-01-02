@@ -15,10 +15,10 @@
         ],
         "replication_cost": {
             "relative_to": "genome_cost",
-            "multiplier": 1.0
+            "multiplier": 10.0
         },
         "atp_yield": {
-            "multiplier": 10.0
+            "multiplier": 100.0
         }
     }
 }

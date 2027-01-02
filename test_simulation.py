@@ -9,7 +9,7 @@ runner = SimulationRunner(
 )
 
 results = runner.run_paired_environment_experiment(
-    seed=12345
+    seed=None
 )
 
 for environment, result in results["environments"].items():

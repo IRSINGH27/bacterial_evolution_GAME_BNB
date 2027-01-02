@@ -272,7 +272,7 @@ if __name__ == "__main__":
 
     engine = OrganismEngine(
         initial_energy=100.0,
-        seed=42
+        seed=None
     )
 
     parent = engine.create_organism()

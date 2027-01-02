@@ -74,7 +74,7 @@ class BacteriumTests(unittest.TestCase):
 
         profiles = [self.traits.nutritional_strategy]
 
-        factory = TraitFactory(profiles, seed=7)
+        factory = TraitFactory(profiles, seed=None)
 
         generated = factory.create_random_traits()
 

@@ -165,7 +165,7 @@ def main():
     movement_engine = MovementEngine(
         population_engine=population,
         board=board,
-        seed=42
+        seed=None
     )
 
     # --------------------------------------------------------
