@@ -1,5 +1,5 @@
 
-from utils.save_manager import SaveManager
+# from utils.save_manager import SaveManager
 
 
 class StartupMenu:
@@ -9,7 +9,8 @@ class StartupMenu:
 
     def __init__(self):
 
-        self.save_manager = SaveManager()
+        # self.save_manager = SaveManager()
+        return 
 
     # ========================================================
     # INPUT HELPERS
