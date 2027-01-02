@@ -4,11 +4,11 @@
 
 A Python-based bacterial evolution game and artificial-life simulation framework.
 
-The project began as a digital adaptation of a physical laboratory board game. It has gradually grown into a computational playground for exploring how biological traits, metabolism, environmental selection, mutation, reproduction and ecological interactions can shape evolving populations.
+The project began as a digital adaptation of a physical laboratory board game. It has gradually evolved into a computational playground for exploring how genomes, gene expression, metabolism, mutation, inheritance, reproduction and environmental selection shape evolving populations.
 
-The idea is simple: generate a world, introduce organisms with different biological capabilities, and let them attempt to survive, reproduce and evolve.
+The basic idea is to generate a world, introduce organisms with different biological capabilities, and let them attempt to survive, reproduce and evolve.
 
-What happens next should emerge from the rules of the system rather than from a predetermined outcome.
+Rather than directly programming evolutionary outcomes, the project aims to build the biological and environmental rules from which those outcomes can emerge.
 
 **Currently a personal side project. Nothing too serious (for now).** 😄
 
@@ -16,9 +16,9 @@ What happens next should emerge from the rules of the system rather than from a 
 
 ---
 
-# 🎮 The Game
+# 🎮 1. The Game World
 
-## 1. Procedurally Generated World
+## Procedurally Generated Environments
 
 Every game takes place in a procedurally generated world containing different environments.
 
@@ -38,87 +38,191 @@ Every game takes place in a procedurally generated world containing different en
 - Explicit neighbour relationships between tiles.
 - Configurable world-generation seeds.
 
-The world provides the spatial and environmental context in which organisms move, interact and experience selection.
+Each tile represents a spatial location with an associated environment. Organisms move through this world and experience different environmental conditions.
 
-## 2. Organism Biology
+---
 
-The project represents organisms as individual biological entities with their own genomes, expressed traits and physiological state.
+# 🧬 2. OrganismEngine — From Genome to Organism
 
-### Nutritional strategies
+One of the major developments in this project is the introduction of a dedicated OrganismEngine.
 
-The current trait model distinguishes three nutritional dimensions:
+Instead of treating an organism as a collection of manually assigned biological traits, the engine provides a framework for generating and interpreting genomic information.
 
-| Category | Strategies |
+The architecture separates:
+
+1. Genome generation.
+2. Codon-table construction.
+3. Gene identification.
+4. Genetic translation.
+5. Gene expression.
+6. Trait generation.
+7. Organism construction.
+
+The intended information flow is:
+
+```mermaid
+flowchart TD
+    A[Binary Genome] --> B[Codon Table]
+    B --> C[Gene Detection]
+    C --> D[Genetic Translation]
+    D --> E[Translated Sequences]
+    E --> F[Expression Engine]
+    F --> G[Trait Generation]
+    G --> H[Organism]
+```
+
+## 2.1 Binary Genome Representation
+
+Each organism possesses a binary genome.
+
+The genome is the inherited information from which genes and their associated biological characteristics are derived.
+
+Genome generation is configurable, allowing different genome sizes and genomic configurations to be explored.
+
+This representation provides a common substrate for genetic translation, mutation and inheritance.
+
+## 2.2 Codon Table
+
+The codon table provides the mapping between binary sequences and an abstract genetic alphabet.
+
+A codon is a fixed-length binary sequence. The codon generator enumerates possible binary combinations and associates them with symbols in the configured alphabet.
+
+The current implementation uses configurable codon parameters, including codon size and alphabet configuration.
+
+The alphabet reserves special symbols for gene organization:
+
+- A designated start symbol marks the beginning of a gene.
+- A designated stop symbol marks the end of a gene.
+- Other symbols represent translated sequence residues.
+
+The alphabet can be expanded within the supported configuration limits.
+
+Conceptually:
+
+```text
+Binary Genome
+      |
+      v
+Codon segmentation
+      |
+      v
+Codon lookup
+      |
+      v
+Translated sequence
+      |
+      v
+Gene identification and processing
+```
+
+This is an abstract genetic encoding system designed for the simulation. It is not intended to reproduce the complete genetic code of any particular bacterial species.
+
+## 2.3 Gene Detection and Genetic Translation
+
+The GeneticEngine processes the binary genome using the generated codon table.
+
+It identifies gene boundaries using the configured start and stop symbols and translates the corresponding genomic sequences into abstract residue sequences.
+
+This creates an intermediate representation between the raw genome and the expressed phenotype.
+
+It also allows mutations in the binary genome to potentially affect:
+
+- Codon identities.
+- Gene boundaries.
+- Translated sequences.
+- Gene availability.
+- Expressed traits.
+
+Consequently, a genomic mutation does not necessarily result in a phenotypic change.
+
+## 2.4 Gene Expression
+
+The ExpressionEngine processes translated genetic information and evaluates its relationship to the configured trait definitions.
+
+Trait expression is based on sequence similarity rather than simply assigning a trait from a single nucleotide or binary position.
+
+The current trait-matching model uses a similarity threshold of 0.30 for identifying sufficiently similar sequences.
+
+This provides a simplified genotype-to-phenotype mapping in which different genomic sequences can potentially produce similar expressed characteristics.
+
+The expression framework is designed to be extended with more sophisticated regulatory and gene-interaction mechanisms.
+
+## 2.5 Trait Generation
+
+The trait generator provides the abstract sequence definitions associated with organism characteristics.
+
+The current organism model includes six major trait categories:
+
+| Category | Examples |
 |---|---|
-| Energy source | Phototrophy / Chemotrophy |
-| Carbon source | Autotrophy / Heterotrophy |
-| Electron donor | Lithotrophy / Organotrophy |
+| Energy source | Phototrophy, Chemotrophy |
+| Carbon source | Autotrophy, Heterotrophy |
+| Electron donor | Lithotrophy, Organotrophy |
+| Respiration | Aerobic, Anaerobic |
+| Movement | Flagella, Non-motile |
+| Shape | Configurable shape-related advantages |
 
-These dimensions produce:
+Trait definitions and their associated sequence representations are configurable.
 
-$$
-2 \times 2 \times 2 = 8
-$$
+The intention is to allow genomic variation to produce variation in expressed biological capabilities.
 
-possible nutritional strategy combinations.
+---
 
-### Additional traits
+# ⚡ 3. Organism Costs and Energy Budgets
 
-| Category | Strategies |
-|---|---|
-| Respiration | Aerobic / Anaerobic |
-| Movement | Flagella / Non-motile / Shape Advantage |
+Biological processes are not free.
 
-Combining all five categories gives:
+The CostEngine estimates costs associated with genomic information and gene translation.
 
-$$
-2 \times 2 \times 2 \times 2 \times 3 = 48
-$$
+The current cost model separates genome-associated and translation-associated costs.
 
-possible complete phenotypes.
+| Component | Current allocation |
+|---|---:|
+| Genome cost | 40% |
+| Translation cost | 60% |
 
-These categories represent the current simplified phenotype model. The long-term goal is to derive phenotype from genomic information rather than assign traits independently.
+These fractions are configurable.
 
-### Individual organism state
+The model provides a way to compare the energetic burden of organisms with different genome lengths and translated sequence sizes.
 
-An organism maintains information such as:
+The cost framework is intended to distinguish the cost of maintaining an organism from the additional cost of producing a new organism.
+
+Replication costs are handled separately by the biological replication framework.
+
+---
+
+# 🧫 4. Organism Representation
+
+The Organism class is the data model representing an individual biological entity.
+
+Each organism maintains:
 
 - Unique organism identifier.
 - Parent identifier.
-- Genome and expressed genes.
+- Binary genome.
+- Detected genes.
 - Expressed traits.
 - Energy reserves.
 - Generation.
 - Survival status.
-- Mutation and lineage history.
 
-This individual-level representation is important because population-level behaviour should emerge from the behaviour of individual organisms.
+The organism is deliberately separated from the engines that generate and process it.
 
-## 3. Genome and Gene Expression
+This allows the same organism representation to be used by metabolism, mutation, replication, lineage tracking, population simulation and gameplay.
 
-The OrganismEngine provides the foundations for representing organisms through binary genomes.
+---
 
-The current architecture separates several biological processes:
+# 🌱 5. BioModel — Biological Processes
 
-- Genome generation.
-- Codon-table construction.
-- Genetic information processing.
-- Gene expression.
-- Trait generation.
-- Mutation.
-- Biological costs.
+The BioModel contains processes that operate on organisms and determine their biological performance.
 
-The intention is to maintain a distinction between genotype and phenotype.
+The current architecture includes metabolism, reference organism calculations, replication and lineage tracking.
 
-An organism's genome provides the inherited information, while expression determines which biological characteristics are available to the organism.
+## 5.1 MetabolismEngine
 
-This also provides room for future developments such as regulatory mechanisms, gene interactions, expression costs and more complex genome organization.
+The MetabolismEngine evaluates the relationship between an organism's expressed traits and its environment.
 
-## 4. Metabolism and Energy Dynamics
-
-The BioModel contains the metabolism framework responsible for determining energy acquisition and expenditure.
-
-Environmental fitness is currently represented through configurable fitness values associated with metabolic traits.
+Environmental compatibility is currently represented through configurable fitness values.
 
 The four environmental fitness categories are:
 
@@ -127,7 +231,7 @@ The four environmental fitness categories are:
 - Electron donor.
 - Respiration.
 
-Fitness contributions are represented using qualitative signs:
+Fitness values use qualitative signs:
 
 | Value | Interpretation |
 |---|---|
@@ -135,9 +239,7 @@ Fitness contributions are represented using qualitative signs:
 | 0 | Neutral |
 | -1 | Disadvantage |
 
-The environmental contribution is calculated from expressed traits and their compatibility with the environment.
-
-A simplified representation is:
+A simplified environmental contribution is:
 
 $$
 F_{\mathrm{env}} =
@@ -147,68 +249,112 @@ F_{\mathrm{donor}}+
 F_{\mathrm{respiration}}
 $$
 
-The resulting environmental contribution is converted into an energy yield using configurable parameters.
+Trait similarity contributes to the strength of the environmental effect.
 
-Energy expenditure is calculated separately and includes components such as:
+The environmental contribution is converted into an energy yield through a configurable ATP multiplier.
+
+Energy expenditure is evaluated separately and includes:
 
 - Genome-associated costs.
 - Translation costs.
 - Maintenance costs.
 - Replication costs.
 
-The purpose is to establish an explicit energy budget in which organisms must balance resource acquisition, maintenance and reproduction.
+The intention is to establish an explicit energy budget in which organisms must balance energy acquisition, maintenance and reproduction.
 
-The model is configurable, and its numerical parameters are assumptions to be explored and validated rather than universal biological constants.
+The numerical values are model assumptions rather than universal biological constants.
 
-## 5. Mutation and Inheritance
+## 5.2 ReferenceOrganismEngine
 
-Mutation and inheritance are central to the evolutionary framework.
+The ReferenceOrganismEngine constructs an idealized reference organism for a given environmental fitness configuration.
 
-The current architecture separates mutation from organism construction and reproduction.
+It identifies traits with positive environmental fitness and uses their configured ideal sequences to construct a reference genome.
 
-The intended inheritance process is:
+The resulting reference organism provides a baseline for comparing genomic and translation costs.
 
-1. An organism reproduces.
-2. Its genomic information is passed to its offspring.
-3. Mutations can introduce genomic variation.
-4. The offspring expresses its inherited genomic information.
-5. Its phenotype influences subsequent biological processes.
+This is important because the cost of an organism should be interpreted relative to the biological and environmental model being used.
 
-The mutation framework supports configurable mutation processes, including substitution, insertion and deletion.
+## 5.3 ReplicationEngine
 
-Mutation rates, inheritance fidelity and mutation outcomes can be explored through simulation experiments.
+The ReplicationEngine handles organism reproduction.
 
-An important distinction is maintained between a mutation event and an observable phenotypic change. A genomic change does not necessarily produce a change in expressed traits.
+Replication is controlled by configurable parameters such as:
 
-## 6. Replication and Lineage Evolution
+- Division threshold.
+- Daughter initial energy.
+- Replication cost multiplier.
+- Inheritance fidelity.
 
-The ReplicationEngine handles organism reproduction and the creation of descendants.
+The intended process is:
 
-The LineageTrackEngine maintains relationships between organisms across generations.
+1. Evaluate whether an organism can reproduce.
+2. Check the energy and replication-cost requirements.
+3. Generate inherited genomic information.
+4. Introduce variation through mutation.
+5. Construct the offspring.
+6. Register the offspring in the population and lineage systems.
 
-Each organism can be associated with its parent, allowing the simulation to reconstruct ancestry and follow evolutionary histories.
+The replication framework is being developed around explicit energy constraints rather than arbitrary population growth.
 
-The long-term objective is to make reproduction a consequence of biological energy availability and replication costs.
+## 5.4 LineageTrackEngine
 
-Rather than treating an individual organism as the ultimate unit of success, the project aims to explore lineage persistence and population-level evolutionary outcomes.
+The LineageTrackEngine maintains the ancestry of organisms.
 
-## 7. Movement and Environmental Exploration
+Each organism can be connected to its parent and descendants, allowing the reconstruction of evolutionary histories.
 
-Movement is handled separately from organism biology.
+This makes it possible to distinguish individual survival from the long-term persistence of a lineage.
 
-Organisms can move between neighbouring tiles according to their movement capabilities and configurable movement costs.
+---
 
-Movement affects the environments organisms experience, creating opportunities for environmental selection and spatial exploration.
+# 🔀 6. Mutation and Evolution
 
-The architecture keeps movement execution separate from decision-making, making it possible to introduce different player and bot strategies without changing the underlying movement mechanics.
+Mutation is handled by a dedicated MutationEngine.
 
-## 8. Biological Interactions
+The current mutation framework supports genomic changes through:
+
+- Substitution.
+- Insertion.
+- Deletion.
+
+Mutation parameters are configurable, including the point mutation rate and the relative probabilities of different mutation operations.
+
+The mutation process can change the binary genome, which may subsequently affect codons, genes, translated sequences and expressed traits.
+
+The important distinction is between:
+
+- A mutation event.
+- A genomic sequence change.
+- A gene-level change.
+- A change in expressed phenotype.
+- A change in biological performance.
+
+These are separate outcomes and should be analysed independently.
+
+The long-term objective is to study how genomic variation propagates through expression and metabolism to influence survival and reproduction.
+
+---
+
+# 🌍 7. Environment and Movement
+
+The EnvironmentEngine defines the environmental conditions experienced by organisms.
+
+The MapEngine constructs the spatial world, including tiles, environmental assignments and neighbour relationships.
+
+The MovementEngine determines how organisms move between locations.
+
+Movement capabilities are associated with expressed organism traits, while movement execution is handled independently from decision-making.
+
+This separation allows different player and bot strategies to use the same underlying movement mechanics.
+
+---
+
+# 🤝 8. Biological Interactions
 
 The InteractionEngine provides a separate framework for interactions between organisms.
 
-The current direction includes configurable cooperation and resource contributions.
+The current development includes configurable cooperation and resource contributions.
 
-Interaction parameters include:
+Parameters include:
 
 - Interaction probability.
 - Cooperation probability.
@@ -216,44 +362,28 @@ Interaction parameters include:
 - Benefit-cost ratio.
 - Maximum interactions per organism per round.
 
-The framework is intended to support more complex ecological relationships in the future, including competition, predation, cross-feeding and horizontal gene transfer.
+The interaction framework is intended to support further ecological mechanisms, including:
+
+- Competition.
+- Predation.
+- Cross-feeding.
+- Horizontal gene transfer.
+- Cooperative metabolic interactions.
+
+These extensions will allow interactions between organisms to influence their survival and evolutionary trajectories.
 
 ---
 
-# 🤖 Players and Game Interface
-
-The interactive game supports human and bot-controlled organisms.
-
-The bot framework separates decision-making from biological execution.
-
-### Bot strategies
-
-| Strategy | General behaviour |
-|---|---|
-| Random | Makes randomized decisions. |
-| Survival | Prioritizes survival and energy conservation. |
-| Explorer | Favours exploration. |
-| Adaptive | Evaluates environmental opportunities and movement costs. |
-
-The intention is to make bot behaviour configurable and extensible without embedding artificial biological advantages into the organisms themselves.
-
-The terminal interface provides a way to interact with the world and inspect organism states.
-
----
-
-# 🔬 Simulation Framework
-
-The project includes a headless simulation framework that allows biological experiments to run independently of the interactive interface.
-
-This separation is important: the same biological processes should be usable in both gameplay and automated experiments.
-
-## 9. Population Simulation
+# 🤖 9. Population and Simulation Engines
 
 The PopulationEngine maintains the population of organisms.
 
-It distinguishes between the complete organism registry and the currently living population.
+It distinguishes between:
 
-This allows the simulation to retain information about dead organisms, ancestry and historical events while continuing to update active organisms.
+- The complete organism registry, containing living and dead organisms.
+- The active population, containing organisms that are currently alive.
+
+This distinction preserves historical information while allowing the simulation to update only active organisms.
 
 The SimulationEngine coordinates the biological processes across simulation turns.
 
@@ -263,13 +393,18 @@ A simplified simulation cycle includes:
 2. Metabolism.
 3. Mutation.
 4. Replication.
-5. Population and event updates.
+5. Population updates.
+6. Event and history recording.
 
-The precise sequence and timing of processes remain part of the evolving model.
+The exact ordering of processes is part of the simulation model and can be extended as the biological framework develops.
 
-## 10. Simulation Metrics
+---
 
-The simulation framework records individual and population-level measurements.
+# 📊 10. Simulation Metrics and Experiments
+
+The project includes a headless simulation framework for executing experiments without requiring interactive gameplay.
+
+This allows the biological engines to be evaluated independently of the user interface.
 
 ### Population dynamics
 
@@ -306,99 +441,125 @@ The simulation framework records individual and population-level measurements.
 - Shannon diversity.
 - Normalized Shannon diversity.
 
-These measurements allow population-level outcomes to be traced back to the biological processes operating at the individual level.
+The framework supports repeated experiments across environments and random seeds.
 
-## 11. Controlled Experiments
+Paired environmental experiments can use the same ancestral genome across different environmental conditions, helping isolate the effects of environmental variation.
 
-The simulation framework supports repeated experiments across different environments and random seeds.
+Results are exported in structured JSON and CSV formats for further analysis.
 
-Paired environmental experiments allow the same ancestral genomic starting point to be evaluated under different environmental conditions.
+---
 
-This makes it possible to compare environmental outcomes while reducing variation introduced by different initial genomes.
+# 🧠 11. Parameter Optimization
 
-Simulation results can be exported in structured JSON and CSV formats for subsequent statistical analysis.
+The project includes a Bayesian optimization framework using Optuna's Tree-structured Parzen Estimator (TPE).
 
-## 12. Parameter Optimization
+The current optimization direction focuses on identifying parameter combinations that support viable and persistent populations.
 
-The project includes a parameter optimization framework using Optuna and its Tree-structured Parzen Estimator (TPE).
+Parameters being explored include:
 
-The optimizer explores configurable biological and simulation parameters.
+- ATP yield multiplier.
+- Replication cost multiplier.
+- Division threshold.
+- Daughter initial energy.
 
-The current optimization direction focuses on:
+The optimizer evaluates outcomes across multiple environments and replicated simulations.
 
-- ATP yield.
-- Replication costs.
-- Division thresholds.
-- Daughter energy.
-- Population persistence.
+### Optimization objectives
+
 - Successful reproduction.
+- Population persistence.
 - Population growth.
 - Energy stability.
 
-Environmental optimization modes allow experiments to require success across all environments, at least one environment, or a specified majority of environments.
+Environmental success can be configured using different criteria:
 
-The objective is to identify parameter combinations that produce viable and persistent populations under different environmental conditions.
+- All configured environments must succeed.
+- At least one environment must succeed.
+- A specified majority of environments must succeed.
 
-Optimization is treated as an exploratory tool. A high-performing parameter combination is not automatically a biologically realistic one.
+The optimization framework is exploratory. A parameter combination that performs well in the current model is not automatically biologically realistic.
 
-The model assumptions and energy budget still need to be evaluated independently.
+The underlying energy budget, biological assumptions and model limitations must still be evaluated independently.
 
 ---
 
-# 🏗️ Architecture
+# 🏗️ 12. Project Architecture
 
-The project is organized around separate engines, each responsible for a specific part of the simulation.
+The project is organized into independent engines with distinct responsibilities.
 
-The current architecture is moving toward four broad layers:
-
-| Layer | Responsibility |
-|---|---|
-| OrganismEngine | Genome, genes, expression, traits, mutation and organism construction. |
-| BioModel | Metabolism, energy budgets, replication and lineage tracking. |
-| Environment and World Engines | Environments, maps, tiles and spatial structure. |
-| Population and Simulation Engines | Population dynamics, simulation execution and experiment coordination. |
-
-Additional components handle interactions, movement, gameplay and presentation.
-
-A simplified view of the architecture:
-
-```mermaid
-flowchart TD
-    A[OrganismEngine] --> B[Organism]
-    A --> C[Genome and Expression]
-    A --> D[Mutation]
-
-    B --> E[BioModel]
-    E --> F[Metabolism]
-    E --> G[Replication]
-    E --> H[Lineage Tracking]
-
-    I[EnvironmentEngine] --> J[World and Map]
-    J --> K[MovementEngine]
-
-    E --> L[PopulationEngine]
-    K --> L
-    L --> M[SimulationEngine]
-
-    N[InteractionEngine] --> L
-    M --> O[SimulationMetrics]
-    O --> P[SimulationExperiment]
-    P --> Q[SimulationOptimizer]
+```text
+Engine/
+│
+├── OrganismEngine/
+│   ├── Organism.py
+│   ├── OrganismEngine.py
+│   ├── GeneticEngine.py
+│   ├── ExpressionEngine.py
+│   ├── MutationEngine.py
+│   ├── CostEngine.py
+│   ├── create_codon_table.py
+│   ├── create_genome.py
+│   ├── create_genome_config.py
+│   ├── trait_generator.py
+│   └── config/
+│
+├── BioModel/
+│   ├── MetabolismEngine.py
+│   ├── ReferenceOrganismEngine.py
+│   ├── ReplicationEngine.py
+│   └── config/
+│
+├── EnvironmentEngine/
+│   ├── Environment.py
+│   └── config/
+│
+├── MapEngine/
+│   ├── Board.py
+│   ├── MapEngine.py
+│   ├── MapGenerator.py
+│   ├── Tile.py
+│   └── config/
+│
+├── MovementEngine/
+│   ├── MovementEngine.py
+│   └── config/
+│
+├── InteractionEngine/
+│   ├── InteractionEngine.py
+│   └── config/
+│
+├── PopulationEngine/
+│   └── PopulationEngine.py
+│
+├── SimulationEngine/
+│   ├── SimulationEngine.py
+│   ├── SimulationMetrics.py
+│   ├── SimulationRunner.py
+│   ├── SimulationExperiment.py
+│   ├── SimulationOptimizer.py
+│   └── config/
+│
+└── GameEngine/
+    ├── GameController.py
+    ├── GameSetup.py
+    └── config/
 ```
 
-The architecture is being developed to keep biological processes independent from game presentation and experimental analysis.
+The architecture separates organism construction, biological processes, environmental conditions, population dynamics and simulation coordination.
+
+This makes it possible to develop and test individual biological components without tying them directly to the game interface.
 
 ---
 
-# 🚧 What's Next?
+# 🚧 13. Future Development
 
-The project is still under active development. The following are areas being explored rather than claims of completed functionality.
+The project is still evolving. The following are areas being explored rather than claims of completed functionality.
 
-### 🌱 1. Resource-dependent metabolism
+### 🌱 Resource-dependent metabolism
 
-Move beyond abstract environmental fitness scores towards explicit environmental resource pools.
+Move beyond abstract environmental fitness values towards explicit environmental resource pools.
 
-Resources could include:
+Potential resources include:
 
 - Light.
 - Organic carbon.
@@ -407,34 +568,25 @@ Resources could include:
 - Oxygen.
 - Alternative electron acceptors.
 
-Organisms would acquire energy through compatible metabolic strategies, while resource availability would constrain their growth.
+Resource availability would constrain metabolic activity and introduce competition between organisms.
 
-### 🧬 2. More complete evolutionary dynamics
+### 🧬 Gene regulation and interactions
 
-Develop the relationship between genome, gene expression, phenotype, mutation, inheritance and reproduction.
+Develop the relationship between genomic information, gene expression and phenotype.
 
-The goal is to allow evolutionary outcomes to emerge from individual-level biological processes.
+Potential extensions include regulatory sequences, gene interactions, expression costs and changes in expression under different environmental conditions.
 
-### 🧫 3. Ecological interactions
+### 🧫 Ecological interactions
 
-Introduce:
+Introduce competition, predation, cross-feeding, biofilm formation and horizontal gene transfer.
 
-- Resource competition.
-- Cross-feeding.
-- Predation.
-- Horizontal gene transfer.
-- Biofilm formation.
-- Cooperative metabolic interactions.
+### 🌍 Spatial ecology
 
-### 🌍 4. Spatial ecology
+Allow resource availability and environmental conditions to vary across the map, creating spatially structured selection.
 
-Make environmental conditions and resource availability vary across the map.
+### 📈 Evolutionary analysis
 
-This could allow organisms to develop different ecological strategies depending on their location and the organisms around them.
-
-### 📊 5. Evolutionary analysis
-
-Expand the analysis framework to include:
+Expand the analysis framework with:
 
 - Phylogenetic trees.
 - Genetic diversity.
@@ -444,15 +596,15 @@ Expand the analysis framework to include:
 - Trait transitions.
 - Population-level evolutionary trajectories.
 
-### 🎮 6. Visual simulation
+### 🎮 Visual simulation
 
 Move beyond terminal-only interaction towards a 2D visual environment.
 
-The biological simulation should remain independent of the rendering system so that it can run at different speeds, generate large batches of experiments and be visualized interactively.
+The biological simulation should remain independent of rendering so that it can run at different speeds, execute large batches of experiments and be visualized interactively.
 
 ---
 
-# 🛠️ Running the Project
+# 🛠️ 14. Running the Project
 
 Clone the repository:
 
@@ -461,16 +613,24 @@ git clone https://github.com/IRSINGH27/bacterial_evolution_game.git
 cd bacterial_evolution_game
 ```
 
-The project is under active development. Entry points and module execution commands may change as the architecture evolves.
-
-For the interactive game, use the current game entry point.
-
-For headless experiments and optimization, use the corresponding modules under `Engine/SimulationEngine/`.
-
-Install the dependencies listed in `requirements.txt`:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+The project is under active development. Run modules from the project root using Python's module execution convention where applicable.
+
+For example, the reference organism module can be tested with:
+
+```bash
+python -m Engine.BioModel.ReferenceOrganismEngine
+```
+
+The simulation and optimization entry points are located under:
+
+```text
+Engine/SimulationEngine/
 ```
 
 Run the test suite:
@@ -481,7 +641,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-# 👥 Credits and Acknowledgements
+# 👥 15. Credits and Acknowledgements
 
 ## Original Concept — Lab Bugbears (2023–2024)
 
@@ -495,7 +655,7 @@ The physical game provided the conceptual foundation for this project, introduci
 
 The present implementation began as a digital adaptation of the original board game but has since developed into a substantially expanded computational project.
 
-The digital implementation, architecture, biological abstractions, simulation framework and subsequent development are by **Inder Raj Singh**, with AI-assisted coding and development.
+The digital implementation, architecture, biological abstractions, organism and genome framework, simulation framework and subsequent development are by **Inder Raj Singh**, with AI-assisted coding and development.
 
 The project acknowledges its collaborative origins while distinguishing the original physical game from the independent digital implementation and its subsequent expansion.
 
