@@ -4,11 +4,11 @@
 
 A Python-based bacterial evolution game and artificial-life simulation framework.
 
-The project began as a digital adaptation of a physical laboratory board game. It has gradually evolved into a computational playground for exploring how genomes, gene expression, metabolism, mutation, inheritance, reproduction and environmental selection shape evolving populations.
+The project began as a digital adaptation of a physical laboratory board game. It has gradually evolved into a computational playground for exploring how genomic information, gene expression, metabolism, mutation, inheritance, reproduction and environmental selection shape evolving populations.
 
-The basic idea is to generate a world, introduce organisms with different biological capabilities, and let them attempt to survive, reproduce and evolve.
+The idea is to generate a world, introduce organisms with different biological capabilities, and let them attempt to survive, reproduce and evolve.
 
-Rather than directly programming evolutionary outcomes, the project aims to build the biological and environmental rules from which those outcomes can emerge.
+Rather than directly programming evolutionary outcomes, the project aims to construct the biological and environmental rules from which those outcomes emerge.
 
 **Currently a personal side project. Nothing too serious (for now).** 😄
 
@@ -18,7 +18,7 @@ Rather than directly programming evolutionary outcomes, the project aims to buil
 
 # 🎮 1. The Game World
 
-## Procedurally Generated Environments
+## 1.1 Procedurally Generated Environments
 
 Every game takes place in a procedurally generated world containing different environments.
 
@@ -46,7 +46,7 @@ Each tile represents a spatial location with an associated environment. Organism
 
 One of the major developments in this project is the introduction of a dedicated OrganismEngine.
 
-Instead of treating an organism as a collection of manually assigned biological traits, the engine provides a framework for generating and interpreting genomic information.
+Instead of treating an organism as a collection of independently assigned traits, the engine provides a framework for generating and interpreting genomic information.
 
 The architecture separates:
 
@@ -58,17 +58,18 @@ The architecture separates:
 6. Trait generation.
 7. Organism construction.
 
-The intended information flow is:
+The conceptual information flow is:
 
 ```mermaid
 flowchart TD
     A[Binary Genome] --> B[Codon Table]
-    B --> C[Gene Detection]
-    C --> D[Genetic Translation]
-    D --> E[Translated Sequences]
+    B --> C[Codon Translation]
+    C --> D[Gene Identification]
+    D --> E[Translated Gene Sequences]
     E --> F[Expression Engine]
-    F --> G[Trait Generation]
-    G --> H[Organism]
+    F --> G[Platonic Trait Matching]
+    G --> H[Expressed Phenotype]
+    H --> I[Organism]
 ```
 
 ## 2.1 Binary Genome Representation
@@ -79,28 +80,111 @@ The genome is the inherited information from which genes and their associated bi
 
 Genome generation is configurable, allowing different genome sizes and genomic configurations to be explored.
 
-This representation provides a common substrate for genetic translation, mutation and inheritance.
+The binary representation provides a common substrate for genetic translation, mutation and inheritance.
 
-## 2.2 Codon Table
+This means that biological characteristics are not necessarily encoded as direct labels inside the organism. Instead, they emerge through the processing of genomic information.
+
+## 2.2 Codon Table Generation
 
 The codon table provides the mapping between binary sequences and an abstract genetic alphabet.
 
-A codon is a fixed-length binary sequence. The codon generator enumerates possible binary combinations and associates them with symbols in the configured alphabet.
+A codon is a fixed-length binary sequence.
 
-The current implementation uses configurable codon parameters, including codon size and alphabet configuration.
+For a codon length of $n$ bits, the number of possible binary codons is:
 
-The alphabet reserves special symbols for gene organization:
+$$
+N_{\mathrm{codons}}=2^n
+$$
 
-- A designated start symbol marks the beginning of a gene.
-- A designated stop symbol marks the end of a gene.
-- Other symbols represent translated sequence residues.
+For example, a hypothetical 4-bit codon system has:
 
-The alphabet can be expanded within the supported configuration limits.
+$$
+2^4=16
+$$
 
-Conceptually:
+possible binary combinations.
+
+The codon-table generator enumerates the possible binary combinations and associates them with symbols from a configurable alphabet.
+
+The alphabet contains:
+
+- A designated start symbol.
+- A designated stop symbol.
+- Symbols representing translated residues.
+
+The alphabet configuration can be expanded within the supported limits.
+
+### Example: A degenerate codon table
+
+A simplified illustrative mapping might look like this:
+
+| Binary codon | Translated symbol |
+|---|---|
+| `0000` | B |
+| `0001` | B |
+| `0010` | C |
+| `0011` | C |
+| `0100` | D |
+| `0101` | D |
+| `0110` | E |
+| `0111` | E |
+| `1000` | F |
+| `1001` | F |
+| ... | ... |
+
+In this example, multiple binary codons translate into the same symbol.
+
+This property is called **codon degeneracy**.
+
+### What is codon degeneracy?
+
+Codon degeneracy occurs when more than one codon represents the same translated symbol.
+
+For example:
+
+$$
+0000 \rightarrow B
+$$
+
+$$
+0001 \rightarrow B
+$$
+
+Both binary sequences produce the same translated residue.
+
+Consequently, a mutation that changes `0000` into `0001` changes the genome but does not change the translated sequence.
+
+This is analogous to a synonymous mutation in a genetic coding system, although the project's abstract alphabet is not intended to reproduce the complete biological genetic code.
+
+### Why introduce degeneracy?
+
+Degeneracy creates an important distinction between genomic and functional variation.
+
+A mutation can produce different outcomes:
+
+1. **Synonymous change:** The binary genome changes, but the translated symbol remains identical.
+2. **Non-synonymous change:** The binary genome changes and produces a different translated symbol.
+3. **Gene-boundary change:** A mutation affects the recognition of a start or stop symbol.
+4. **Gene-structure change:** Insertions or deletions alter the downstream codon reading structure.
+
+This means that not every mutation needs to produce a phenotypic change.
+
+It also allows multiple distinct genomes to encode equivalent translated sequences.
+
+The codon table is generated from configuration rather than relying on manually assigned binary-to-symbol mappings.
+
+## 2.3 Genetic Translation and Gene Identification
+
+The GeneticEngine processes the binary genome using the generated codon table.
+
+The genome is segmented into codons, which are translated into the configured symbolic alphabet.
+
+The translated sequence is then processed to identify gene boundaries using the designated start and stop symbols.
+
+A simplified representation:
 
 ```text
-Binary Genome
+Binary genome
       |
       v
 Codon segmentation
@@ -112,46 +196,57 @@ Codon lookup
 Translated sequence
       |
       v
-Gene identification and processing
+Start / Stop recognition
+      |
+      v
+Identified genes
+      |
+      v
+Translated gene sequences
 ```
 
-This is an abstract genetic encoding system designed for the simulation. It is not intended to reproduce the complete genetic code of any particular bacterial species.
+For example:
 
-## 2.3 Gene Detection and Genetic Translation
+```text
+Illustrative translated sequence:
 
-The GeneticEngine processes the binary genome using the generated codon table.
+... START B C D E F STOP ...
 
-It identifies gene boundaries using the configured start and stop symbols and translates the corresponding genomic sequences into abstract residue sequences.
+                 |
+                 v
 
-This creates an intermediate representation between the raw genome and the expressed phenotype.
+Identified gene:
 
-It also allows mutations in the binary genome to potentially affect:
+       START B C D E F STOP
+```
 
-- Codon identities.
-- Gene boundaries.
-- Translated sequences.
-- Gene availability.
-- Expressed traits.
+The resulting gene sequences provide the input for the expression framework.
 
-Consequently, a genomic mutation does not necessarily result in a phenotypic change.
+Mutations can therefore affect codon identities, translated sequences, gene boundaries and the availability of genes.
 
 ## 2.4 Gene Expression
 
-The ExpressionEngine processes translated genetic information and evaluates its relationship to the configured trait definitions.
+The ExpressionEngine processes translated genetic information and evaluates its relationship to configured trait definitions.
 
-Trait expression is based on sequence similarity rather than simply assigning a trait from a single nucleotide or binary position.
+The model uses sequence similarity to connect translated genes with biological traits.
 
-The current trait-matching model uses a similarity threshold of 0.30 for identifying sufficiently similar sequences.
+Instead of requiring an exact sequence match, an organism can express a trait when its translated sequence is sufficiently similar to the corresponding ideal representation.
 
-This provides a simplified genotype-to-phenotype mapping in which different genomic sequences can potentially produce similar expressed characteristics.
+This allows genomic variation to influence phenotype gradually.
 
-The expression framework is designed to be extended with more sophisticated regulatory and gene-interaction mechanisms.
+The expression framework is separate from genome generation and genetic translation, allowing each process to be modified independently.
 
-## 2.5 Trait Generation
+---
 
-The trait generator provides the abstract sequence definitions associated with organism characteristics.
+# 🧩 3. Platonic Traits — Ideal Representations of Biological Functions
 
-The current organism model includes six major trait categories:
+An important concept in the trait-generation framework is the use of **Platonic traits**.
+
+A Platonic trait is an ideal sequence representation associated with a particular biological characteristic.
+
+Rather than assigning a trait directly from a gene identifier, the ExpressionEngine compares translated genetic sequences against these ideal representations.
+
+The current model uses six major trait categories.
 
 | Category | Examples |
 |---|---|
@@ -162,38 +257,134 @@ The current organism model includes six major trait categories:
 | Movement | Flagella, Non-motile |
 | Shape | Configurable shape-related advantages |
 
-Trait definitions and their associated sequence representations are configurable.
+Trait definitions and their ideal sequence representations are stored in configuration.
 
-The intention is to allow genomic variation to produce variation in expressed biological capabilities.
+## 3.1 Example: An Ideal Platonic Trait
+
+Consider a hypothetical ideal sequence representing a particular trait:
+
+```text
+Platonic trait:
+
+START A B C D E F STOP
+```
+
+An organism might contain a translated gene sequence:
+
+```text
+Organism gene:
+
+START A B C X E F STOP
+```
+
+The organism's sequence is not identical to the ideal sequence, but it may still be sufficiently similar to represent the same biological capability.
+
+The ExpressionEngine evaluates sequence similarity and compares the result against a configurable threshold.
+
+The current similarity threshold is:
+
+$$
+S_{\mathrm{threshold}}=0.30
+$$
+
+The conceptual expression condition is:
+
+$$
+S(G,T)\geq S_{\mathrm{threshold}}
+$$
+
+where:
+
+- $G$ is the translated gene sequence.
+- $T$ is the ideal Platonic trait sequence.
+- $S$ is the sequence similarity score.
+
+If the similarity reaches the configured threshold, the corresponding trait can be considered expressed.
+
+The exact sequence-matching procedure is defined by the expression implementation.
+
+## 3.2 Why use Platonic traits?
+
+This representation provides several useful properties:
+
+- Different genomic sequences can potentially express the same trait.
+- Mutations can increase or decrease similarity to an ideal trait.
+- A genomic mutation does not necessarily alter the phenotype.
+- Multiple genetic representations can produce similar biological capabilities.
+- Trait expression can be evaluated independently from the raw binary genome.
+
+The ideal sequences are computational representations of biological characteristics. They are not literal genes, experimentally determined proteins or universal biological sequences.
+
+## 3.3 Trait Generation and Randomization
+
+The trait-generation framework creates ideal representations for the configured biological traits.
+
+The current sequence alphabet uses a limited set of translated residues, initially A–F, with configurable sequence generation.
+
+Ideal sequence lengths and generation parameters can be configured.
+
+The use of randomized ideal representations avoids manually assigning a single arbitrary sequence to every trait.
+
+This also provides a basis for exploring how sequence length, sequence similarity and genomic variation affect phenotype generation.
+
+## 3.4 Cooperation and Combined Trait Contributions
+
+The Platonic trait framework can also be extended to interactions between organisms.
+
+Two organisms may possess partial matches to the same ideal trait.
+
+During a cooperative interaction, their contributions can be combined to produce a stronger effective trait score.
+
+The current cooperation design aims for a combined score that:
+
+- Is greater than the individual average when cooperation is beneficial.
+- Does not simply equal the sum of the individual scores.
+- Is bounded by a maximum score of 1.
+
+Conceptually:
+
+$$
+S_{\mathrm{combined}}\leq 1
+$$
+
+This allows organisms with incomplete individual capabilities to potentially benefit from cooperation.
+
+An interaction-derived effective trait score is distinct from the organism's inherited genome and expressed phenotype. Cooperation does not automatically rewrite either.
 
 ---
 
-# ⚡ 3. Organism Costs and Energy Budgets
+# ⚡ 4. CostEngine — The Energetic Cost of Biological Information
 
-Biological processes are not free.
+Biological information and its expression have energetic costs.
 
-The CostEngine estimates costs associated with genomic information and gene translation.
+The CostEngine estimates costs associated with genomic information and translated sequences.
 
-The current cost model separates genome-associated and translation-associated costs.
+The current cost model separates two components:
 
-| Component | Current allocation |
+| Component | Cost allocation |
 |---|---:|
-| Genome cost | 40% |
-| Translation cost | 60% |
+| Genome-associated cost | 40% |
+| Translation-associated cost | 60% |
 
 These fractions are configurable.
 
-The model provides a way to compare the energetic burden of organisms with different genome lengths and translated sequence sizes.
+### Genome cost
 
-The cost framework is intended to distinguish the cost of maintaining an organism from the additional cost of producing a new organism.
+Genome cost is associated with the amount of genomic information maintained by an organism.
 
-Replication costs are handled separately by the biological replication framework.
+### Translation cost
+
+Translation cost is associated with the translated sequence information produced from the genome.
+
+The cost framework allows organisms with different genome lengths and translated sequence sizes to have different energetic requirements.
+
+The intended distinction is between maintaining an organism and producing a new organism. Replication costs are handled separately by the replication framework.
 
 ---
 
-# 🧫 4. Organism Representation
+# 🧫 5. Organism Representation
 
-The Organism class is the data model representing an individual biological entity.
+The Organism class represents an individual biological entity.
 
 Each organism maintains:
 
@@ -206,19 +397,19 @@ Each organism maintains:
 - Generation.
 - Survival status.
 
-The organism is deliberately separated from the engines that generate and process it.
+The organism is separated from the engines that generate and process it.
 
 This allows the same organism representation to be used by metabolism, mutation, replication, lineage tracking, population simulation and gameplay.
 
 ---
 
-# 🌱 5. BioModel — Biological Processes
+# 🌱 6. BioModel — Biological Processes
 
 The BioModel contains processes that operate on organisms and determine their biological performance.
 
 The current architecture includes metabolism, reference organism calculations, replication and lineage tracking.
 
-## 5.1 MetabolismEngine
+## 6.1 MetabolismEngine
 
 The MetabolismEngine evaluates the relationship between an organism's expressed traits and its environment.
 
@@ -251,7 +442,7 @@ $$
 
 Trait similarity contributes to the strength of the environmental effect.
 
-The environmental contribution is converted into an energy yield through a configurable ATP multiplier.
+The environmental contribution is converted into an energy yield using a configurable ATP multiplier.
 
 Energy expenditure is evaluated separately and includes:
 
@@ -260,25 +451,23 @@ Energy expenditure is evaluated separately and includes:
 - Maintenance costs.
 - Replication costs.
 
-The intention is to establish an explicit energy budget in which organisms must balance energy acquisition, maintenance and reproduction.
+The objective is to establish an explicit energy budget in which organisms balance energy acquisition, maintenance and reproduction.
 
-The numerical values are model assumptions rather than universal biological constants.
+The numerical values are configurable model assumptions, not universal biological constants.
 
-## 5.2 ReferenceOrganismEngine
+## 6.2 ReferenceOrganismEngine
 
 The ReferenceOrganismEngine constructs an idealized reference organism for a given environmental fitness configuration.
 
-It identifies traits with positive environmental fitness and uses their configured ideal sequences to construct a reference genome.
+It uses the configured ideal trait representations to construct a reference genome and provides a baseline for comparing genomic and translation costs.
 
-The resulting reference organism provides a baseline for comparing genomic and translation costs.
+This provides a way to normalize organism costs relative to the reference model.
 
-This is important because the cost of an organism should be interpreted relative to the biological and environmental model being used.
-
-## 5.3 ReplicationEngine
+## 6.3 ReplicationEngine
 
 The ReplicationEngine handles organism reproduction.
 
-Replication is controlled by configurable parameters such as:
+Replication is controlled through configurable parameters, including:
 
 - Division threshold.
 - Daughter initial energy.
@@ -288,55 +477,59 @@ Replication is controlled by configurable parameters such as:
 The intended process is:
 
 1. Evaluate whether an organism can reproduce.
-2. Check the energy and replication-cost requirements.
-3. Generate inherited genomic information.
-4. Introduce variation through mutation.
+2. Check energy and replication-cost requirements.
+3. Pass inherited genomic information to offspring.
+4. Introduce genomic variation through mutation.
 5. Construct the offspring.
-6. Register the offspring in the population and lineage systems.
+6. Register the offspring in population and lineage systems.
 
-The replication framework is being developed around explicit energy constraints rather than arbitrary population growth.
+The framework is designed around explicit energy constraints rather than predetermined population growth.
 
-## 5.4 LineageTrackEngine
+## 6.4 LineageTrackEngine
 
-The LineageTrackEngine maintains the ancestry of organisms.
+The LineageTrackEngine maintains ancestry relationships between organisms.
 
-Each organism can be connected to its parent and descendants, allowing the reconstruction of evolutionary histories.
+Each organism can be connected to its parent and descendants, allowing evolutionary histories to be reconstructed.
 
-This makes it possible to distinguish individual survival from the long-term persistence of a lineage.
+This makes it possible to distinguish individual survival from long-term lineage persistence.
 
 ---
 
-# 🔀 6. Mutation and Evolution
+# 🔀 7. Mutation and Inheritance
 
 Mutation is handled by a dedicated MutationEngine.
 
-The current mutation framework supports genomic changes through:
+The current mutation framework supports:
 
 - Substitution.
 - Insertion.
 - Deletion.
 
-Mutation parameters are configurable, including the point mutation rate and the relative probabilities of different mutation operations.
+Mutation parameters are configurable, including point mutation rates and the relative probabilities of different mutation operations.
 
-The mutation process can change the binary genome, which may subsequently affect codons, genes, translated sequences and expressed traits.
+The mutation process changes the binary genome, which can subsequently affect codons, genes, translated sequences and expressed traits.
 
-The important distinction is between:
+### Different levels of mutation consequences
 
-- A mutation event.
-- A genomic sequence change.
-- A gene-level change.
-- A change in expressed phenotype.
-- A change in biological performance.
+| Level | Possible outcome |
+|---|---|
+| Genome | Binary sequence changes |
+| Codon | Codon identity changes |
+| Translation | Translated residue changes |
+| Gene | Gene sequence or boundaries change |
+| Expression | Trait similarity changes |
+| Phenotype | Biological characteristic changes |
+| Fitness | Metabolic or survival consequences change |
 
-These are separate outcomes and should be analysed independently.
+A mutation may be synonymous, may alter gene structure, or may affect trait expression.
 
-The long-term objective is to study how genomic variation propagates through expression and metabolism to influence survival and reproduction.
+This separation is important for studying how genomic variation propagates through biological processes.
 
 ---
 
-# 🌍 7. Environment and Movement
+# 🌍 8. Environment, Map and Movement
 
-The EnvironmentEngine defines the environmental conditions experienced by organisms.
+The EnvironmentEngine defines environmental conditions.
 
 The MapEngine constructs the spatial world, including tiles, environmental assignments and neighbour relationships.
 
@@ -344,11 +537,11 @@ The MovementEngine determines how organisms move between locations.
 
 Movement capabilities are associated with expressed organism traits, while movement execution is handled independently from decision-making.
 
-This separation allows different player and bot strategies to use the same underlying movement mechanics.
+This allows different player and bot strategies to use the same underlying movement mechanics.
 
 ---
 
-# 🤝 8. Biological Interactions
+# 🤝 9. InteractionEngine — Cooperation and Ecological Interactions
 
 The InteractionEngine provides a separate framework for interactions between organisms.
 
@@ -362,7 +555,7 @@ Parameters include:
 - Benefit-cost ratio.
 - Maximum interactions per organism per round.
 
-The interaction framework is intended to support further ecological mechanisms, including:
+The framework is intended to support further ecological mechanisms, including:
 
 - Competition.
 - Predation.
@@ -370,11 +563,11 @@ The interaction framework is intended to support further ecological mechanisms, 
 - Horizontal gene transfer.
 - Cooperative metabolic interactions.
 
-These extensions will allow interactions between organisms to influence their survival and evolutionary trajectories.
+These extensions will allow interactions between organisms to influence survival and evolutionary trajectories.
 
 ---
 
-# 🤖 9. Population and Simulation Engines
+# 🤖 10. Population and Simulation Engines
 
 The PopulationEngine maintains the population of organisms.
 
@@ -383,9 +576,9 @@ It distinguishes between:
 - The complete organism registry, containing living and dead organisms.
 - The active population, containing organisms that are currently alive.
 
-This distinction preserves historical information while allowing the simulation to update only active organisms.
+This preserves historical information while allowing the simulation to update active organisms.
 
-The SimulationEngine coordinates the biological processes across simulation turns.
+The SimulationEngine coordinates biological processes across simulation turns.
 
 A simplified simulation cycle includes:
 
@@ -396,15 +589,13 @@ A simplified simulation cycle includes:
 5. Population updates.
 6. Event and history recording.
 
-The exact ordering of processes is part of the simulation model and can be extended as the biological framework develops.
+The precise ordering of processes is part of the evolving simulation model.
 
 ---
 
-# 📊 10. Simulation Metrics and Experiments
+# 📊 11. Simulation Metrics and Experiments
 
 The project includes a headless simulation framework for executing experiments without requiring interactive gameplay.
-
-This allows the biological engines to be evaluated independently of the user interface.
 
 ### Population dynamics
 
@@ -445,13 +636,13 @@ The framework supports repeated experiments across environments and random seeds
 
 Paired environmental experiments can use the same ancestral genome across different environmental conditions, helping isolate the effects of environmental variation.
 
-Results are exported in structured JSON and CSV formats for further analysis.
+Results are exported in structured JSON and CSV formats.
 
 ---
 
-# 🧠 11. Parameter Optimization
+# 🧠 12. Bayesian Parameter Optimization
 
-The project includes a Bayesian optimization framework using Optuna's Tree-structured Parzen Estimator (TPE).
+The project includes a parameter optimization framework using Optuna's Tree-structured Parzen Estimator (TPE).
 
 The current optimization direction focuses on identifying parameter combinations that support viable and persistent populations.
 
@@ -461,8 +652,6 @@ Parameters being explored include:
 - Replication cost multiplier.
 - Division threshold.
 - Daughter initial energy.
-
-The optimizer evaluates outcomes across multiple environments and replicated simulations.
 
 ### Optimization objectives
 
@@ -477,13 +666,15 @@ Environmental success can be configured using different criteria:
 - At least one environment must succeed.
 - A specified majority of environments must succeed.
 
-The optimization framework is exploratory. A parameter combination that performs well in the current model is not automatically biologically realistic.
+The optimizer evaluates parameter combinations across replicated simulations.
+
+Optimization is exploratory. A parameter combination that performs well in the current model is not automatically biologically realistic.
 
 The underlying energy budget, biological assumptions and model limitations must still be evaluated independently.
 
 ---
 
-# 🏗️ 12. Project Architecture
+# 🏗️ 13. Project Architecture
 
 The project is organized into independent engines with distinct responsibilities.
 
@@ -545,13 +736,13 @@ Engine/
     └── config/
 ```
 
-The architecture separates organism construction, biological processes, environmental conditions, population dynamics and simulation coordination.
+The architecture separates organism construction, genetic processing, biological processes, environmental conditions, population dynamics and simulation coordination.
 
-This makes it possible to develop and test individual biological components without tying them directly to the game interface.
+This allows individual components to be developed and tested independently of the game interface.
 
 ---
 
-# 🚧 13. Future Development
+# 🚧 14. Future Development
 
 The project is still evolving. The following are areas being explored rather than claims of completed functionality.
 
@@ -568,13 +759,19 @@ Potential resources include:
 - Oxygen.
 - Alternative electron acceptors.
 
-Resource availability would constrain metabolic activity and introduce competition between organisms.
+Resource availability would constrain metabolic activity and introduce competition.
 
 ### 🧬 Gene regulation and interactions
 
 Develop the relationship between genomic information, gene expression and phenotype.
 
-Potential extensions include regulatory sequences, gene interactions, expression costs and changes in expression under different environmental conditions.
+Potential extensions include:
+
+- Regulatory sequences.
+- Gene interactions.
+- Expression levels.
+- Environmental regulation.
+- Expression-associated energetic costs.
 
 ### 🧫 Ecological interactions
 
@@ -604,7 +801,7 @@ The biological simulation should remain independent of rendering so that it can 
 
 ---
 
-# 🛠️ 14. Running the Project
+# 🛠️ 15. Running the Project
 
 Clone the repository:
 
@@ -621,13 +818,7 @@ pip install -r requirements.txt
 
 The project is under active development. Run modules from the project root using Python's module execution convention where applicable.
 
-For example, the reference organism module can be tested with:
-
-```bash
-python -m Engine.BioModel.ReferenceOrganismEngine
-```
-
-The simulation and optimization entry points are located under:
+Simulation and optimization entry points are located under:
 
 ```text
 Engine/SimulationEngine/
@@ -641,7 +832,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-# 👥 15. Credits and Acknowledgements
+# 👥 16. Credits and Acknowledgements
 
 ## Original Concept — Lab Bugbears (2023–2024)
 
@@ -655,7 +846,7 @@ The physical game provided the conceptual foundation for this project, introduci
 
 The present implementation began as a digital adaptation of the original board game but has since developed into a substantially expanded computational project.
 
-The digital implementation, architecture, biological abstractions, organism and genome framework, simulation framework and subsequent development are by **Inder Raj Singh**, with AI-assisted coding and development.
+The digital implementation, architecture, biological abstractions, genome and organism framework, simulation framework and subsequent development are by **Inder Raj Singh**, with AI-assisted coding and development.
 
 The project acknowledges its collaborative origins while distinguishing the original physical game from the independent digital implementation and its subsequent expansion.
 
