@@ -1,0 +1,7 @@
+{
+    "game": {
+        "tile_count": 60,
+        "initial_energy": 100.0,
+        "seed": null
+    }
+}

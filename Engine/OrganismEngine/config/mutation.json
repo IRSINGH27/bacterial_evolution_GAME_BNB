@@ -1,0 +1,12 @@
+{
+    "point_mutation": {
+        "enabled": true,
+        "mutation_rate": 0.01,
+        "distribution": "uniform",
+        "mutation_types": {
+            "substitution": 1,
+            "insertion": 1,
+            "deletion": 1
+        }
+    }
+}

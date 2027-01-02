@@ -1,0 +1,8 @@
+
+{
+    "replication": {
+        "division_threshold": 150.0,
+        "daughter_initial_energy": 75.0,
+        "inheritance_fidelity": 0.99
+    }
+}

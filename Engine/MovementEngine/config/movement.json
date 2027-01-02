@@ -1,0 +1,7 @@
+{
+    "movement": {
+        "shape_advantage_model": "normalized_poisson",
+        "lambda_scale": 1.0,
+        "max_extra_steps": 1
+    }
+}

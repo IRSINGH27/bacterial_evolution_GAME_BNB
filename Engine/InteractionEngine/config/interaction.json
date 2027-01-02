@@ -1,0 +1,9 @@
+
+{
+    "interaction": {
+        "cooperation_probability": 0.5,
+        "synergy_factor": 0.5,
+        "unilateral_benefit_fraction": 0.5,
+        "maximum_similarity": 1.0
+    }
+}

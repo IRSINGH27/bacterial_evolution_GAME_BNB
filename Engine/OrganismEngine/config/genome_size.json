@@ -1,0 +1,15 @@
+{
+    "gene_statistics": {
+        "number_of_ideal_forms": 11,
+        "number_of_trait_categories": 6,
+        "mean_ideal_form_length": 819,
+        "median_ideal_form_length": 820
+    },
+    "minimum_organism": {
+        "minimum_gene_count": 6,
+        "gene_length_basis": "median",
+        "estimated_coding_residues_per_gene": 820,
+        "marker_bits_per_gene": 16,
+        "minimum_genome_length_bits": 40128
+    }
+}

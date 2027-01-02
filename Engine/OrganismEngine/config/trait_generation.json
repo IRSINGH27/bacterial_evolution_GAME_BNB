@@ -1,0 +1,9 @@
+
+{
+    "ideal_form_generation": {
+        "min_length": 500,
+        "max_length": 1000,
+        "max_similarity": 0.20,
+        "max_attempts": 1000
+    }
+}

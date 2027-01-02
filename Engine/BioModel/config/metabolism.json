@@ -1,0 +1,24 @@
+
+{
+    "metabolism": {
+        "environment_fitness_file": "enviroments_fitness.tsv",
+        "available_environments": [
+            "deep_sea",
+            "open_ocean",
+            "shallow_ocean",
+            "island"
+        ],
+        "energy_calculation": "signed_similarity",
+        "maintenance_costs": [
+            "genome_cost",
+            "translation_cost"
+        ],
+        "replication_cost": {
+            "relative_to": "genome_cost",
+            "multiplier": 1.0
+        },
+        "atp_yield": {
+            "multiplier": 10.0
+        }
+    }
+}

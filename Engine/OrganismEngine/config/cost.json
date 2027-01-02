@@ -1,0 +1,10 @@
+{
+    "genome": {
+        "cost_fraction": 0.4,
+        "cost_per_bit": 1.0
+    },
+    "translation": {
+        "cost_fraction": 0.6,
+        "cost_per_residue": 1.0
+    }
+}

@@ -1,0 +1,26 @@
+
+{
+    "controls": {
+        "movement": {
+            "Q": "NW",
+            "W": "N",
+            "E": "NE",
+            "A": "W",
+            "X": "STAY",
+            "D": "E",
+            "Z": "SW",
+            "S": "S",
+            "C": "SE"
+        },
+
+        "quit": [
+            "ESC"
+        ],
+
+        "next_turn": [
+            "SPACE"
+        ],
+
+        "movement_enabled": true
+    }
+}

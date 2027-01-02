@@ -1,0 +1,8 @@
+
+{
+    "genome_generation": {
+        "minimum_similarity": 0.30,
+        "maximum_similarity": 0.40,
+        "max_attempts": 1000
+    }
+}
